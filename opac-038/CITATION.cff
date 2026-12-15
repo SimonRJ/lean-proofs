@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Cite the version of the Lean proof you used. The manuscript is a separate work."
+type: software
+title: "OPAC-038: A disproof by blocks of equal parts in Lean 4"
+authors:
+  - given-names: "Simon"
+    family-names: "Watts"
+repository-code: "https://github.com/SimonRJ/opac-038"
+license: MIT
+abstract: >-
+  The Lean 4.19.0 formalisation of Theorem A gives irreducible characters
+  negative on at least 53.4 percent of the conjugacy classes for arbitrarily
+  large symmetric groups. This disproves eventual maximality of the sign row.
+  The stronger all-degree argument is outside the formal result. Simon Watts
+  conducted, directed and verified the research. He used OpenAI's ChatGPT to
+  generate and refine mathematical constructions, proofs, Lean code,
+  manuscript text and explanatory materials. The MIT licence applies to the
+  Lean software. The manuscript and explainers are licensed separately under
+  CC BY 4.0. See RIGHTS.md for details and font licences.
+keywords:
+  - OPAC-038
+  - algebraic combinatorics
+  - symmetric groups
+  - character tables
+  - Lean 4
+  - formal verification

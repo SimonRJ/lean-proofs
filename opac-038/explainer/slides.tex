@@ -1,0 +1,235 @@
+% CC BY 4.0, Simon Watts. https://creativecommons.org/licenses/by/4.0/
+% OPAC-038. Compile twice with pdflatex slides.tex.
+% No external images or files required. All diagrams here use native TikZ.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{fix-cm}
+\usepackage{helvet}
+\usepackage{tikz}
+\usefonttheme{professionalfonts}
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{paperwidth=960bp,paperheight=540bp}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+\title{Can another row beat the sign row?}
+\subtitle{An illustrated guide to OPAC-038}
+\author{Simon Watts}
+\date{15 December 2026}
+\hypersetup{pdftitle={Can another row beat the sign row?},pdfauthor={Simon Watts},
+pdfsubject={A visual guide to Theorem A of A disproof of OPAC-038 by blocks of equal parts},
+pdfkeywords={OPAC-038, algebraic combinatorics, character tables, Lean 4}}
+\definecolor{ink}{HTML}{17263B}
+\definecolor{paper}{HTML}{FAF8F1}
+\definecolor{blue}{HTML}{2349BD}
+\definecolor{red}{HTML}{D74A31}
+\definecolor{rust}{HTML}{B33822}
+\definecolor{mute}{HTML}{4D5C72}
+\definecolor{rule}{HTML}{C6CBD5}
+\definecolor{ice}{HTML}{DEE5FB}
+\definecolor{cloud}{HTML}{E6E8EA}
+\definecolor{tint}{HTML}{9EBAFF}
+\definecolor{salmon}{HTML}{FF8E70}
+\setbeamercolor{background canvas}{bg=paper}
+\newcommand{\sz}[1]{\fontsize{#1bp}{\dimexpr #1bp*5/4\relax}\selectfont}
+% Baseline coordinates are in bp from the upper left of a 960 by 540 page.
+\newcommand{\putline}[6][ink]{\node[anchor=base west,text=#1,font={\sz{#4}#5}] at (#2,#3) {#6};}
+\newcommand{\cent}[6][ink]{\node[anchor=base,text=#1,font={\sz{#4}#5}] at (#2,#3) {#6};}
+\newcommand{\labelr}[6][ink]{\node[anchor=base east,text=#1,font={\sz{#4}#5}] at (#2,#3) {#6};}
+\newcommand{\startart}[1]{\begin{tikzpicture}[remember picture,overlay,inner sep=0pt,outer sep=0pt,x=1bp,y=-1bp]
+\begin{scope}[shift={(current page.north west)}]
+\fill[#1] (0,0) rectangle (960,540);}
+\newcommand{\stopart}{\end{scope}\end{tikzpicture}}
+\newcommand{\heading}[1]{\putline{54}{76}{39}{\bfseries}{#1}}
+\newcommand{\footer}[1]{%
+  \putline[mute]{55}{512}{11}{\itshape}{#1}
+  \labelr[mute]{905}{512}{12}{\bfseries}{OPAC-038\quad /\quad\insertframenumber}}
+\newcommand{\letter}[4]{\cent[#4]{#1}{#2}{38}{\bfseries}{#3}}
+\newcommand{\combo}[5]{%
+  \foreach \symbolname/\offset/\defaultname in {#3/-54/A,#4/0/B,#5/54/C}{%
+   \ifx\symbolname\defaultname
+     \letter{#1+\offset}{#2}{\symbolname}{ink}
+   \else
+     \letter{#1+\offset}{#2}{\symbolname}{blue}
+   \fi}}
+\newcommand{\cellnum}[3]{%
+   \ifnum#3<0
+     \fill[red] (#1-53,#2-37) rectangle (#1+53,#2+15);
+     \cent[paper]{#1}{#2}{30}{\bfseries}{\raisebox{.055em}{\boldmath$-$}\kern.03em 1}
+   \else\ifnum#3=0
+     \fill[cloud] (#1-53,#2-37) rectangle (#1+53,#2+15);
+     \cent[mute]{#1}{#2}{30}{\bfseries}{0}
+   \else
+     \fill[ice] (#1-53,#2-37) rectangle (#1+53,#2+15);
+     \cent[blue]{#1}{#2}{30}{\bfseries}{#3}
+   \fi\fi}
+\newcommand{\youngblock}[5]{%
+  \foreach \r in {1,...,#3}{\foreach \c in {1,...,#4}{%
+   \fill[#5] (#1+43*\c-43,#2+43*\r-43) rectangle (#1+43*\c-3,#2+43*\r-3);}}}
+\begin{document}
+
+% 1. Cover. The large symbols depict the signs in the S3 table on page 3.
+\begin{frame}[plain]
+\startart{ink}
+\putline[tint]{56}{77}{20}{\bfseries}{An illustrated guide to OPAC-038}
+\putline[paper]{52}{205}{64}{\bfseries}{Can another}
+\putline[paper]{52}{275}{64}{\bfseries}{row beat the}
+\putline[paper]{52}{345}{64}{\bfseries}{sign row?}
+\putline[paper]{56}{457}{22}{\bfseries}{Simon Watts}
+\putline[tint]{56}{488}{16}{\itshape}{15 December 2026}
+\labelr[tint]{905}{488}{14}{\bfseries}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\foreach \cx/\cy/\mark in {623/155/1,737/155/1,851/155/1,623/269/1,737/269/0,851/269/-1,623/383/1,737/383/-1,851/383/1}{
+  \ifnum\mark=0
+    \draw[tint,line width=9bp] (\cx,\cy) circle[radius=20bp];
+  \else
+    \ifnum\mark<0
+      \fill[salmon] (\cx-35,\cy-6) rectangle (\cx+35,\cy+6);
+    \else
+      \fill[tint] (\cx-27,\cy-6) rectangle (\cx+27,\cy+6);
+      \fill[tint] (\cx-6,\cy-27) rectangle (\cx+6,\cy+27);
+    \fi
+  \fi}
+\stopart
+\end{frame}
+
+% 2. The six permutations are partitioned by cycle type.
+\begin{frame}[plain]
+\startart{paper}
+\heading{Six shuffles fall into three groups}
+\putline{56}{124}{23}{}{Start with A B C. The letters in \textcolor{blue}{\textbf{blue}} have changed places.}
+\cent{185}{201}{20}{\bfseries}{Stay put}
+\cent{478}{201}{20}{\bfseries}{Swap two}
+\cent{771}{201}{20}{\bfseries}{Cycle all three}
+\draw[rule,line width=1bp] (56,220)--(904,220);
+\combo{185}{274}{A}{B}{C}
+\combo{478}{274}{B}{A}{C}
+\combo{478}{330}{A}{C}{B}
+\combo{478}{386}{C}{B}{A}
+\combo{771}{274}{B}{C}{A}
+\combo{771}{330}{C}{A}{B}
+\putline{56}{448}{21}{}{Each group, called a \textbf{conjugacy class}, gets one column in the character table.}
+\footer{The six permutations of three letters form the symmetric group $S_3$.}
+\stopart
+\end{frame}
+
+% 3. Conjugacy classes ordered as identity, transpositions and 3-cycles.
+\begin{frame}[plain]
+\startart{paper}
+\heading{Two rows tie for the most negatives}
+\putline{56}{124}{22}{}{Each row gives a rule for scoring the shuffles. Count each negative entry once.}
+\foreach \x/\name in {314/Stay put,464/Swap two,614/Cycle all three,808/Negatives}
+  \cent[mute]{\x}{179}{17}{\bfseries}{\name}
+\draw[rule,line width=1bp] (56,194)--(904,194);
+\foreach \y/\name/\a/\b/\c/\t in {244/Trivial/1/1/1/0,305/Standard/2/0/-1/1,366/Sign/1/-1/1/1}{
+  \putline{56}{\y-3}{22}{\bfseries}{\name}
+  \cellnum{314}{\y}{\a}\cellnum{464}{\y}{\b}\cellnum{614}{\y}{\c}
+  \cent{808}{\y-2}{25}{\bfseries}{\t}}
+\putline{56}{432}{21}{}{Samuel Hopkins asked whether the sign row always wins or ties for first}
+\putline{56}{461}{21}{}{once the number of objects grows large enough.}
+\footer{Character table of $S_3$. A zero adds nothing to the negative count.}
+\stopart
+\end{frame}
+
+% 4. In S5 the cycle types below include all seven partitions of 5.
+\begin{frame}[plain]
+\startart{paper}
+\heading{At most half the sign row is negative}
+\putline{56}{126}{22}{}{The sign row gives $-1$ for an odd number of swaps and $+1$ for an even number.}
+\putline[mute]{56}{191}{17}{}{\textbf{Five objects}\quad The column marked 3,2 cycles three objects and swaps the other two.}
+\putline{56}{244}{19}{}{Cycle lengths}
+\putline{56}{311}{19}{}{Sign}
+\foreach \x/\parts/\val in {248/{5}/1,347/{3,1,1}/1,446/{2,2,1}/1,545/{1,1,1,1,1}/1,644/{4,1}/-1,743/{3,2}/-1,842/{2,1,1,1}/-1}{
+   \cent{\x}{244}{18}{}{\parts}
+   \ifnum\val=1
+     \fill[ice] (\x-46,264) rectangle (\x+46,332);
+     \cent[blue]{\x}{309}{29}{\bfseries}{+1}
+   \else
+     \fill[red] (\x-46,264) rectangle (\x+46,332);
+     \cent[paper]{\x}{309}{29}{\bfseries}{\raisebox{.055em}{\boldmath$-$}\kern.03em 1}
+   \fi}
+\putline{56}{391}{21}{}{Here four entries are positive and three are negative. The difference is one.}
+\putline{56}{432}{21}{}{For any number of objects, the excess of positives equals the number of ways}
+\putline{56}{461}{21}{}{to write that number as a sum of distinct odd parts. For five, only 5 itself works.}
+\footer{Simon Watts, A disproof of OPAC-038 by blocks of equal parts, p.~1.}
+\stopart
+\end{frame}
+
+% 5. A schematic Young diagram, deliberately not presented as a witness.
+\begin{frame}[plain]
+\startart{paper}
+\heading{A shape picks out a competing row}
+\putline{56}{124}{22}{}{Every row in the table has a label called a \textbf{partition}, a way to split up a number.}
+\youngblock{84}{180}{3}{7}{blue}
+\youngblock{84}{309}{2}{4}{ink}
+\fill[red] (84,395) rectangle (124,435);
+\foreach \y/\part in {207/7,250/7,293/7,336/4,379/4,422/1}{\cent[mute]{57}{\y}{18}{\bfseries}{\part}}
+\putline{433}{214}{23}{\bfseries}{One partition of 30}
+\putline{433}{252}{23}{}{\textcolor{blue}{7 + 7 + 7} + 4 + 4 + \textcolor{rust}{1} = 30}
+\putline{433}{307}{20}{}{The proof groups equal parts into blocks}
+\putline{433}{335}{20}{}{and adds a single cell at the end.}
+\putline{433}{383}{20}{}{This small example shows the pattern.}
+\putline{433}{411}{20}{}{The proof uses much larger shapes.}
+\footer{Watts, pp.~1, 3--4. Each square stands for one object.}
+\stopart
+\end{frame}
+
+% 6. The comparison f_1 A - B < 0 after division by M A > 0.
+\begin{frame}[plain]
+\startart{paper}
+\heading{How the proof finds negative entries}
+\putline{56}{123}{21}{}{An object that stays put is a \textbf{fixed point}. For the columns the proof selects,}
+\putline{56}{152}{21}{}{the entry is negative if the fixed point count falls below a cutoff.}
+\putline[blue]{88}{226}{19}{\bfseries}{Fixed point count}
+\labelr[rust]{872}{226}{19}{\bfseries}{Cutoff}
+\draw[rule,line width=2bp] (88,284)--(872,284);
+\draw[blue,line width=9bp] (88,284)--(414.667,284);
+\draw[red,line width=9bp] (545.333,284)--(872,284);
+\draw[blue,line width=2bp] (414.667,260)--(414.667,308);
+\draw[red,line width=2bp] (545.333,260)--(545.333,308);
+\labelr[blue]{413}{342}{25}{\bfseries}{At most 0.60}
+\putline[rust]{547}{342}{25}{\bfseries}{At least 0.62}
+\putline{56}{416}{21}{}{Both numbers use the same scale, close to the square root of the object count.}
+\putline{56}{445}{21}{}{The gap guarantees a negative entry in every selected column.}
+\footer{Watts, pp.~1, 3. The bounds are $f_1/M \leq 0.60$ and $B/(MA) \geq 0.62$, with $M,A>0$.}
+\stopart
+\end{frame}
+
+% 7. Both bars begin at zero, end at the stated bound, and share the same scale.
+\begin{frame}[plain]
+\startart{paper}
+\heading{A gap of at least 3.4 percentage points}
+\putline{56}{127}{22}{}{The proof shows that at least 53.4\% of all columns pass the test for one row.}
+\putline[mute]{56}{190}{17}{\bfseries}{Share of all columns with negative entries}
+\foreach \y/\name/\proportion/\colour/\wording in {236/Sign row/.5/ink/{At most 50\%},316/New row/.534/blue/{At least 53.4\%}}{
+  \putline{56}{\y+7}{21}{\bfseries}{\name}
+  \fill[cloud] (195,\y-18) rectangle (895,\y+18);
+  \fill[\colour] (195,\y-18) rectangle (195+700*\proportion,\y+18);
+  \putline[\colour]{212+700*\proportion}{\y+7}{20}{\bfseries}{\wording}}
+\draw[ink,line width=1bp,dashed] (545,205)--(545,348);
+\foreach \x/\val in {195/0,370/25,545/50,720/75,895/100}{\cent[mute]{\x}{372}{15}{}{\val\%}}
+\putline{56}{429}{21}{}{Choose any threshold. The proof gives a larger number of objects for which}
+\putline{56}{458}{21}{}{the sign row loses outright. This answers Hopkins's question.}
+\footer{Watts, Theorem A, p.~1. The bars show bounds on the two shares.}
+\stopart
+\end{frame}
+
+% 8. Separate the formal conclusion from the corollary and stronger paper claims.
+\begin{frame}[plain]
+\startart{ink}
+\putline[paper]{54}{76}{39}{\bfseries}{What the disproof settles}
+\putline[tint]{56}{146}{21}{\bfseries}{Arbitrarily large tables}
+\putline[paper]{56}{179}{20}{}{Theorem A gives a row with at least 53.4\% negative entries for arbitrarily large}
+\putline[paper]{56}{206}{20}{}{numbers of objects. The manuscript records a Lean 4.19.0 check of this result.}
+\putline[tint]{56}{269}{21}{\bfseries}{What if we ignore zeros?}
+\putline[paper]{56}{302}{20}{}{Removing zeros can only increase the new row's negative share or leave it}
+\putline[paper]{56}{329}{20}{}{unchanged. The sign row has no zeros, so it still loses.}
+\putline[tint]{56}{392}{21}{\bfseries}{What about every large table?}
+\putline[paper]{56}{425}{20}{}{The stronger claim that the sign row loses for every sufficiently large number}
+\putline[paper]{56}{452}{20}{}{of objects relies on a separate argument outside the formal proof.}
+\putline[paper]{56}{499}{11}{\itshape}{Watts, pp.~1--3, 32--33. Simon Watts conducted, directed and verified the research.}
+\putline[paper]{56}{515}{11}{\itshape}{Watts used OpenAI's ChatGPT for the construction, proofs, code, text and explanations.}
+\labelr[tint]{905}{499}{11}{\bfseries}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\labelr[tint]{905}{515}{12}{\bfseries}{OPAC-038\quad /\quad\insertframenumber}
+\stopart
+\end{frame}
+\end{document}

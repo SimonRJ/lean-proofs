@@ -1,0 +1,2333 @@
+% Research draft. Compile twice with LaTeX. All references are included.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=29mm,right=29mm,top=24mm,bottom=25mm,includeheadfoot,headheight=15pt,headsep=15pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Simon Watts},
+ pdftitle={A disproof of OPAC-038 by blocks of equal parts},
+ pdfsubject={Lean-verified counterexamples in arbitrarily large degrees},
+ pdfkeywords={symmetric group, irreducible characters, partitions, Frobenius formula, Vandermonde determinant}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape OPAC-038}
+\fancyhead[R]{\small\itshape A disproof by blocks of equal parts}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem*{verified}{Theorem A}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{criterion}[theorem]{Criterion}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\negli}{\mathcal{E}_{T}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A disproof of OPAC-038\\[3pt]
+by blocks of equal parts\par}
+\medskip
+{\large Simon Watts\par}
+\smallskip
+15 December 2026 \quad$\cdot$\quad Research manuscript
+\end{center}
+\begin{abstract}
+For arbitrarily large \(n\), an irreducible character of \(S_n\) is
+strictly negative on at least \(53.4\%\) of the conjugacy classes.
+The sign character is negative on at most half. This disproves
+the eventual maximality proposed by Hopkins in OPAC-038.
+The same rows beat sign in Alex Miller's comparison among nonzero
+entries and violate the corresponding parity inequality. The Lean~4
+proof of the count uses blocks of equal parts and a final singleton.
+Separately, under the all-degree comparison of Proposition~2, both
+maximum negative fractions have lower limit at least \(1-1/e\).
+The rows used for that comparison have order \(n^{1/4}\) parts and a
+vanishing fraction of zero entries. These all-degree conclusions
+lie outside the formal result.
+\end{abstract}
+
+\section{A disproof in unbounded degrees}
+
+For \(\lambda\vdash n\) put
+\(N_-(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)<0\}\).
+Each conjugacy class counts once. The sign representation is negative
+on \((p(n)-q(n))/2\) classes, where \(p(n)\) counts partitions and
+\(q(n)\) counts partitions into distinct odd parts. In fact, weighting
+each part of length \(k\) by \((-1)^{k-1}\) gives
+\[
+ \prod_{k\ \mathrm{odd}}(1-x^k)^{-1}
+ \prod_{k\ \mathrm{even}}(1+x^k)^{-1}
+ =\prod_{k\ \mathrm{odd}}(1+x^k).
+\]
+Hopkins~\cite{hopkins} asks whether this row maximises \(N_-\) for every
+sufficiently large \(n\).
+
+\begin{verified}[Lean-verified disproof of OPAC-038]
+For every integer \(b\ge1\) there exist \(n\ge b\) and an irreducible
+complex character \(\chi\) of \(S_n\) such that
+\[
+ \#\{\mu\vdash n:\chi(\mu)<0\}\ \ge\ \frac{534}{1000}\,p(n)
+ \ >\ N_-((1^n)).
+\]
+\end{verified}
+\begin{proof}
+Here is the counting argument and the precise input from the formal
+proof. At arbitrarily large degrees the fitted construction produces
+one row ending in \(1\) and an integer \(M\) with
+\(M^2-M\le n\le M^2+M\). Write \(r\) for its number of parts
+before the last part. Then \(16M\le25r^2\) and \(r^2\le M\).
+At least \(534p(n)/1000\) classes pass the regularity tests
+with \(1\le f_1\le\lfloor3M/5\rfloor\), where \(f_1\) counts fixed points.
+
+For each such profile the verified integral estimates give the
+coefficients in \eqref{frob} the bounds
+\[
+ A>0,\qquad |B-r^2A|\le MA/50.
+\]
+Consequently \(f_1 A-B\le(3/5-16/25+1/50)MA=-MA/50<0\).
+The row is fixed before the choice of profile. The character
+interpretation proved below therefore turns the entire selected
+set into strictly negative conjugacy classes of one irreducible
+representation. The inequality for sign follows from its exact count.
+The complete formal proof is \texttt{OPAC038.unbounded\_margin}
+in \texttt{QuantRateCount.lean}. The strict comparison is also
+verified directly by \texttt{OPAC038.disproof}.
+\end{proof}
+
+\newpage
+\subsection*{Two unconditional consequences of Theorem A}
+
+Write \(s_-(n)=(p(n)-q(n))/2\) for the sign count. Let
+\(N_0(\lambda)\) count the classes on which \(\chi^\lambda\)
+vanishes. The two proportions of interest are
+\[
+ a_n(\lambda)=\frac{N_-(\lambda)}{p(n)},\qquad
+ b_n(\lambda)=\frac{N_-(\lambda)}{p(n)-N_0(\lambda)}.
+\]
+The second denominator is positive since a character takes its
+positive degree at the identity. Thus \(b_n(\lambda)\ge a_n(\lambda)\)
+for every row, with equality for sign. The following deductions
+use only Theorem~A and elementary counting.
+
+\head{Miller's question about nonzero entries.}
+The remark following OPAC-038 credits Alex Miller with asking which
+row maximises \(b_n\) and suggests that sign may fail to do so
+\cite{hopkins}. In every degree furnished by Theorem~A, its witness
+\(\lambda\) satisfies
+\[
+ b_n(\lambda)\ \ge\ a_n(\lambda)\ \ge\ 0.534
+   \ >\ \frac{s_-(n)}{p(n)}=b_n((1^n)).
+\]
+In particular the advantage over sign is at least \(3.4\) percentage
+points even after zero entries are removed. This excludes eventual
+maximality of sign for Miller's statistic. Identifying a maximising
+row remains a separate question.
+
+\head{Parity balance for nonlinear characters.}
+Write \(E^-,E^0,E^+\) for the numbers of even conjugacy classes
+on which the character is negative, zero or positive, respectively.
+Use \(O^-,O^0,O^+\) for the corresponding odd classes. Since sign
+is negative precisely on odd classes,
+\[
+ \begin{aligned}
+ N_-(\lambda)&=E^-+O^-,\\
+ s_-(n)&=O^-+O^0+O^+,\\
+ N_-(\lambda)-s_-(n)&=E^--(O^++O^0).
+ \end{aligned}
+\]
+In particular the negative odd entries cancel. On the same sequence
+of degrees Theorem~A gives the quantitative violation
+\[
+ E^--(O^++O^0)\ \ge\ \frac{17}{500}\,p(n)+\frac{q(n)}2>0.
+\]
+Every one-dimensional representation of \(S_n\) sends all
+transpositions to the same sign, since they are conjugate
+involutions. As transpositions generate \(S_n\), only the trivial
+and sign characters can occur in dimension one. Neither beats
+sign, so each witness above is nonlinear.
+
+\head{What follows without an all-degree estimate.}
+Writing \(m_n=\max_{\lambda\vdash n}a_n(\lambda)\) and
+\(\widetilde m_n=\max_{\lambda\vdash n}b_n(\lambda)\), we obtain
+\[
+ \limsup_{n\to\infty}\widetilde m_n\ \ge\
+ \limsup_{n\to\infty}m_n\ \ge\ 0.534.
+\]
+A bound on the lower limit requires control across all large degrees.
+
+\newpage
+\head{A separate question about all degrees.}
+Theorem~A rules out any threshold beyond which sign is always
+maximal. It does not assert that a competing row wins in every
+large degree. Sections~\ref{row}--\ref{finish} give a proposed
+stronger asymptotic and its paper proof. The formal proof uses a
+fixed window, a fixed radius and an unbounded sequence of fitted
+rows. It requires neither the limit nor Proposition~\ref{target}
+in its full generality.
+
+\begin{theorem}[All-degree asymptotic, paper argument]\label{main}
+
+Fix \(0<\gamma<1\), put \(\alpha=\pi/\sqrt6\) and
+\(s=\sqrt n/\alpha\). For the row \(\lambda_n\) of
+Section~\ref{row}, with \(r\sim\sqrt{\gamma s}\) parts preceding
+a final singleton, the asserted limit is
+\[
+         \lim_{n\to\infty}\frac{N_-(\lambda_n)}{p(n)}
+                = 1-\e^{-\gamma}.
+\]
+\end{theorem}
+
+The choice \(\gamma=16\alpha/25\) gives \(r\sim(4/5)n^{1/4}\)
+and a predicted limit \(0.55993458\ldots\). In particular this would
+give a strict violation in every sufficiently large degree.
+The argument fixes \(\gamma\) before taking the limit. It supplies
+no numerical threshold for \(n\).
+
+\head{Reduction to two integrals.}
+Write \(f_k\) for the multiplicity of \(k\) in the column \(\mu\).
+When \(f_1\ge1\), set \(b_k=f_k-\ind_{k=1}\).
+Write \(\lambda=(H_0^{N_0},\ldots,H_L^{N_L},1)\) and group the first
+\(r\) variables into consecutive blocks \(I_l\) of sizes \(N_l\).
+Write \(l(i)\) for the block of \(i\), \(h_i=H_{l(i)}\) and
+\(\mc D=\prod_l N_l!\). Define
+\begin{align}
+ S_k&=\sum_{i=1}^r z_i^k,\qquad Q=S_1 S_{-1},\nonumber\\
+ F&=\prod_i z_i^{-h_i}\prod_{k:b_k>0}S_k^{b_k}
+       \prod_{l(i)<l(j)}(1-z_j/z_i)
+       \prod_{\substack{i<j\\l(i)=l(j)}}(1-z_j/z_i)(1-z_i/z_j).
+       \label{density}
+\end{align}
+Both \(F\) and \(Q\) are unchanged by a common nonzero scaling of the
+nodes. In constant-term notation put \(A=\ct F,\ B=\ct(QF)\). Then
+\begin{equation}\label{frob}
+                 \mc D\,\chi^\lambda(\mu)=f_1 A-B .
+\end{equation}
+Indeed, in the Frobenius formula~\cite[Theorem 5.15.1 and Remark 5.15.2]{frob}
+divide the Vandermonde by its leading monomial. The coefficient of
+the last variable \(w\) in
+\(\prod_i(1-w/z_i)\prod_k(S_k+w^k)^{f_k}\)
+is \((f_1-Q)\prod_k S_k^{b_k}\). The remaining forward factors within
+each block may be averaged over that block since the other terms are
+symmetric there. For \(m\) variables, \(V(z)=\prod_{i<j}(1-z_j/z_i)\)
+satisfies \(\sum_{\pi\in S_m}V(z_\pi)=V(z)V(z^{-1})\), by expanding
+the determinant in \(V(z)=\det(z_i^{m-j})/\prod_i z_i^{m-i}\).
+This gives precisely \eqref{frob}, including its positive factorial.
+
+\begin{proposition}[All-degree integral comparison, paper argument]\label{target}
+Uniformly on the set of columns specified in Lemma~\ref{profiles}
+there is a positive real number \(\mc M_f\) such that
+\begin{equation}\label{targeteq}
+ A=(1+o(1))\mc M_f,\qquad B-r^2 A=o(\sqrt n)\mc M_f .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{main} from Proposition~\ref{target}]
+For a uniform partition of \(n\), removing \(j\) ones gives
+\(\Prb(f_1\ge j)=p(n-j)/p(n)\).
+The Hardy--Ramanujan formula~\cite{nist} gives
+\(\Prb(f_1\ge\lceil xs\rceil)\to\e^{-x}\) for fixed \(x\ge0\).
+In particular \(f_1=0\) has probability \(o(1)\).
+Both constant terms are real. By \eqref{targeteq}, \(A>0\) and
+\(B/(sA)=\gamma+o(1)\). For any fixed \(0<\epsilon<\gamma\),
+\eqref{frob} is strictly negative for \(f_1/s<\gamma-\epsilon\)
+and strictly positive for \(f_1/s>\gamma+\epsilon\) on the stated set.
+The omitted columns have probability \(o(1)\). Letting \(\epsilon\)
+decrease to zero proves the limit, with zeros counted as nonnegative.
+\end{proof}
+
+\head{Plan of the comparison.}
+The central region has one free rotation. In each block we cancel
+the first variation of the logarithm relative to a compact Gaussian
+ensemble. Small fluctuations in the remaining phase then add in
+variance. For a point outside this region, we put its exceptional
+coordinates at the centre and delete only their incident factors
+within their own blocks. The cost of deletion must be paid for
+each label separately. The larger powers control the first block.
+The smaller powers must also offset the increase in the factors
+between different blocks. The same positive mass \(\mc M_f\)
+will be used for both estimates.
+
+\section{One row for each degree}\label{row}
+
+Put \(M=\sqrt n,\ T=\log M,\ v=T^{-1/3},\ K=\lfloor M^{17/20}\rfloor\).
+Take \(N=N_0\) to be the largest power of two not exceeding
+\(\sqrt M/T^5\). For \(l\ge1\) put \(R_l=\sum_{g<l}N_g\).
+Take \(N_1\) to be the nearest positive odd integer to \(vR_1\)
+and \(N_l=\lceil vR_l\rceil\) thereafter. Stop at the first \(L\)
+with \(r=\sum_{l=0}^L N_l\ge\sqrt{\gamma s}\). Set \(p_l=N_l/R_l\)
+for \(l>0\). With constants allowed to depend on fixed \(\gamma\),
+\begin{gather}
+ p_l=(1+o(1))v,\qquad r^2/s=\gamma+o(1),\qquad
+ L=O(v^{-1}\log T),\quad Lv^2=o(1),\label{counts}\\
+ N_{\min}:=\min_l N_l\gg \sqrt M/T^6,\qquad
+ \sum_{l>0}N_l^2=O(vM).\nonumber
+\end{gather}
+Indeed \(vN\to\infty\), successive totals grow by at least \(1+v/2\),
+and \(r/N=O(T^5)\). The sum of squares follows by bounding
+each later size by \(O(vr)\).
+
+Let \(d_0=0\) and set, for \(1\le l\le L\),
+\begin{equation}\label{height}
+ d_l=M^{-2/3+l/(3(L+1))},\qquad
+ H_l=\operatorname{round}\left(\frac{s\log(1+p_l)/N_l-R_l}{d_l}\right)
+\end{equation}
+initially, resolving ties upwards. Add the unique integer in
+\([0,N)\) to \(H_1\) that makes
+\(H_0=(n-1-\sum_{l>0}N_l H_l)/N\) integral. This works because
+\(\gcd(N_1,N)=1\). We use these heights in \(\lambda_n\).
+
+Write \(\negli\) for a bound \(O_{A,R,\gamma}(T^{-A})\) for every
+fixed \(A>0\), possibly different at each occurrence. Here \(R\) is
+a fixed large box radius chosen below. We call such errors negligible and may multiply them
+by any fixed power of \(T\). All constants implicit in \(O_R\)
+and \(o_R\) also allow dependence on \(\gamma\). Since \(T/(L+1)\gg T^{2/3}/\log T\),
+\(d_g/d_l=\negli\) for \(g<l\).
+Now \(s\log(1+p_l)/p_l-R_l^2\asymp M\) by \(\gamma<1\).
+Rounding and adjustment change \(d_l R_l H_l\) by \(O(M^{2/3})\).
+Thus \(H_l\asymp M/(R_l d_l)\) for \(l>0\),
+\(\sum_{l>0}N_l H_l\ll M^{5/3}\) by depth separation, and
+\(H_0\sim M^2/N\). These bounds give \(H_0>\cdots>H_L>1\).
+The row depends only on \(n,\gamma\).
+
+\section{Uniform estimates for a typical column}
+
+Angles are in radians. Write \(D(u)=|1-\e^{\ii u}|\) and
+\(U_a(u)=\min(1,D(u)^2/a^2)\), \(V_a(u)=\log(1+D(u)^2/a^2)\).
+All errors below are uniform on the indicated sets.
+
+\begin{lemma}\label{profiles}
+A set of \((1-o(1))p(n)\) columns satisfies \(f_1\ge1\),
+\(b_k=0\) for \(k>CMT\), \(kb_k\le CMT\), and
+\begin{align}
+ \abs{\sum_{k\le j}(kb_k-s)}
+ &\ll MT\sqrt j+j^2+1\qquad (1\le j\le K),\label{prefix}\\
+ \sum_{k>K} k^2 b_k&\asymp M^3,\qquad \sum_{k>K} k^4 b_k\ll M^5,
+ \label{moments}\\
+ \sum_{k>K} b_k(1-\cos ku)&\gg M U_{1/M}(u).\label{highfloor}
+\end{align}
+For \(M^{-2/3}/2\le t\le 2M^{-1/3}\) and all \(u\),
+\begin{align}
+ \sum_{k\le K} b_k\e^{-kt}(1-\cos ku)
+ &\ge (1-o(1))\,\frac s2
+          \log\left(1+\frac{D(u)^2}{4\sinh^2(t/2)}\right).\label{logfloor}
+\end{align}
+For each \(a=d_l,\ l>0\), and \(a/2\le t\le2a\) the portion on
+\(1/a\le k\le2/a\) is at least \(c M U_a(u)\).
+\end{lemma}
+
+\begin{proof}
+Use independent geometric variables \(f_k\) with
+\(\Prb(f_k\ge m)=\e^{-km/s}\) for integer \(m\ge0\), as in
+the conditioning method of Fristedt~\cite{fristedt}. Given
+\(\sum k f_k=n\) the law is uniform. The conditioning probability is
+\[
+ p(n)\e^{-n/s}\prod_{k\ge1}(1-\e^{-k/s})\gg M^{-2}.
+\]
+Indeed the negative log of the product is
+\(\sum_{j\ge1}1/[j(\e^{j/s}-1)]\le\alpha^2 s\), and
+\(p(n)\sim\e^{2\alpha M}/(4\sqrt3\,n)\) by~\cite{nist}.
+We prove all bounds with failure probability \(o(M^{-2})\)
+before conditioning, except for \(f_1\ge1\) which follows after
+conditioning by the deletion identity in Section~1.
+
+Let \(Y_k=k f_k/s\). Then \(\Prb(Y_k>x)\le\e^{-x}\)
+for \(x\ge0\), and \(\E Y_k=(k/s)/(\e^{k/s}-1)\).
+For real finitely supported weights \(c_k\), expansion of the
+exponential using \(\E Y_k^m\le m!\) gives
+\(\E\e^{z(Y_k-\E Y_k)}\le\e^{Cz^2}\) for real \(|z|\le1/4\).
+Multiplication and the exponential Markov inequality, taking the
+parameter to be a small constant times
+\(\min(x/\sum c_k^2,1/\max|c_k|)\), give
+\begin{equation}\label{bern}
+ \Prb\left(\abs{\sum c_k(Y_k-\E Y_k)}>x\right)
+ \le 2\exp\left[-c\min\left(\frac{x^2}{\sum c_k^2},
+                                    \frac{x}{\max|c_k|}\right)\right].
+\end{equation}
+We omit identically zero weights. A union bound first gives support
+up to \(J=\lceil CMT\rceil\), using \(\sum_{k>J}\e^{-k/s}\),
+and \(\max_{k\le J}Y_k\le CT\), for \(C\) large. For prefix sums
+take \(x=C'T\sqrt j\) in \eqref{bern} with unit weights and \(C'\)
+large. The mean error after multiplying by \(s\) is \(O(j^2)\)
+since \(\E Y_k=1+O(k/s)\) there. Removing a singleton costs one.
+For \(m=2,4\), take \(c_k=k^{m-1}\) through \(J\) and \(x=M^m\).
+The exponent is \(\gg M/T^{2m-1}\), and the mean sum is \(O(M^m)\)
+by exponential decay beyond \(k=s\). Multiplying by \(s\) gives
+the upper bounds in \eqref{moments}.
+
+\head{Uniformity at small angles.}
+Use \(0\le u\le\pi\) by periodicity and symmetry. For
+\(q>0\) set \(W_q(u)=\min(1,u^2/q^2)\).
+For the sum in \eqref{logfloor} keep only
+\(T^4\le k\le K\) and apply \eqref{bern} to
+\[
+ c_k=\frac{\e^{-kt}(1-\cos ku)}{k W_t(u)}
+\]
+with the continuous value at zero. These are \(O(1/k)\), since for
+\(u\le t\) the numerator is bounded by \(\e^{-kt}k^2u^2/2\).
+Both \(\sum c_k^2\) and \(\max |c_k|\) are \(O(T^{-4})\).
+The deviation at \(x=T^{-1/2}\) has probability at most
+\(2\e^{-cT^3}\). For the indicated band take \(q=a\) in the
+denominator and keep only indices in the band. For the high band
+\(s\le k\le2s\) take \(q=1/s\) and omit \(\e^{-kt}\). The same
+bounds hold since \(kq\le2\) on either band.
+
+These estimates hold simultaneously up to an additional \(o(T^{-1/2})\)
+error. In fact, take meshes of spacing at most \(M^{-12}\) in \(u,t\)
+including endpoints, and use the finitely many band choices.
+On \(u\le q\) write the quotient
+\((1-\cos ku)/W_q(u)=(kq)^2\int_0^1(1-z)\cos(kuz)\dd z\).
+On \(u\ge q\) use \(1-\cos ku\). The pieces agree and their first
+derivatives, including the exponential and \(1/k\), are \(O(M^4)\)
+since \(k=O(M)\), \(q\le1\), and \(q\) is fixed or \(t\).
+The bound on \(\max Y_k\) makes the interpolation error negligible.
+The union bound over the polynomial size mesh preserves the required
+failure probability.
+
+\head{Deterministic sums.}
+For \(m\to\infty\), real or integral,
+\begin{equation}\label{bands}
+ \sum_{m\le k\le2m}(1-\cos ku)\gg m\min(1,m^2 u^2).
+\end{equation}
+For \(mu\le1\) use the quadratic lower bound on \([0,2]\).
+For \(1\le mu\le10\) the normalised sum converges uniformly to
+\(\int_1^2(1-\cos(y\,mu))\dd y\) in the sense of a Riemann sum,
+whose integral has positive minimum in this range.
+For \(mu>10\) the geometric sum of exponentials has modulus at most
+\(\pi/u\). The band means \(\E Y_k\) are bounded below there,
+and \(\e^{-kt}\ge\e^{-4}\) on the low band. The uniform deviations
+just proved yield both band bounds. Sending \(u\to0\) in
+\eqref{highfloor} gives the remaining second moment lower bound.
+
+For the full low sum the means are \(1+O(K/s)\).
+The identity
+\[
+ \sum_{k\ge1}\e^{-kt}(1-\cos ku)/k
+   =\tfrac12\log(1+D(u)^2/(4\sinh^2(t/2)))
+\]
+follows by expanding the logarithm. The right side is \(\gg W_t(u)\).
+The tail above \(K\) is \(o(W_t(u))\), using \(Kt\gg M^{17/20-2/3}\)
+and the same quotient estimate. For \(u\le M^{-1/6}\) the discarded
+initial sum is \(O(T^8 u^2)=o(W_t(u))\). For larger \(u\) it is
+\(O(\log T)\) against a right side \(\gg T\).
+All retained terms have \(k>1\). Multiplication by \(s\) now proves
+\eqref{logfloor} for the \(b_k\).
+\end{proof}
+
+Fix one such column for the rest of the proof. Put
+\(D_k=\sum_l N_l\e^{-kd_l}\). We record two consequences. First,
+\(\sum b_k\ll MT^2,\ \sum_{k\le K} kb_k\ll MK\), and
+\(\sum_{k>K}k^3 b_k\ll M^4\) by Cauchy--Schwarz. For \(l>0\),
+\(a=d_l,\ j=1,2,\ h=0,1,2\), and any fixed \(\xi>0\),
+\begin{equation}\label{decay}
+ \sum_{k\le K}\frac{k^j b_k\e^{-\xi ka}}{D_k^h}
+       \ll_{\xi} \frac{M}{R_l^h a^j}.
+\end{equation}
+Here \(D_k\ge R_l\e^{-kd_{l-1}}\) absorbs at most half the decay
+for large \(M\). Partial summation of \eqref{prefix} gives the bound
+for \(j=1\), since \(T\sqrt a=o(1)\) and \(Ma\to\infty\).
+For \(j=2\) absorb another factor \(ka\) into the exponential.
+
+\begin{lemma}[One pair in different blocks]\label{angular}
+Suppose \(a=d_l,\ l>0\), \(t,h=(1+o(1))a\) and positive numbers
+\(C_k\le(1+o(1))r\) satisfy \(C_k\le2R_l\) on
+\(1/a\le k\le2/a\). Uniformly in \(u\), for some \(c>0\)
+depending only on \(\gamma\),
+\begin{align}
+ \sum_{k\le K}\frac{b_k\e^{-kt}(1-\cos ku)}{C_k^2}
+ &\ge \tfrac12\log\left(1+\frac{D(u)^2}{4\sinh^2(h/2)}\right)
+       +c\left(V_a(u)+\frac M{R_l^2}U_a(u)\right).\label{pair}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose fixed \(\gamma<\zeta<1\). Use fraction \(\zeta\) of the
+left side in \eqref{logfloor} with the global bound on \(C_k\).
+The coefficient of \(V_a/2\) obtained is \(\zeta/\gamma+o(1)>1\).
+Indeed for \(z\ge0\) and \(b>0\), \(\log(1+bz)\) lies between
+\(\min(1,b)\) and \(\max(1,b)\) times \(\log(1+z)\), by concavity.
+This also compares the first term on the right to \(V_a/2\).
+Use the remaining fraction on the stated band with \(C_k\le2R_l\).
+\end{proof}
+
+\section{The compact reference integrals}\label{ensemble}
+
+In this section \(N\) denotes the full size of any one block and
+\(s\) in a trace subscript denotes a real trace value.
+Fix \(1\le p\le N\). On \([-3R,3R]^p\) let
+\[
+ w_p(x)=e^{-N\sum x_i^2/2}\prod_{i<j}(x_i-x_j)^2,\qquad
+ Z_p=\int w_p(x)\,dx,\qquad dP_p=w_p\,dx/Z_p .
+\]
+Use \(Z_0=1\). These constants depend on \(R,N\) throughout the
+section. Write \(h(x)=\max(-R,\min(R,x))\). Take as \(\nu\) the
+mean empirical distribution of \(h(x_i)\) at \(p=N\). It is a
+symmetric probability on \([-R,R]\). This same choice works in the
+top block, including the trace constraint.
+
+\head{Concentration on a box.}
+We include the argument for the variance bound to make its uniformity
+under a change of weight explicit. See also Breuer and
+Duits~\cite[Proposition 4.4]{bd}.
+
+For real Lipschitz \(F\) put \(S_F=\sum_i F(x_i)\) and
+\(L_F=\operatorname{Lip}(F)\). For any \(t\in\mathbb R\),
+\[
+ \mathbb E_p e^{t(S_F-\mathbb E_p S_F)}
+ \le e^{9R^2 L_F^2 t^2/2}.
+\]
+To prove this, tilt by \(e^{tS_F}\) and form the orthonormal
+polynomials \(P_0,P_1,\ldots\) for the one-variable measure
+\(d\lambda=e^{-Nx^2/2+tF(x)}dx\) on the box. Gram–Schmidt applies
+since any nonzero polynomial has positive squared integral. Let
+\[
+ K_p(x,y)=\sum_{j=0}^{p-1}P_j(x)P_j(y).
+\]
+The tilted joint law equals \(\det(P_{i-1}(x_j))^2\prod_j d\lambda(x_j)/p!\).
+The leading coefficients give the Vandermonde up to a constant.
+Integrating the two determinant expansions forces equality of the
+permutations and gives the factor \(p!\). Leaving one or two
+coordinates unintegrated gives the counting densities
+\(K_p(x,x)\) and \(K_p(x,x)K_p(y,y)-K_p(x,y)^2\) for single labels
+and ordered distinct pairs. For two labels the surviving permutations
+either agree or interchange those two labels, with opposite signs.
+It follows by \(\int K_p(x,y)^2\,d\lambda(y)=K_p(x,x)\) that
+\[
+ \operatorname{Var}_t S_F
+ =\tfrac12\iint(F(x)-F(y))^2K_p(x,y)^2\,d\lambda(x)d\lambda(y)
+ \le L_F^2\operatorname{Var}_t S_{\mathrm{id}} .
+\]
+The last variance equals
+\[
+  \sum_{j<p}\left(\|xP_j\|_2^2-
+         \sum_{k<p}|\langle xP_j,P_k\rangle|^2\right)
+  =|\langle xP_{p-1},P_p\rangle|^2\le 9R^2.
+\]
+The equality uses only the degrees of the polynomials. The log moment generating function
+has second derivative equal to this tilted variance, with the
+appropriate Lipschitz factor for \(F\). Integrating twice proves the
+claim for both signs of \(t\).
+
+Apply it to \(F_j=(h/R)^j\), of Lipschitz constant at most \(j/R\).
+For \(X_j=S_{F_j}-\mathbb E_p S_{F_j}\),
+\[
+ P_p(|X_j|\ge u)\le 2e^{-u^2/(18j^2)},\qquad
+ \mathbb E_p e^{X_j^2/(36j^2)}\le3.
+\]
+The second bound follows by integrating the first. Define
+\(\widehat Y_p=\sum_{j\ge1}2^{-j}|X_j|\). The weights
+\(j2^{-j}/2\) sum to one, so convexity gives
+\[
+ \mathbb E_p e^{\widehat Y_p^2/144}\le3.
+\]
+For the comparison of lists with different lengths, define
+\[
+ Y(z_1,\ldots,z_N)=\sum_{j\ge1}
+    \frac{|\sum_{i=1}^N z_i^j-N\int t^j\,d\nu(t)|}{(2R)^j}
+ \qquad (|z_i|\le R).
+\]
+Let \(Y^{\rm clip}(x)\) be \(Y\) evaluated on the list \(h(x_1),\ldots,h(x_p),0^m\), with
+\(m=N-p\) and the original full centre \(\nu\). At zero tilt
+the first \(p\) polynomials
+are the same ones used for \(N\). The expectation difference for
+\(S_{F_j}\) is at most \(m\), by summing the missing diagonal terms
+and \(|F_j|\le1\). Hence \(Y^{\rm clip}\le\widehat Y_p+m\).
+On the smaller box \([-R,R]^p\) this is the desired statistic
+on the unmodified coordinates padded by zeros. Clipping matters,
+since a raw coordinate larger than \(2R\) in absolute value can
+make the infinite moment sum diverge.
+
+\head{Deletion and large coordinates.}
+
+For every real \(x\),
+\[
+ \tfrac12\int_{-1}^1 \log|t-x|\,dt\ge -1.
+\]
+In fact the integral of the negative part over any interval is bounded
+by \(\int_{-1}^1-\log|u|\,du=2\). Integrating a new coordinate
+over \([-1,1]\) and applying Jensen shows
+\[
+  Z_p\ge 2e^{-N/2-2(p-1)}Z_{p-1},\qquad
+  Z_{N-m}/Z_N\le e^{3Nm}.
+\]
+Conversely, if one coordinate has \(|x_i|\ge R/64\), drop it
+using each distance bound \(6R\). A union bound gives
+\[
+ P_p\!\left(\max_i|x_i|\ge R/64\right)
+ \le p(6R)^{2p-1} e^{-NR^2/8192+3N}.
+\]
+This is \(O(e^{-cN})\) for sufficiently large fixed \(R\). The
+coefficient \(3\) in the deletion cost is independent of \(R\).
+
+\head{The trace constraint.}
+
+For a constrained top list of \(p>0\) points let
+\(\Sigma_s=\{x\in[-R,R]^p:\sum_i x_i=s\}\), with measure
+\(d\lambda_s=dx_1\cdots dx_{p-1}\) after eliminating the last point.
+For \(g\in[-1,1]\) put \(y_i=x_i+(g-s)/p\). Then \(y\) belongs to the
+larger box, the determinant in the variables \(x_1,\ldots,x_{p-1},g\)
+has absolute value one, and
+\[
+ w_p(y)=w_p(x)\exp\big(N(s^2-g^2)/(2p)\big).
+\]
+The determinant follows by adding the first \(p-1\) rows to the
+last. For a nonempty slice and \(p\ge0.9N\), this gives
+\[
+ Y(x)\le \widehat Y_p(y)+m+2(|s|+1)/R .
+\]
+Here \(\sum j2^{-j}=2\), and the inserted zeros do not change.
+If \(|s|\le Rm\), \(0\le a\le1/288\), the previous bounds yield
+\[
+ e^{s^2/2}\int_{\Sigma_s} e^{aY(x)^2} w_p(x)\,d\lambda_s
+ \le \frac{3e^{5/9}}{2}
+       \exp(2a(3m+2/R)^2)\, Z_p .
+\]
+Indeed average over \([-1,1]\), use \(N/(2p)\le5/9\) and
+\(1-N/p\le0\) in the trace exponent, then enlarge the translated
+set to the whole box. Without a trace constraint one has
+\[
+ \int_{[-R,R]^p} e^{aY(x)^2}w_p(x)\,dx
+ \le\int_{[-3R,3R]^p}e^{a(Y^{\rm clip}(x))^2}w_p(x)\,dx
+ \le 3e^{2am^2} Z_p .
+\]
+This also covers \(p=0\) by convention.
+
+For \(p=N\) the trace-zero box mass restricted further to
+\(\max|x_i|\le R/32\) is at least
+\[
+  \frac{1-O(e^{-cN})}{\sqrt{2\pi}} Z_N .
+\]
+For this lower bound start with \(y\) in the box of radius \(R/64\).
+Put \(g=\sum_i y_i\), \(x_i=y_i-g/N\), and use the same determinant.
+Then \(\max|x_i|\le R/32\) and the integral of
+\(e^{-g^2/2}\) on the whole real line is \(\sqrt{2\pi}\). Thus the
+trace-zero law restricted to a central top region has an exponential
+square moment for \(Y\) bounded by an absolute constant. We use this for any measurable region between the trace-zero
+box of radius \(R/32\) and \(\Sigma_0\).
+
+\section{The local logarithm}\label{local}
+
+Return to \(N=N_0\). Define \(\rho=N/\sqrt M\asymp T^{-5}\) and
+\begin{align}
+ \tau=\tau_0&=N\left(\sum_{k>K}k^2 b_k\right)^{-1/2}\asymp\rho/M,
+       \nonumber\\
+ B_l(t)&=\frac{p_l\e^{-t}}{1+p_l\e^{-t}},\qquad
+ J_l=\int_0^\infty t B_l(t)\dd t,\qquad
+ \sigma_l^2=\frac{N_l^2}{sJ_l-R_lN_l},\qquad
+ \tau_l=d_l\sigma_l\quad(l>0).\label{width}
+\end{align}
+Both \(J_l\) and \(\int_0^\infty B_l(t)\dd t=\log(1+p_l)\)
+lie between \(p_l/(1+p_l)\) and \(p_l\).
+Hence \(sJ_l-R_lN_l\asymp Mp_l\), so
+\[
+ \sigma_l^2\asymp R_lN_l/M,\quad
+ \max_{l>0}\sigma_l\ll\sqrt v,\quad
+ \min_{l>0}\sigma_l\gg T^{-6},\quad
+ \tau_g/\tau_l=\negli\quad(g<l).
+\]
+The widths may depend on the column. All the heights remain fixed.
+
+For probability measures \(\eta_l\) on a fixed complex disk of
+radius \(B\), write \(\eta_l(h)=\int h\,d\eta_l\). Put
+\[
+ \begin{split}
+ \mathcal F(\eta)={}&
+ \sum_k b_k\log\left(1+\sum_l
+    \frac{N_l e^{-kd_l}}{D_k}\,\eta_l(e^{ik\tau_l y}-1)\right)
+ -i\sum_l N_lH_l\tau_l\eta_l(y)\\
+ &+\sum_{g<l}N_gN_l\iint
+   \log\frac{1-e^{-(d_l-d_g)+i(\tau_l y-\tau_g x)}}
+             {1-e^{-(d_l-d_g)}}\,d\eta_g(x)d\eta_l(y)\\
+ &+\sum_l N_l^2\iint
+   \log\frac{\sin(\tau_l(x-y)/2)}{\tau_l(x-y)/2}
+                       \,d\eta_l(x)d\eta_l(y).
+ \end{split}
+\]
+Use the value 1 for the sine quotient at zero and the analytic
+logarithm near 1. The estimates below put each argument in this
+neighbourhood, for every choice of probability measures on a spatial
+disk of radius \(B\) once \(M\) is large. Differentiate with respect
+to probability measures along zero-mass directions \(\delta_z-\delta_0\).
+For this differentiation extend the formula locally to finite signed
+measures of mass one on the disk. For each fixed \(n\) the power sums
+with \(b_k>0\) form a finite list and their normalised values stay
+in a disk strictly inside the domain of the logarithm. Continuity in
+total variation thus gives an open neighbourhood of every probability
+on which the directional derivatives are defined. The uniform bounds
+will be evaluated at probabilities only.
+Divide the first derivative in block \(l\) by \(N_l^2\) and the second
+in blocks \(l,j\) by \(N_lN_j\). Kernel size means the supremum on the
+disk, or bidisk, in those directions. One can enlarge \(B\) by a
+fixed factor before estimating to obtain spatial derivative bounds
+on the smaller disk by Cauchy's inequality.
+
+\begin{lemma}[Local expansion]\label{localest}
+Up to a remainder with both normalised kernels bounded by \(\negli\),
+\(\mc F=\sum_l N_l^2 F_l(\eta_l)\), where
+\begin{align}
+ F_0(\eta)&=-\tfrac12\eta(y^2)+\tfrac12\eta(y)^2+E_0(\eta),\nonumber\\
+ F_l(\eta)&=-\tfrac12\eta(y^2)+a_l\eta(y^3)+E_l(\eta)\quad(l>0).
+ \label{Fexp}
+\end{align}
+The two kernels of \(E_0\) are \(O_B(\rho)\). For \(l>0\),
+\(a_l\in\ii\R,\ |a_l|\ll_B\sigma_l\), and both kernels of \(E_l\)
+are \(O_B(v)\). Its first kernel at a symmetric probability on the
+real interval is \(O_B(\sigma_l^2+v\sigma_l)\).
+\end{lemma}
+
+\begin{proof}
+In power-sum logarithms only \(k\) with \(b_k>0\) are included.
+For \(k>K\) all later blocks together cost \(O_B((r/N)\e^{-kd_1/2})\)
+in the normalised power sum, also on differentiating up to twice.
+The top term satisfies \(\max_{b_k>0} k\tau\ll T\rho=o(1)\).
+Expansion of \(\log\eta_0(\e^{\ii k\tau y})\) gives
+\[
+ \ii k\tau\eta_0(y)-\tfrac12(k\tau)^2
+       \big(\eta_0(y^2)-\eta_0(y)^2\big)+O_B((k\tau)^3).
+\]
+The same error holds for both kernels by the convergent series.
+Sum with \(b_k\) and divide by \(N^2\). The second moment sets the
+quadratic coefficient, the cubic error is \(O_B(\rho)\), and after
+the top height the linear coefficient is bounded by
+\[
+ \tau\left(\sum_{k\le K} k b_k+\sum_{l>0} N_l H_l\right)/N^2
+ \ll \tau(MK+M^{5/3})/N^2=\negli
+\]
+by \(\sum k b_k=\sum_l N_lH_l=n-1\). On \(k\le K\) the top
+displacement is negligible since \(K\tau=\negli\).
+
+\head{Separating the remaining blocks.}
+Write \(t_l=kd_l,\ w_l=N_l\e^{-t_l}/D_k\), and
+\(\delta=\max_{l>0}d_{l-1}/d_l=\negli\).
+Using the earlier terms in \(D_k\) gives
+\begin{align*}
+ w_l&\le p_l\e^{-(1-\delta)t_l},\\
+ |w_l-B_l(t_l)|
+ &\le w_l\left(kd_{l-1}+\sum_{j>l}(N_j/R_l)\e^{-t_j}\right).
+\end{align*}
+The second inequality follows by comparison with the denominator
+\(R_l+N_l\e^{-t_l}\). Multiply by
+\(|\e^{\ii\sigma_l t_l y}-1|\le B\sigma_l t_l\e^{B\sigma_l t_l}\).
+The result is \(\negli\) uniformly, using \(kd_{l-1}\le\delta t_l\)
+and \(t_l\le\delta t_j\) for \(j>l\).
+Each weighted displacement and its first direction are
+\(O_B(p_l\sigma_l t_l\e^{-t_l/2})\). Their absolute sum is
+\(O_B(Lv^{3/2})=o(1)\). Products from two distinct blocks are
+\(\negli\), by the same separation. Expanding the logarithm around
+one therefore replaces the low part by a sum over \(l>0\) of
+\[
+ \sum_{k\le K}b_k\,g_l(kd_l),\qquad
+ g_l(t)=\log\big(1+B_l(t)\eta_l(\e^{\ii\sigma_l t y}-1)\big).
+\]
+Indeed mixed terms contain two distinct weighted displacements even
+when differentiated, with a differentiated factor bounded in the same
+way. Equivalently, for two derivatives use the products of the first
+directions divided by the squared trace. All normalised errors remain
+\(\negli\) since \(\sum b_k/N_{\min}^2\) grows only as a power of \(T\).
+These bounds verify the asserted logarithm branches.
+
+For \(a=d_l\), put \(h(t)=g_l(t)/t\), continued to zero.
+Then \(|h(t)|+|h'(t)|\ll_B\e^{-t/4}\), also for the first two kernels,
+by the series at zero and exponential decay for \(t\ge1\).
+In \(a\sum_{k\le K} k b_k h(ka)\) replace \(k b_k\) by \(s\).
+Abel summation against \eqref{prefix} costs
+\(O_B(MT\sqrt a+1/a+a)\), by integrating the bound for \(h'\)
+and including the exponentially small endpoint. Passing to the integral
+costs \(O_B(sa+s\e^{-Ka/4})\). All these errors divided by \(N_l^2\)
+are \(\negli\). The cross logarithm for \(g<l\) is
+\(\log(1-\ii\sigma_l y)+\negli\) by Taylor expansion in \(d_l\)
+and separation. The within-block sine logarithms are \(O_B(\tau_l^2)\).
+In \eqref{height} the normalised linear error, including the integer
+adjustment, is \(O_B(\tau_l(1+N)/N_l)=\negli\).
+
+Consequently the later functional, to this precision, is
+\[
+ \frac{s}{N_l^2}\int_0^\infty g_l(t)\frac{dt}{t}
+ +\frac{R_l}{N_l}\eta_l\big(\log(1-i\sigma_l y)\big)
+ -i\sigma_l\left(\frac{s\log(1+p_l)}{N_l^2}-\frac{R_l}{N_l}\right)\eta_l(y).
+\]
+In its part linear in the measure, the first-order coefficient vanishes
+by \(\int B_l=\log(1+p_l)\). In fact, the coefficients of
+\(\eta_l(y^2)\) and \(\eta_l(y^3)\) in that part are respectively
+\[
+ -\frac{\sigma_l^2}{2N_l^2}(sJ_l-R_l N_l)=-\frac12,\qquad
+ a_l=\frac{\ii\sigma_l^3}{6N_l^2}
+       \left(2R_lN_l-s\int_0^\infty t^2 B_l(t)\dd t\right).
+\]
+Thus \(a_l\) is purely imaginary of size \(O_B(\sigma_l)\).
+The fourth-order remainder in the exponential at real \(t\) is
+bounded on the spatial disk by
+\(C_B(\sigma_l t)^4\e^{B\sigma_l t}\).
+Integrating with \(B_l(t)/t\) and adding the Taylor remainder of
+the cross term gives first kernel \(O_B(\sigma_l^2)\), since
+\((s p_l+R_lN_l)\sigma_l^2/N_l^2=O(1)\).
+
+For the nonlinear part set \(w=B_l(t)\eta_l(e^{i\sigma_l t y}-1)\).
+Both \(w\) and its first directional derivative are bounded by
+\(C_B p_l e^{-t/2}\sigma_l t\). At symmetry \(w\) itself has the
+sharper bound \(C_B p_l e^{-t/2}\sigma_l^2 t^2\). Thus
+\(\log(1+w)-w\) costs \(O_B(v)\) in both kernels after integration and
+normalisation, while the first kernel at symmetry costs
+\(O_B(v\sigma_l)\). These estimates prove the stated decomposition.
+
+\end{proof}
+
+We shall also need the following specific linear coefficient, for \(l>0\),
+\begin{align}
+ H_l^*&=\sum_{k\le K}\frac{k b_k\e^{-kd_l}}{D_k}
+ -\sum_{g<l}\frac{N_g}{\e^{d_l-d_g}-1}
+ +\sum_{j>l}\frac{N_j}{\e^{d_j-d_l}-1},\qquad
+ \frac{\tau_l(H_l^*-H_l)}{N_l}=\negli .\label{radial}
+\end{align}
+To see this, take each measure to be \(\delta_0\) and differentiate
+its normalised first kernel in the new spatial point at zero. In the
+exact formula this gives \(\ii\tau_l(H_l^*-H_l)/N_l\) up to the
+exponentially damped high terms. In the integral expression in the proof
+it is zero, since the nonlinear part starts at order two. Cauchy's
+estimate on the remainder gives \eqref{radial}.
+
+\section{Choosing the complex displacement}\label{trans}
+
+In block \(l\) let \(\nu_l\) be the symmetric mean clipped empirical
+law of Section~\ref{ensemble} with full size \(N_l\). Fix \(R\)
+large but independent of \(n\). Use \(T_l(x)=x+u_l(x)\) for a
+holomorphic map, with \(T_\#\mu\) denoting the list of image measures.
+Put
+\[
+ J_l^T(x,y)=\log(1+D_yu_l(x)),\qquad
+ D_yu(x)=\frac{u(x)-u(y)}{x-y},
+\]
+using the derivative on the diagonal. Define
+\[
+ \mathcal R(\mu)=\mathcal F(T_\#\mu)
+ +\sum_l N_l^2\left(\tfrac12\mu_l(x^2)+
+              \iint J_l^T(x,y)\,d\mu_l(x)d\mu_l(y)\right).
+\]
+The diagonal terms give exactly the scalar Jacobian factors.
+More precisely let \(x_{lj}\) be the source lists, \(\mu_l\) their
+empirical probabilities and
+\(z_{lj}=\exp(-d_l+i(P+\tau_l T_l(x_{lj})))\). Use \(F\) from \eqref{density}. The direct product identity is
+\[
+ F\prod_{l,j}T_l'(x_{lj})=
+ C_{\rm al} e^{\mathcal R(\mu)}
+ \prod_l \left[
+ \tau_l^{N_l(N_l-1)}\,
+ e^{-N_l\sum_j x_{lj}^2/2}
+ \prod_{i<j}(x_{li}-x_{lj})^2\right],
+\]
+where the aligned constant is
+\[
+ C_{\rm al}=\prod_l e^{N_lH_ld_l}
+   \prod_k D_k^{b_k}
+   \prod_{g<l}(1-e^{-(d_l-d_g)})^{N_gN_l}.
+\]
+ Indeed the
+common rotation \(P\) cancels by homogeneity. Each within-block pair
+is a complex sine square, whose quotient by the real scaled squared
+difference extends analytically across the diagonal. Its two factors
+are accounted for by the final term of \(\mathcal F\) and by the
+off-diagonal terms of the double integral of \(J_l^T\). The common rotation will require an additional Jacobian below.
+
+\head{Cancelling the first variation.} On the closed
+disk of radius \(b=16R\) take continuous complex functions holomorphic in
+its interior, with the supremum norm and the maximum over all blocks.
+This space is complete by local uniform convergence of holomorphic
+functions. For \(Hf=(f-f(0))/x\), the maximum modulus principle gives
+\[
+ \|Hf\|\le2\|f\|/b,\qquad
+ \|D_yu\|\le2\|u\|/(b-R)\quad(|y|\le R).
+\]
+Use \(B=10b\) in Lemma~\ref{localest}. In the normalised gradient of \(\mathcal F\)
+remove the potential \(-z^2/2\) in every block and the term
+\(\eta_0(y)z\) in the top block. Denote the rest by \(G_l(\eta;z)\),
+represented modulo constants. Write \(\Pi_l=1\) for later blocks and
+\(\Pi_0 h=h-\nu_0(h)\).
+
+For clarity, \(G_l(\eta;z)\) is the first kernel of the
+\emph{exact} functional \(\mc F\) after these subtractions. It
+includes the small terms coupling different blocks.
+On the subspace \(\nu_0(u_0)=0\) solve
+\[
+ u_l=\Pi_l H\left[-u_l^2/2+G_l(T_\#\nu;x+u_l)
+           +2\int J_l^T(x,y)\,d\nu_l(y)\right].
+\]
+The removed top mean vanishes on this subspace. In fact the normalised first variation of \(\mc R\) at \(\nu\)
+is the expression inside the square brackets minus \(xu_l(x)\),
+modulo constants. Division of the nonconstant part by \(x\)
+explains \(H\) and leaves a possible linear term at the top.
+The linear contribution
+of \(D_yu_l\) to the map has norm at most \(16/[b(b-R)]<1/8\).
+On a ball of radius \(\epsilon\), the remaining nonlinear terms from
+the logarithm and the square have Lipschitz constant \(O_R(\epsilon)\).
+The composed gradient has Lipschitz constant \(o_R(1)\). In detail,
+the change of the spatial variable uses Cauchy on the first kernel,
+while the change in a pushed measure uses the second kernel integrated
+along a linear interpolation of the image measures. Against a difference
+of pushed probabilities the relevant term for a second kernel \(K_{lj}\)
+at an interpolated measure is
+\[
+ \frac{N_j}{N_l}\int
+ \big[K_{lj}(z,T_j(y))-K_{lj}(z,\widetilde T_j(y))\big]\,d\nu_j(y).
+\]
+Its absolute value is at most \(N_j/N_l\) times the supremum of
+the spatial derivative in the second variable times
+\(\|u_j-\widetilde u_j\|\). This uses no continuity of image
+measures in total variation. The factor \(N_j/N_l\)
+appearing for block \(j\) cancels on the diagonal. Off the diagonal the
+kernel is negligible even after summing the count ratios. With
+\(u,\tilde u\) in the ball, this bounds the difference of the
+two composed gradients in block \(l\) by
+\[
+ C_R\big(\delta_l\|u_l-\tilde u_l\|+
+          \epsilon_M \max_j\|u_j-\tilde u_j\|\big),
+ \quad
+ \delta_0=\rho,\quad\delta_l=\sigma_l+v\ (l>0),
+ \quad\epsilon_M=\negli.
+\]
+Here the top mean term has already been removed. Without this
+subtraction its second kernel would be of order one.
+
+Choose \(\epsilon\) small, then \(M\) sufficiently large. The map has
+Lipschitz constant below \(1/2\) and its value at zero tends to zero. Thus it maps the ball into itself.
+The fixed point is unique in the ball. Applying the same estimates
+blockwise and absorbing the diagonal Lipschitz term gives
+\[
+ \|u_0\|\ll_R \rho,\qquad \|u_l\|\ll_R\sigma_l\quad(l>0).
+\]
+For the second bound one uses the sharper first kernel at the symmetric
+reference. On radius \(4R\) the same estimates hold for the first two
+derivatives by Cauchy. In these blockwise bounds the off-diagonal terms are negligible even
+when the other displacements are only bounded by the fixed ball radius. The transformation
+\(u_l(z)\mapsto-\overline{u_l(-\bar z)}\) preserves the equation by
+symmetry of each reference measure and the real parameters. This
+proves \(T_l(-x)=-\overline{T_l(x)}\) and \(\mathcal R(\nu)\in\mathbb R\).
+The first variation of \(\mathcal R\) at \(\nu\) is zero on zero-mass
+directions in later blocks. Its normalised top gradient is affine
+with slope \(\beta=O_R(\rho)\), because the projection subtracts only
+a constant after applying \(H\).
+
+For a later block the only leading term beyond the linear operator
+\(\mathcal L u=2H\int D_yu\,d\nu_l(y)\) is \(a_l x^2\). Indeed
+\[
+ (1-\mathcal L)u_l=a_l x^2+O_R(\sigma_l^2+v\sigma_l)
+\]
+by the symmetric gradient estimate, the Hessian bound on \(E_l\), the
+cubic substitution error and the square terms. A negligible error is
+absorbed here because the smallest \(\sigma_l\) is bounded below by
+an inverse power of \(T\). Since \(\mathcal L(x^2)=2\) and
+\(\mathcal L(1)=0\), the bounded inverse gives
+\[
+ u_l(x)=a_l(x^2+2)+O_R(\sigma_l^2+v\sigma_l),\qquad
+ J_l^T(x,y)=a_l(x+y)+O_R(v)
+\]
+on the bidisk of radius \(4R\), also at coincident arguments. The
+additive term \(a_l(x+y)\) integrates to zero against two zero-mass
+directions.
+
+\head{Controlling fluctuations.}
+For a source list write \(A_l=N_l(\mu_l-\nu_l)\),
+\(g_0=A_0(x)\) and
+\[
+  Y_l=\sum_{j\ge1}\frac{|A_l(x^j)|}{(2R)^j}.
+\]
+Take the exact single-block slices
+\[
+  \Xi_l(\mu_l)=\mathcal R(\nu_0,\ldots,\mu_l,\ldots,\nu_L)
+             -\mathcal R(\nu)
+       -\mathbf1_{l=0}(N_0\beta g_0+g_0^2/2).
+\]
+Then
+\[
+  \mathcal R(\mu)=\mathcal R(\nu)+N_0\beta g_0+g_0^2/2+
+            \sum_l \Xi_l(\mu_l)+E(\mu),
+\]
+\[
+  |\Xi_0|\ll_R \rho Y_0^2,\qquad |\Xi_l|\ll_R vY_l^2\ (l>0),\qquad
+  |E|\le\epsilon_M\sum_l Y_l^2
+\]
+with \(\epsilon_M\) negligible. For the slice bounds integrate the
+second derivative along the path from \(\nu_l\) to \(\mu_l\).
+In the top block the difference between \(T_0(x)T_0(y)\) and \(xy\)
+is \(O_R(\rho)\). In the later blocks use the cancellation in \(J_l^T\).
+To estimate \(E\), change one block at a time and subtract the
+corresponding single-block change. The fundamental theorem of calculus
+twice bounds the remainder by the sum of mixed second kernels paired
+with \(A_l\otimes A_j\). More explicitly, if \(K(x,y)=\sum c_{ab}x^ay^b\) is one
+of the normalised kernels bounded by \(C\) on the bidisk of
+radius \(4R\), Cauchy's estimate gives
+\[
+ \left|\iint K\,dA_l\,dA_j\right|
+ \le C\sum_{a,b\ge1}\frac{|A_l(x^a)||A_j(y^b)|}{(2R)^{a+b}}
+ = C Y_lY_j.
+\]
+The zero total masses eliminate every term with \(a=0\) or \(b=0\).
+This applies throughout the segments of probabilities, including
+lists padded by zeros. Summing uses \(2Y_lY_j\le Y_l^2+Y_j^2\). Finally
+\[
+ \Xi_l(({-\mathrm{id}})_\#\mu_l)=\overline{\Xi_l(\mu_l)}\quad(l>0).
+\]
+Indeed reflection in the varying block reflects all the
+source measures, as each fixed \(\nu_j\) is symmetric. The
+transport maps then conjugate the node values and every analytic
+logarithm. This will make the mean of each later slice real.
+
+\head{Centring the top replacement.}
+
+One can arrange that the top replacement is exactly at the centre.
+First finish the preceding argument with the constraint
+\(\nu_0(u_0)=0\). Then set \(c=\tau_0 u_0(0)\) and use
+\[
+ \widehat u_l(x)=u_l(x)-c/\tau_l,\qquad
+ \widehat T_l(x)=x+\widehat u_l(x)
+\]
+in every block, including the top block. Here \(c\) is purely
+imaginary. This operation makes \(\widehat u_0(0)=0\).
+For \(l>0\), \(|c|/\tau_l\) is negligible by scale separation.
+The derivative estimates, symmetry and divided differences persist.
+The new top displacement need not have zero \(\nu_0\)-mean.
+There is no second application of the fixed point equation to it.
+
+On the entire source box and on lists with inserted zeros every
+node is multiplied by the same positive number \(\lambda=e^{-ic}\).
+The power sums acquire a factor
+\(\lambda^{\sum k b_k}\) in their product and the height monomial
+acquires \(\lambda^{-\sum_lN_lH_l}\). The exponents cancel by
+the degree identity. All node ratios and all scalar derivatives
+are unchanged. This also holds at the level of the logarithm,
+since the change in each power-sum logarithm is real. In particular
+\(\mathcal R\) as a functional of the source probabilities,
+\(\mathcal R(\nu)\), its slices and the slope \(\beta\) are unchanged.
+This invariance uses both the low and high powers and all
+the height factors. The high product alone is not invariant.
+Henceforth use these normalised displacements,
+with hats suppressed, before applying any cutoff. No invariance
+of the transition region under the translation is assumed.
+
+\section{A contour chosen in two stages}\label{contour}
+
+All real variables initially range over \(\R/(2\pi\mathbb Z)\).
+We denote shortest distance by \(|\cdot|_{\T}\), using shortest
+representatives for local differences. Write \(\theta_i\) for the
+undeformed angles. We use nodes
+\[
+ z_i=\exp\big(-d_{l(i)}+\ii(\theta_i+\Delta_i)\big)
+\]
+with complex \(\Delta_i\). First deform the top variables using
+only the top angles. For each fixed choice of those angles we then
+deform the other circles separately. Let \(\mc J\) denote the
+determinant for the first deformation times the product of the
+one-dimensional derivatives for the second.
+
+\begin{lemma}[Iterated integration]\label{iterate}
+For a periodic, continuous, piecewise smooth top displacement with
+bounded first derivatives on finitely many pieces, and periodic smooth
+later displacements in their own angles depending measurably on the
+top angles, one has for any Laurent polynomial \(G\)
+\[
+ \ct G=\int G(z)\mc J\,\frac{d^r\theta}{(2\pi)^r},
+\]
+provided the displacements and the indicated derivatives are bounded.
+\end{lemma}
+\begin{proof}
+At fixed top angles the integral on each later circle annihilates
+all nonzero powers by taking a primitive, and integrates the constant
+to one. The resulting Laurent polynomial in the top nodes is independent
+of the later contours. For the top variables use the homotopy
+\(\theta\mapsto\theta+t\Delta\) for \(0\le t\le1\).
+The product of the Laurent polynomial in the exponentials and
+the complex angular volume form is closed. Apply Stokes' theorem on
+each smooth piece times \([0,1]\). Shared faces cancel by continuity
+and opposite torus faces cancel by periodicity. This proves the identity
+for the piecewise smooth regions used below. In particular no derivative
+of the later choice of centre in a top variable is required.
+\end{proof}
+
+\head{A centre in a short arc.}
+Put \(b=R\tau\). Let \(w\) be the least radius of a circular ball
+containing at least \(0.9N\) top angles. Moving all angles by at most
+\(\epsilon\) changes \(w\) by at most \(\epsilon\).
+Use an odd, \(2\pi\)-periodic function \(\psi\) given on \([0,\pi]\)
+by \(\min(x,b,\pi-x)\).
+For \(w<b/8\) select any centre \(c\) of an arc of radius \(b/8\)
+containing at least \(0.9N\) points. Define \(P_b\) near \(c\) by
+\begin{equation}\label{center}
+         \sum_{i\in I_0}\psi(\theta_i-P_b)=0.
+\end{equation}
+On \([c-b/2,c+b/2]\) the sum decreases with slope at most
+\(-0.8N\) wherever differentiable, because the selected points are
+in the linear part. At \(c\pm b/3\) it has opposite signs since
+\(0.9(1/3-1/8)>0.1\). Thus the root is within \(b/3\).
+Two such centres are within \(b/4\) by overlap. Along the segment
+between the two candidate roots the first selected set stays in
+the linear range since \(1/8+1/4+1/3<1\). This proves uniqueness
+of the choice. Locally the same strict qualifying arc may be used,
+giving a Lipschitz constant at most \(1/0.8\) in the maximum norm.
+The centre is equivariant under rotation. Its piecewise affine
+derivatives satisfy
+\[
+       \sum_i \partial_i P_b=1,\qquad
+       \sum_i|\partial_i P_b|\le 1/0.8 .
+\]
+
+Choose a smooth even cutoff equal to one on \([-R,R]\) and zero
+off \((-2R,2R)\), with values in \([0,1]\). Write \(\widetilde u_l\)
+for its product with the centred \(u_l\), extended by zero.
+For \(i\in I_0\) set
+\[
+ \Delta_i=\tau\chi\,\widetilde u_0((\theta_i-P_b)/\tau),
+ \qquad \chi=\max(0,\min(1,2-16w/b)),
+\]
+with zero displacement where \(\chi=0\).
+This is piecewise smooth and continuous. The maximum absolute row
+sum of the derivative of \(\Delta\) is \(O_R(\rho)\) since
+\(\chi\) has Lipschitz constant \(16/b\).
+All partitions into pieces here can be taken finite for fixed \(n\).
+Indeed, after choosing local lifts and the order of the angles,
+\(2w\) is the minimum length of a consecutive arc covering the
+required number of points. The balance equation is affine on each
+choice of pieces of \(\psi\), with denominator bounded away from zero.
+The cutoff vanishes near the ends of the chosen angular representatives.
+
+\head{The centre for the later circles.}
+Call \(w<b/16\) the narrow case. Here take \(P=P_b\), and retain
+a top label if \(|\theta_i-P|_{\T}\le R\tau\). At least \(0.9N\)
+labels are retained. In the wide case \(w\ge b/16\) declare
+every top label exceptional. For this case let
+\[
+ d(x)=\min(|x|,\rho^{-1}),\qquad
+ P=\theta_j\quad\text{minimising}\quad
+ \sum_{i\in I_0}d(|\theta_i-\theta_j|_{\T}/\tau)^2
+ \quad (j\in I_0).
+\]
+Break ties by least index. This measurable choice is used only for
+the later contours and for comparison. It need not agree with
+\(P_b\) in the transition where \(0<\chi<1\).
+
+For \(i\in I_l,\ l>0\), use
+\[
+ x_i=(\theta_i-P)/\tau_l,\qquad
+ \Delta_i=\tau_l\widetilde u_l(x_i)
+\]
+and retain the label for \(|x_i|\le R\).
+Use the same definition of \(x_i\) at the top with \(\tau_0=\tau\).
+Denote by \(m_l\) the number of exceptional labels in block \(l\).
+Thresholds can be assigned either way on null sets. Positive
+thresholds for \(w\) here force a fixed difference of two angles.
+In the narrow region each affine piece of \(P_b\) has individual
+slope at most \(1/(0.8N)<1\) by \eqref{center}, so a fixed offset
+is also null. Later thresholds are null by conditioning.
+
+\head{Jacobian and the real coordinates.}
+In the narrow case put \(u'_i=\widetilde u_0'(x_i)\) for the top
+derivatives. The top determinant is
+\begin{equation}\label{jac}
+ \prod_{i\in I_0}(1+u'_i)\,B_{\rm jac},\qquad
+ B_{\rm jac}=\sum_{i\in I_0}\frac{\partial_i P}{1+u'_i}
+            =1+O_R(\rho).
+\end{equation}
+This follows from the rank-one determinant formula applied to
+\(\operatorname{diag}(1+u'_i)-(u'_i)_i(\partial_j P)_j\).
+In the wide case the row norm bound and Hadamard's inequality
+give \(|\mc J_{\rm top}|\le\exp(O_R(\rho N))\).
+Later derivatives are \(1+\widetilde u_l'(x_i)\).
+
+In the narrow case write \(\psi_*(x)=\psi(\tau x)/\tau\). The
+retained trace is
+\[
+ g=\sum_{\rm retained\ top} x_i
+       =-\sum_{\rm exceptional\ top}\psi_*(x_i),\qquad |g|\le Rm_0 .
+\]
+Eliminate one retained coordinate. In \(P\) and the remaining \(N-1\)
+scaled coordinates, the absolute determinant for the original angles is
+\[
+          \tau^{N-1}\abs{\sum_{i\in I_0}\psi_*'(x_i)}
+                  \le N\tau^{N-1}.
+\]
+Indeed the eliminated coordinate equals minus the sum of the other
+clipped values. Adding the corresponding multiples of their rows
+to its row gives the formula. The change is one-to-one on its image
+up to the cuts, by uniqueness of \(P\). For \(m_0=0\) the determinant
+is \(N\tau^{N-1}\), the trace is zero and the image is the circle
+times a region \(\Omega_0\) of this trace slice. It lies inside the
+box of radius \(R\) and contains the trace-zero box of radius \(R/32\).
+For the latter inclusion all points fit in an arc of radius \(b/32\)
+and their mean solves \eqref{center}. The later real coordinates
+at fixed top angles have factors \(\tau_l\) per label.
+
+\section{The central integral}\label{mainmass}
+
+Let \(\Omega\) be the region where every label is retained.
+In real coordinates this is the product of the rotation, \(\Omega_0\)
+and the later boxes of radius \(R\). Write \(Z_0^\circ\) for the
+integral of \(w_N\) on \(\Omega_0\) with the eliminated-coordinate
+measure. For \(l>0\) let \(Z_l^\circ\) integrate \(w_{N_l}\) on
+\([-R,R]^{N_l}\), with Gaussian parameter \(N_l\).
+Take expectations under the product of these normalised laws.
+By Section~\ref{ensemble} there are fixed \(a>0,\ C<\infty\) with
+\(\E\exp(aY_l^2)\le C\) for every block. Each \(Z_l^\circ\) is
+bounded above and below by constant multiples of its full compact
+integral. The later laws are symmetric under simultaneous negation
+of their coordinates. Consequently \(\E\Xi_l\) is real for \(l>0\).
+
+Define the common positive normalisation
+\begin{equation}\label{mass}
+ \mc M_f=C_{\rm al}
+   \exp\left(\mc R(\nu)+\sum_{l>0}\E\Xi_l\right)
+    \frac{2\pi N}{\tau}\prod_{l=0}^L
+       \frac{\tau_l^{N_l^2} Z_l^\circ}{(2\pi)^{N_l}} .
+\end{equation}
+The exponent \(N_l^2\) combines \(N_l(N_l-1)\) from the squared
+differences and \(N_l\) real angular scales. At the top the free
+rotation replaces one scale, giving the factor \(2\pi N/\tau\).
+
+\begin{lemma}\label{interior}
+With normalised angular measure \(d\omega=d^r\theta/(2\pi)^r\),
+\[
+ \int_\Omega F\mc J\,d\omega=(1+o(1))\mc M_f,\qquad
+ \int_\Omega |F\mc J|\,d\omega=(1+o(1))\mc M_f .
+\]
+\end{lemma}
+\begin{proof}
+The identity of Section~\ref{trans} and \eqref{jac}, with \(g_0=0\),
+give the first ratio as \(\E\e^Z\) and the second as \(\E|\e^Z|\),
+where
+\[
+ Z=\sum_{l>0}(\Xi_l-\E\Xi_l)+\Xi_0+E(\mu)+\log B_{\rm jac}.
+\]
+For \(X_l=\Xi_l-\E\Xi_l\) independence gives
+\(\E|\sum X_l|^2=\sum\E|X_l|^2=O_R(Lv^2)=o(1)\).
+To justify exponentiation, each
+\(W_l=\pm\Re X_l\pm\Im X_l\) has zero mean and is bounded by
+\(C_R v(Y_l^2+1)\) in modulus. For fixed \(t>0\),
+\(|\e^x-1-x|\le x^2\e^{|x|}/2\) gives
+\(\E\e^{tW_l}\le1+O_{R,t}(v^2)\).
+Summing the four sign choices after multiplying the expectations
+yields \(\E\exp(t|\sum X_l|)\le4\exp(O_{R,t}(Lv^2))\).
+The remaining absolute error is at most
+\(C_R\rho(1+Y_0^2)+\epsilon_M\sum_lY_l^2\)
+with \(\epsilon_M=\negli\). It tends to zero in \(L^2\) and
+its exponential at each fixed positive multiple has expectation
+\(1+o(1)\) by convexity and the common exponential moment.
+Thus \(\E|Z|^2=o(1)\), \(\E\e^{2|Z|}=O_R(1)\), and
+\(\E|\e^Z-1|=o(1)\) by Cauchy--Schwarz.
+\end{proof}
+
+\section{Comparing with a list of retained coordinates}\label{exterior}
+
+For each point of the real angular domain make a second list of
+nodes, denoted by a circle superscript. Keep all retained nodes and
+replace each exceptional node in block \(l\) by
+\(\exp(-d_l+\ii(P+\tau_l T_l(0)))\).
+Its real phase relative to \(P\) is zero, and its modulus at the top
+is exactly one. Define \(F^\circ\) by the formula for \(F\) on this
+second list with one modification. Each within-block pair incident
+to at least one exceptional coordinate receives the constant
+\(\tau_l^2\) in place of its two factors. Only the scalar derivatives
+of retained nodes are included in \(\mc J^\circ\). Put
+\[
+ D_*=\sum_{l>0}N_l m_l,\qquad \mc U=Nm_0+D_* .
+\]
+In particular \(D_*=O(vM)\). This convention does not set any
+discarded squared difference to zero.
+
+\begin{proposition}[Pointwise loss]\label{point}
+For sufficiently large fixed \(R\), followed by sufficiently large
+\(n\), and \(\mc U>0\), one has
+\begin{equation}\label{loss}
+               |F|\le \exp(-c R^2\mc U)\,|F^\circ|
+\end{equation}
+with \(c>0\) independent of \(R,n\).
+\end{proposition}
+
+We prove this in Sections~\ref{high} and~\ref{low}. In making
+comparisons we can assume nonzero actual factors. A common vanishing
+factor gives zero on both sides, and a vanishing actual factor gives
+the bound immediately. Reference power sums with \(b_k>0\) are
+nonzero by the local logarithm bounds, since the reference uses
+source lists in \([-R,R]\) padded with zeros.
+
+\head{Coordinates for the comparison.}
+Write
+\[
+ z_i=\exp(-d_{l(i)}+s_i+\ii(P+\varphi_i)),\qquad
+       \varphi_i=\theta_i-P+a_i\pmod {2\pi}.
+\]
+Then uniformly
+\[
+ |s_i|+|a_i|\ll_R
+ \begin{cases}\tau\rho& i\in I_0,\\
+        \tau_l\sigma_l=d_l\sigma_l^2 &i\in I_l,\ l>0 .
+ \end{cases}
+\]
+The same shift bounds hold on the reference list with undeformed
+exceptional angles set equal to \(P\). Call a top point far when
+\(|\varphi_i|_{\T}>M^{-0.90}\), and a later point severe when
+\(D(\varphi_i)\ge d_l\). Denote their respective counts by
+\(b_{\rm far}\) and \(b_{\rm sev}\). They are all exceptional for
+large \(n\). These counts will measure the cost of a changed earlier
+coordinate against many retained later coordinates.
+
+\section{High powers and the first block}\label{high}
+
+Write \(u_k=k\tau\), and introduce the even periodic function
+\[
+ \Phi(x)=\sum_{k>K} b_k(1-\cos(u_k x)).
+\]
+For \(|\tau x|\le\pi\), by \eqref{highfloor}, \eqref{moments}
+and the definition of \(\tau\),
+\begin{align}
+ \Phi(x)&\gg N^2d(x)^2,\qquad
+ \Phi(x)=N^2x^2/2+O(N^2\rho^2 x^4),\nonumber\\
+ \sum_{k>K} b_k u_k |\sin(u_k x)|&\le\sqrt{2N^2\Phi(x)}.\label{highPhi}
+\end{align}
+Here \(d(x)=\min(|x|,\rho^{-1})\) as above. The last inequality
+uses Cauchy--Schwarz and \(\sin^2 y\le2(1-\cos y)\).
+For \(|x|\ge R\) in this range we have \(\Phi(x)\ge N^2R^2/4\).
+Use the expansion up to a sufficiently small fixed multiple of
+\(1/\rho\) and the lower bound beyond it.
+
+Centre each list of high powers
+by its own top mean \(\bar s=N^{-1}\sum_{i\in I_0}s_i\), and define
+\[
+ L_{\rm hi}=\sum_{\substack{k>K\\ b_k>0}} b_k\log\left|
+               e^{-k\bar s} S_k/N\right|.
+\]
+Use a circle superscript for the reference. In this section alone
+all pair sums range over top labels. A prime restricts the sum to
+pairs touching an exceptional point (an outlier).
+
+For each such frequency put \(q_i=e^{k(s_i-\bar s)}\).
+The squared centred modulus is
+\[
+ \left(\frac{\sum q_i}{N}\right)^2
+ -\frac{2}{N^2}\sum_{i<j}q_iq_j
+       (1-\cos(k(\theta_i-\theta_j+a_i-a_j)))
+ +O(T^{10}e^{-kd_1/2}).
+\]
+Here all later nodes have depth \(\ge d_1(1-o_R(1))\), and the
+top mean is negligible compared with \(d_1\). With \(u=u_k\) the
+reference square is \(1+O_R(u^2)+O(T^{10}e^{-kd_1/2})\). The
+reciprocal differs from 1 by the same order. Use the log ratio bound
+by half the difference of squares divided by the reference square.
+The following details ensure that the comparison keeps its dependence
+on \(m=m_0\).
+\begin{itemize}
+
+\item Only \(m\) uncentred shifts change, so the mean shift changes
+  by \(O_R(m\tau\rho/N)\). The sum of absolute changes of the
+  exponents in the \(q\) list is \(O_R(mu\rho)\), and each exponent is \(O_R(u\rho)\).
+  The sums of the exponents vanish. The mean value theorem applied to
+  \(e^z-1-z\) bounds the radial square difference by
+  \(O_R(mu^2\rho^2/N)\).
+\item On unchanged pairs, the difference of the weights is
+  \(O_R(mu\rho/N)\) and the common angular deficit is \(O_R(u^2)\).
+  After the normalisation by \(N^2\), the total of these and the
+  preceding errors summed with \(b_k\) is \(o_R(1)Nm\) since \(\sum_{k>K}b_k u_k^2=N^2\) and \(\max_{b_k>0}u_k=o(1)\).
+\item On a changed pair put \(x=x_{ij}=(\theta_i-\theta_j)/\tau\) with the
+  shortest representative. The shift in the deficit costs at most
+  \(C_R(u\rho|\sin(ux)|+u^2\rho^2)\). The changes due to \(q_iq_j\)
+  and the reference denominator cost at most a further
+  \(o_R(1)(1-\cos(ux))\) in the deficit. Summing over the band gives
+  \(o_R(1)(\Phi(x)+N^2)\) by the sine bound. For the reference pair
+  \(\Phi(x^\circ)=O_R(N^2)\).
+\end{itemize}
+There are at most \(Nm\) changed pairs. It follows that
+\[
+ L_{\rm hi}-L_{\rm hi}^{\circ}
+ \le -\frac{1-o_R(1)}{N^2}\sum_{i<j}' \Phi(x_{ij})
+     +\frac1{N^2}\sum_{i<j}' \Phi(x_{ij}^{\circ})
+     +o_R(1)Nm+o(1).
+\]
+The final \(o(1)\) allows the exponentially damped later nodes even
+when no top point changes.
+
+In the narrow region use \(x_i=(\theta_i-P)/\tau\).
+The clipped centre gives \(m\le N/10\) and
+\(|\sum_{\rm in} x_j|\le Rm\). For each outlier \(i\), expanding the
+cosine of a difference and writing `in' for the retained set gives
+\[
+ \sum_{j\ {\rm in}}\big(\Phi(x_i-x_j)-\Phi(x_j)\big)
+ \ge (0.9-o_R(1))N\Phi(x_i)
+       -(Rm+o_R(1)N)\sqrt{2N^2\Phi(x_i)}.
+\]
+Indeed the sum of inlier cosines is at least \(0.9N-O_R(Nu^2)\)
+and the absolute sum of their sines, with the sum taken before the
+absolute value, is at most \(uRm+O_R(Nu^3)\). By the lower bound on
+\(\Phi(x_i)\), the subtracted term is at most
+\((\sqrt{8}/10+o_R(1))N\Phi(x_i)\). The reference deficit of two
+outliers vanishes. The factor \(1-o_R(1)\) on actual deficits
+only adds an \(o_R(1)Nm\) error on the reference side, since each
+reference pair costs at most \(O_R(N^2)\) before division by \(N^2\). In the wide region every reference
+deficit vanishes.
+
+The logarithm of a changed top same-block factor over its assigned
+\(\tau^2\) is bounded by \(C+2\log(1+|x_{ij}|)\), since the shifts
+are \(o_R(\tau)\). In the narrow case charge the larger distance to
+the centre. The total charge to \(i\) is at most
+\(N(C+2\log(1+2|x_i|))\). For any fixed small \(\epsilon>0\)
+it is at most \(\epsilon N d(x_i)^2\) by choosing \(R\) sufficiently
+large and then \(M\) sufficiently large. Above \(\rho^{-1}\) use
+\(T=o(\rho^{-2})\). In the wide region use
+\(C_\epsilon+\epsilon d(x_{ij})^2\) per pair. For every top point
+at least \(N/10\) other points have separation at least \(R\tau/16\)
+in that region. Consequently \(\sum_{i<j}d(x_{ij})^2\gg N^2R^2\),
+which absorbs the constant terms. Thus for a fixed \(c>0\) the
+combined high and top within-block log ratio is at most
+\[
+ \begin{cases}
+ -cN\sum_{i\ {\rm out}}d(x_i)^2+o(1)&\text{narrow},\\
+ -c\sum_{i<j}d(x_{ij})^2+o(1)&\text{wide}.
+ \end{cases}
+\]
+The comparison so far removed the means from the power sums.
+Restoring them and including the top height term adds
+\[
+ \left(\frac{\sum_{k>K}k b_k}{N}-H_0\right)
+          \sum_{i\ {\rm out}}(s_i-s_i^\circ).
+\]
+Its magnitude is
+\(O_R((MK+M^{5/3})\tau\rho m/N)=o_R(1)Nm\)
+by the exact degree identity.
+
+\head{The role of the wide-case centre.}
+Denote the log ratio for the high powers, the top within-block
+factors and top heights together by \(L_{\rm top}\). In the narrow
+case each exceptional \(d(x_i)^2\) is at least \(R^2\), and each
+far one equals \(\rho^{-2}\) since \(\tau/\rho\asymp M^{-1}\).
+In the wide case we already have a lower bound of order \(N^2R^2\)
+for the pair sum. The minimising choice of \(P\) gives in addition
+\[
+ \sum_{i<j\ {\rm top}}d(x_{ij})^2
+ \ge\frac{N}{2}\min_{j\in I_0}\sum_{i\in I_0}d(x_{ij})^2
+ =\frac{N}{2}\sum_{i\in I_0}d(x_i)^2
+ \ge \frac{N b_{\rm far}}{2\rho^2}.
+\]
+The last step uses \(|a_i|=o(M^{-0.90})\). Splitting the saving
+between the two bounds in either case gives
+\begin{equation}\label{toploss}
+ L_{\rm top}\le -c\left(R^2Nm_0+\frac M N b_{\rm far}\right)+o(1).
+\end{equation}
+In particular this holds even if no arc around the chosen wide-case
+centre contains a large fraction of the top block.
+
+\section{Low powers and all remaining pairs}\label{low}
+
+Fix a low frequency \(k\le K\). Put \(r_i=d_{l(i)}-s_i\),
+\(A_k=\sum_i\e^{-kr_i}\), and
+\[
+ H_{ij,k}=\e^{-k(r_i+r_j)}
+             (1-\cos(k(\varphi_i-\varphi_j))).
+\]
+Use the analogous quantities with circle superscripts for the
+reference. Since \(|S_k|^2=A_k^2-2\sum_{i<j} H_{ij,k}\), we have
+\begin{equation}\label{sqcomp}
+ \log\frac{|S_k|}{|S_k^\circ|}
+ \le\frac{(A_k-A_k^\circ)(A_k+A_k^\circ)}{2|S_k^\circ|^2}
+     -\sum_{i<j}\frac{H_{ij,k}-H^\circ_{ij,k}}{|S_k^\circ|^2}.
+\end{equation}
+Use this only when \(b_k>0\). For \(i\in I_l,j\in I_g,g<l\),
+\(h=r_i-r_j=(1+o_R(1))d_l>0\) and \(r_i+r_j=(1+o_R(1))d_l\).
+The exact logarithm of the cross factor is
+\begin{equation}\label{cross}
+ \log|1-z_i/z_j|=\log(1-\e^{-h})
+     +\tfrac12\log\big(1+D(\varphi_i-\varphi_j)^2/(4\sinh^2(h/2))\big).
+\end{equation}
+The first terms in \eqref{sqcomp} and \eqref{cross} are radial.
+All pair terms in the sum in \eqref{sqcomp} will be used at most once.
+
+\head{Radial terms.}
+We have uniformly for \(k\le K\)
+\[
+ A_k,\ A_k^\circ,\ |S_k^\circ|=(1+O_R(\sqrt v))D_k .
+\]
+Indeed the top error relative to \(D_k\) is \(O_R(K\tau)\).
+For each later block the relative error is
+\(O_R(p_l\sigma_l kd_l\e^{-kd_l/2})\), using
+\(D_k\ge R_l\e^{-kd_{l-1}}\), the shift bounds, and the real
+reference angle bound \(R\tau_l+O_R(\tau_l\sigma_l)\).
+The sum is \(O_R(\sqrt v)\) since
+\(\sigma_l\ll\sqrt v R_l/\sqrt M\) and \(\sum_{l>0}p_lR_l\le r\).
+For actual \(A_k\) the real angles are irrelevant.
+
+The top radial changes cost \(O_R(m_0\tau MK/N)=o_R(1)Nm_0\).
+For each changed later point the linear part is
+\[
+ (s_i-s_i^\circ)\sum_{k\le K} k b_k e^{-kd_l}/D_k.
+\]
+Indeed the radial prefactor \((A_k+A_k^\circ)/(2|S_k^\circ|^2)\)
+is \((1+O_R(\sqrt v))/D_k\). The absolute error in linearising one
+changed radius is bounded by
+\(C_R k^2d_l^2\sigma_l^4\e^{-kd_l/2}\), using the second derivative
+of the exponential between the two shifts and zero. By \eqref{decay}
+the Taylor error costs \(O_R(M\sigma_l^4/R_l)\) and the prefactor
+replacement costs \(O_R(\sqrt v M\sigma_l^2/R_l)\). Both are
+\(o_R(N_l)\) per changed point.
+
+For a cross pair from \(g<l\), the radial logarithm is
+\(\log(1-e^{-h})\) with \(h=d_l-d_g-s_i+s_j\), \(i\) the later
+endpoint. Its first derivative is \(1/(e^h-1)\), with second
+derivative \(O(d_l^{-2})\). A changed later point costs
+\(O_R(R_l\sigma_l^4)=o_R(N_l)\) beyond the linear term. When only
+the earlier point changes, bound its whole change and the corresponding
+linear term by \(O_R(d_g/d_l)\) per pair, or \(O_R(\tau/d_l)\)
+at the top. These ratios are negligible uniformly, so the sum of
+such errors is \(o_R(1)\mc U\). For two changed endpoints, expand both logarithms at \(d_l-d_g\).
+The earlier shifts divided by \(d_l\) are negligible, hence
+\(o_R(\sigma_l^2)\). The quadratic error per pair is still
+\(O_R(\sigma_l^4)\).
+
+Combining the linear contributions gives \(H_l^*\) of
+\eqref{radial} per changed later point, multiplied by
+\(s_i-s_i^\circ\). The height factor contributes
+\(-H_l(s_i-s_i^\circ)\). Since \(|s_i-s_i^\circ|\ll_R\tau_l\sigma_l\),
+\eqref{radial} bounds the difference by \(o_R(N_l)\).
+Thus all radial terms including the later heights have total upper
+bound \(o_R(1)\mc U\). The top heights were included in \eqref{toploss}.
+
+\head{Angular terms of pairs in different blocks.}
+Select a cross pair if its later endpoint is exceptional, or if
+its earlier endpoint is severe or far. For \(a=d_l\), on
+\(1/a\le k\le 2/a\) one has
+\[
+ |S_k^\circ|\le(1+O_R(\sqrt v))D_k\le 2R_l ,
+\]
+since blocks beyond \(l\) are exponentially damped and \(N_l=o(R_l)\).
+The global bound is \((1+O_R(\sqrt v))r\).
+In Lemma~\ref{angular} take \(C_k=|S_k^\circ|\),
+\(t=r_i+r_j,\ h=r_i-r_j\). Thus for every selected pair the
+actual angular term in \eqref{cross} minus its actual deficit in
+\eqref{sqcomp} summed with \(b_k\) is at most
+\(-c[V_{d_l}(u)+(M/R_l^2)U_{d_l}(u)]\),
+where \(u=\varphi_i-\varphi_j\). Define
+\[
+ \mc P=\sum_{\rm selected}
+   \left(V_{d_l}(u)+\frac{M}{R_l^2}U_{d_l}(u)\right).
+\]
+The reference angular cross term is subtracted and is nonnegative.
+Its power deficit enters with a positive sign and still needs a bound.
+
+For a selected pair with later point replaced, the reference angular
+separation is \(O_R(\tau_g)\), including \(g=0\). Its power deficit
+costs at most \(C_R M\tau_g^2/(R_l^2d_l^2)\) by \eqref{decay} with \(j=h=2\). The sum is \(o_R(1)D_*\), since \(\tau_g/d_l\) is negligible
+uniformly and all count ratios are polynomial in \(T\). When the
+later point is retained, the reference separation is \(O_R(\tau_l)\),
+which costs \(O_R(M\sigma_l^2/R_l^2)=O_R(v)\) per pair, hence
+\(O_R(v\sqrt M)(b_{\rm sev}+b_{\rm far})\) in total.
+
+For a changed cross pair that was not selected, the later point is retained. The
+earlier point has actual and reference real angular separation
+from the centre bounded by \(C d_g\), or \(C M^{-0.90}\) at the top.
+Write \(\kappa_g\) for these respective bounds. The change of the angular
+cross logarithm is \(O_R(\kappa_g/d_l)\), since its derivatives in the
+angular and depth variables are \(O(1/d_l)\). The change of the
+power deficit, including its radial multiplier, is
+\(O_R((M/R_l^2)\kappa_g/d_l)\) by \eqref{decay} with \(j=1,h=2\) and the
+Lipschitz inequality for cosine. There are at most
+\(r\sum_l m_l\le(r/N_{\min})\mc U=O(T^6)\mc U\) such pairs.
+Thus negligible errors per pair sum to \(o_R(1)\mc U\).
+Unchanged pairs cancel.
+
+For within-block pairs touching a replacement discard the actual
+power deficit and keep the reference cost. In later blocks the same
+second moment bound costs \(O_R(vD_*)\) in total. At the top use
+\(1-\cos x\le |x|\) and \(D_k\ge N\). This gives
+\(O_R(m_0 \tau MK/N)=o_R(1)Nm_0\).
+
+\head{Within-block factors at later levels.}
+For a pair \(i,j\in I_l,\ l>0\), incident to a replacement,
+the absolute value of its actual product of two factors is
+\[
+  4\sinh^2((s_i-s_j)/2)+D(\varphi_i-\varphi_j)^2 .
+\]
+Since \(|s_i|/\tau_l=o_R(1)\), the log ratio against \(\tau_l^2\)
+is at most \(C+2\log(1+D(\varphi_i-\varphi_j)/\tau_l)\).
+For each of the \(R_l\) earlier points \(h\), the chord triangle
+inequality bounds the last logarithm by
+\[
+ \log(1+D(\varphi_i-\varphi_h)/\tau_l)
+    +\log(1+D(\varphi_j-\varphi_h)/\tau_l).
+\]
+Average over \(h\). Each connection to an earlier block occurs with
+total coefficient at most \(2N_l/R_l\), and there are at most
+\(N_l m_l\) changed pairs in block \(l\).
+On an unselected connection the later point is retained and the
+earlier point is neither severe nor far. Both are then within
+\(O(R\tau_l)\) of \(P\), by separation, so the cost is
+\(O(1+\log R)\) per logarithm, with an absolute implied constant
+for all sufficiently large \(M\) depending on \(R\).
+
+On selected connections, for any fixed \(\eta>0\),
+\[
+ \log(1+D(u)/\tau_l)\le C_\eta+V_{d_l}(u)
+                                  +\eta U_{d_l}(u)/\sigma_l^2 .
+\]
+For \(D(u)\le d_l\) use \(\log(1+x)\le C_\eta+\eta x^2\).
+Otherwise factor out \(D(u)/d_l\) and apply that inequality at
+\(1/\sigma_l\). Since \(N_l/R_l=o(1)\) and
+\(N_l/(R_l\sigma_l^2)\ll M/R_l^2\), choose \(\eta\) small and
+then \(M\) large. The nonconstant terms use at most half the
+saving \(c\mc P\). For the constant terms sum the averages per
+changed pair before estimating the multiplicity of a connection.
+The two logarithms with coefficient two contribute at most
+\(4C_\eta\) in constants per changed pair. Altogether the log ratio for the low powers, cross
+factors, later within-block factors and later heights satisfies
+\begin{align}
+ L_{\rm low}\le {}&-c_1\mc P+C(1+\log R)D_*
+       +C_R v\sqrt M(b_{\rm sev}+b_{\rm far})+o_R(1)\mc U ,
+       \label{lowbound}
+\end{align}
+where \(c_1>0,C\) are independent of \(R\).
+
+\head{A lower bound on the selected deficits.}
+If \(b_{\rm far}>N/10\), then the second term inside the saving
+in \eqref{toploss} is \(\gg M\). This covers
+\(R^2 D_*+C_R v\sqrt M(b_{\rm sev}+b_{\rm far})=o_R(M)\).
+We may therefore suppose \(b_{\rm far}\le N/10\).
+
+Consider level \(l>0\) with at most \(R_l/4\) severe points in
+the preceding later blocks \(1,\ldots,l-1\). At least \(R_l/2\)
+earlier points are within \(o_R(\tau_l)\) of \(P\), since their
+distances are at most \(M^{-0.90}\) at the top or \(O(d_g)\) in
+earlier blocks \(g>0\). For an exceptional \(i\in I_l\),
+\(|x_i|>R\), so each of these connections has chord distance at
+least \(c\tau_l|x_i|\). This uses \(D(u)\ge 2|u|_{\T}/\pi\)
+and the \(O_R(\tau_l\sigma_l)\) shift. These pairs are all selected.
+They contribute at least
+\begin{equation}\label{perlabel}
+ c_2\frac M{R_l}\min(1,\sigma_l^2 x_i^2)
+       \gg N_l\min(\sigma_l^{-2},x_i^2)
+\end{equation}
+to \(\mc P\). For a severe \(i\) they also contribute at least
+\(c_3 M/R_l\) by its defining chord bound.
+
+If every level satisfies this count condition, split the savings
+in half. Since \(\max_{l>0}\sigma_l=o(1)\) and \(R_l\le r\),
+\(\mc P\gg R^2D_*+\sqrt M b_{\rm sev}\). At the first level
+where the condition fails, more than \(R_l/4\) severe points
+from previous levels have already contributed at least \(c_3M/R_l\)
+each. These contributions are disjoint because each selected pair
+has a unique later endpoint. Thus in this case \(\mc P\gg M\).
+Again \(D_*=O(vM)\), \(b_{\rm sev}\le r=O(\sqrt M)\), so the
+saving covers \(R^2D_*+C_R v\sqrt M b_{\rm sev}\).
+
+Finally \(v\sqrt M=o(M/N)\), so \eqref{toploss} always covers the
+far-point error. In \eqref{lowbound}, take \(R\) large enough that
+the logarithmic cost is less than half the available quadratic
+saving, then \(M\) sufficiently large depending on \(R\).
+The sum \(L_{\rm top}+L_{\rm low}\) is the full log ratio.
+Since \(\mc U\ge N_{\min}\to\infty\), this proves
+Proposition~\ref{point}.
+
+\section{Summing the exterior integrals}\label{finish}
+
+\begin{lemma}\label{outerint}
+For the same \(\mc M_f\) as in \eqref{mass},
+\[
+              \int_{\Omega^c}|F\mc J|\,d\omega=o(\mc M_f).
+\]
+\end{lemma}
+\begin{proof}
+Fix the exceptional labels in all blocks and the narrow or wide
+case. Set \(p_l'=N_l-m_l\). In block \(l\) take the list of \(p_l'\)
+retained coordinates padded by \(m_l\) zeros, and let \(\mu_l\)
+be its empirical probability with denominator \(N_l\).
+Write \(w_{p_l'}\) for the unnormalised density from
+Section~\ref{ensemble} with the full Gaussian parameter \(N_l\).
+The exact identity in Section~\ref{trans} has a version for this list,
+\begin{align}
+ |F^\circ\mc J^\circ|
+ =C_{\rm al}\exp\big(\Re\mc R(\mu)+O_R(\varepsilon_n\mc U)\big)
+  \prod_{l=0}^L \tau_l^{N_l(N_l-1)}w_{p_l'}(x_{\rm retained}),
+ \label{padded}
+\end{align}
+where \(\varepsilon_n\to0\) at fixed \(R\). To verify this identity
+factor the real squared differences only for pairs of retained
+coordinates. For every other pair the assigned \(\tau_l^2\) remains.
+Remove from the exponential the corresponding divided-difference and
+sine logarithms and remove the diagonal derivative logarithms at
+the padded points. Their total absolute cost is bounded by
+\[
+ C_R\left((\rho+\tau^2)Nm_0+
+           \sum_{l>0}(\sigma_l+\tau_l^2)N_lm_l\right)=o_R(1)\mc U .
+\]
+This argument uses the analytic extensions at coincidence and never
+divides by a zero difference. No cross factor or power sum is removed.
+
+For the narrow case \(g_0=g\), and for the wide case all top source
+values are zero so \(g_0=0\). In both cases \(|g_0|\le Rm_0\).
+From Section~\ref{trans} we have
+\[
+ \Re\mc R(\mu)\le\mc R(\nu)+g_0^2/2+o_R(1)\mc U
+               +\sum_l \epsilon_l'Y_l^2 ,
+\]
+where \(0\le\epsilon_0'\ll_R\rho+\epsilon_M\) and
+\(0\le\epsilon_l'\ll_R v+\epsilon_M\) for \(l>0\).
+The affine error is at most \(C_R\rho Nm_0\) and
+\(\epsilon_M=\negli\). Eventually every \(\epsilon_l'\le1/288\).
+
+In the narrow case first fix the scaled top outlier coordinates.
+The remaining integral is over a subset of the trace slice with
+\(p'_0\ge0.9N\) and \(|g|\le Rm_0\). Apply the slice bound of
+Section~\ref{ensemble}, including its factor \(\e^{g^2/2}\).
+In later blocks use the unconstrained bound after enlarging the
+retained domains to the full smaller boxes. The wide case uses the
+empty top list with \(w_0=Z_0=1\), and \(Y_0\le N\) for the padded
+list. Thus in every block, relative to \(Z_l^\circ\), the integral
+over retained coordinates costs at most
+\[
+ \exp\big(3N_lm_l+O_R(1)+O_R(\epsilon_l' m_l^2)\big).
+\]
+Indeed \(Z_{N_l-m_l}/Z_{N_l}\le\e^{3N_lm_l}\) at the fixed
+Gaussian parameter, and the full compact mass and \(Z_l^\circ\)
+are comparable. This is the same estimate even for a wholly deleted
+block. The extra deterministic exponent in \eqref{mass} has absolute
+value \(O_R(Lv)\).
+
+It remains to account for the angular measures and the derivatives
+of the actual map. In the narrow case use the determinant bound
+\(N\tau^{N-1}\) and integrate \(P\) over a full circle.
+The lengths of the scaled top outlier variables cost at most
+\((2\pi/\tau)^{m_0}\). In the wide case the full top torus has
+volume \((2\pi)^N\) before normalisation, in place of
+\(2\pi N\tau^{N-1}\), at cost at most \((2\pi/\tau)^N\).
+The later retained changes at fixed top angles cost \(\tau_l\)
+each, so the missing real scales cost at most
+\(\prod_{l>0}(2\pi/\tau_l)^{m_l}\). These calculations are valid
+by iterated integration, independently of the wide choice of \(P\).
+By \eqref{jac} and the wide determinant bound, the ratio
+\(|\mc J|/|\mc J^\circ|\) is at most
+\(\exp(O_R(1+\sum_l m_l))\). In particular no bound exponential in
+the number of retained labels is incurred here.
+
+Combining \eqref{loss} and \eqref{padded}, the ratio of the absolute
+integral for the chosen labels to \(\mc M_f\) is at most
+\[
+ \exp\left(-(cR^2-3-o_R(1))\mc U
+              +O_R\left(L+1+T\sum_l m_l\right)\right).
+\]
+Here \(\sum\epsilon_l' m_l^2=o_R(1)\mc U\). For any nonempty
+choice, \(\mc U\ge N_{\min}\sum m_l\) and \(T+L=o(N_{\min})\).
+Choose \(R\) large enough first. Then the last bound is at most
+\(\e^{-\mc U}\) for large \(n\). Summing over all choices and both
+regions gives at most
+\[
+ 2\left(\prod_{l=0}^L(1+\e^{-N_l})^{N_l}-1\right)
+ \le 2\left(\exp(r\e^{-N_{\min}})-1\right)=o(1).
+\]
+\end{proof}
+
+\begin{proof}[Conclusion of Proposition~\ref{target}]
+Apply Lemma~\ref{iterate} to \(F\) and \((Q-r^2)F\).
+Lemmas~\ref{interior} and~\ref{outerint} give the first assertion
+of \eqref{targeteq}. On \(\Omega\) all \(z_i\e^{-\ii P}=1+o(1)\)
+uniformly, including their reciprocals, so \(Q-r^2=o(r^2)\).
+Everywhere the moduli and their reciprocals are \(1+o(1)\).
+Thus \(|Q-r^2|=O(r^2)\) on the complement. Using the two absolute
+integral bounds gives \(B-r^2A=o(r^2)\mc M_f=o(M)\mc M_f\).
+This completes the paper argument for the all-degree comparison.
+\end{proof}
+
+\subsection*{Two all-degree consequences conditional on Proposition~\ref{target}}
+
+\head{Vanishing zeros at length of order \(n^{1/4}\).}
+Fix \(0<\gamma<1\). Since the row of Section~\ref{row} has a final
+singleton and \(r\sim\sqrt{\gamma s}\), its length satisfies
+\[
+ \ell(\lambda_n)=r+1\sim\sqrt{\gamma/\alpha}\,n^{1/4}.
+\]
+For comparison, the length of a uniformly random partition is
+asymptotic in probability to \(\sqrt n\log n/(2\alpha)\) by the
+Erd\H{o}s--Lehner theorem~\cite{el}. The assertion here concerns
+the specified rows, without a claim about all rows at this scale.
+
+On the regular columns, Proposition~\ref{target} gives \(A>0\) and
+\(B/(sA)=\gamma+o(1)\) uniformly. By \eqref{frob}, a zero on
+such a column requires \(f_1/s=B/(sA)\). Thus for every fixed
+\(0<\epsilon<\gamma\), all zeros outside the exceptional set
+eventually satisfy \(\gamma-\epsilon\le f_1/s\le\gamma+\epsilon\).
+The exceptional fraction tends to zero. The fixed-point distribution
+in the proof of Theorem~\ref{main} therefore gives
+\[
+ \limsup_{n\to\infty}\frac{N_0(\lambda_n)}{p(n)}
+ \le \e^{-(\gamma-\epsilon)}-\e^{-(\gamma+\epsilon)} .
+\]
+Letting \(\epsilon\downarrow0\) proves \(N_0(\lambda_n)/p(n)\to0\).
+Consequently both \(a_n(\lambda_n)\) and \(b_n(\lambda_n)\) tend to
+\(1-\e^{-\gamma}\).
+
+\head{Lower limits for the two maxima.}
+The sign row alone gives the baseline \(1/2\) for both lower limits,
+since \(s_-(n)/p(n)\to1/2\). Assuming Proposition~\ref{target}
+for every fixed \(0<\gamma<1\), the preceding row gives
+\[
+ \liminf_{n\to\infty}\widetilde m_n
+ \ \ge\ \liminf_{n\to\infty}m_n
+ \ \ge\ \sup_{0<\gamma<1}(1-\e^{-\gamma})
+ =1-\e^{-1}=0.63212055\ldots .
+\]
+This is a lower bound of about \(63.212\%\) for each statistic.
+First take the lower limit in \(n\) for fixed \(\gamma\), then the
+supremum in \(\gamma\). No estimate uniform up to \(\gamma=1\) is
+needed. The restriction \(\gamma<1\) enters the quadratic coefficient
+in \eqref{width} and the angular surplus in Lemma~\ref{angular}.
+
+\section*{What is proved in Lean}
+
+The formal proof has two endpoints. The statement
+\texttt{OPAC038.unbounded\_irreducible} compares two counts over
+conjugacy classes of the permutation group on \(n\) letters. It
+uses the ordinary trace of a finite-dimensional complex
+representation, requires a simple module and proves that the
+trace is real on every permutation. The theorem
+\texttt{OPAC038.unbounded\_margin} gives the explicit lower bound
+in Theorem~A with the same conventions. In particular the counts
+do not weight a conjugacy class by its size.
+
+We describe the representation and partition results first.
+The subsequent section explains how the estimates for the fitted
+samples yield the required signs. The proof of Theorem~A is
+independent of the all-degree comparison in Proposition~\ref{target}.
+
+\head{An irreducible character for every valid row.}
+Write \(m=\ell(\lambda)\), \(\delta_i=m-1-i\) for \(0\le i<m\),
+and \(\Delta(X)=\prod_{i<j}(X_i-X_j)\). For a multiplicity
+profile \(f\) of weight \(n\) put
+\[
+ d_f(a)=[X^a]\Delta(X)\prod_{k=1}^n
+            \left(\sum_{i=0}^{m-1}X_i^k\right)^{f_k}.
+\]
+Allow integral exponents, taking the coefficient to be zero if
+one is negative. The theorem \texttt{frobenius\_irreducible}
+constructs, for \(n>0\), an irreducible complex representation of
+\(S_n\) whose trace on \(g\) is \(d_{f(g)}(\lambda+\delta)\).
+It is enough to realise this trace. We do not need to identify a
+specific model of the Specht module.
+
+First, a coefficient of the product of power sums counts assignments
+of colours to cycles with prescribed colour totals. This is the
+number of colourings of the letters fixed by \(g\) with those totals.
+It is therefore a permutation character. Multiplication by each
+factor of \(\Delta\) subtracts two coefficient translates, so the
+result is a virtual character. These assertions include fixed points
+as cycles of length one.
+
+\head{Exact norm calculation.}
+Let \(z_f=\prod_k k^{f_k}f_k!\) and
+\[
+ H_n(a,b)=\sum_{f:\,\sum k f_k=n}\frac{d_f(a)d_f(b)}{z_f},\qquad
+ K(a,b)=\ind_{a\ge0}\sum_{\sigma\in S_m}
+             \operatorname{sgn}(\sigma)\ind_{a=b\circ\sigma}.
+\]
+This norm calculation uses the group average, where a type has
+weight \(1/z_f\). The final negative-entry count still assigns
+weight one to each class. The two measures serve different purposes.
+In \texttt{FermionGram.lean} we prove, whenever
+\(\sum a_i=\sum b_i=n+\binom m2\),
+\[
+                       H_n(a,b)=K(a,b).
+\]
+Indeed, marking one cycle of length \(k\) and weighting it by its
+length cancels the factor \(kf_k\) from \(z_f\). Expansion of the
+two power sums for that cycle gives
+\[
+ nH_n(a,b)=\sum_{k=1}^n\sum_{i,j}
+        H_{n-k}(a-ke_i,b-ke_j).
+\]
+For \(n=0\), the determinant expansion of the Vandermonde gives
+\(d_{\varnothing}(a)=K(a,\delta)\).
+An injective nonnegative list summing to \(\binom m2\) is a
+permutation of the staircase. Repeated entries give zero by
+antisymmetry. This proves the initial identity.
+
+To check the recurrence for \(K\), first take both lists nonnegative.
+We may sum \(k\) up to any integer at least \(n\) and \(\max_i a_i\).
+The extra terms vanish since a nonnegative list of length \(m\)
+with distinct entries cannot have sum below \(\binom m2\).
+Fix \(\sigma\) and write \(y=b\circ\sigma\), reindexing \(j=\sigma(l)\).
+For \(l=i\) there are \(a_i\ind_{a=y}\) choices of \(k\).
+For an unordered pair \(\{i,l\}\) the two orientations together give
+\[
+ \ind_{\{a_h=y_h\ (h\ne i,l),\ a_i+a_l=y_i+y_l\}}
+                       -\ind_{\{a=y\}} .
+\]
+If the lists differ on the pair with equal pair sum, exactly one
+orientation is possible and the decrement is uniquely determined.
+The first indicator cancels in the signed sum by swapping the two
+images of \(\sigma\). The result is
+\((\sum a_i-\binom m2)K(a,b)=nK(a,b)\).
+A negative entry makes both sides zero. This completes the induction.
+
+For \(a=\lambda+\delta\) the entries are strictly decreasing, so
+\(K(a,a)=1\). The value at the identity is positive by the lowering
+recursion for \(\Delta(\sum_i X_i)^n\). At each step a tied list
+contributes zero, and a legal removable corner gives a positive
+path to the staircase. To pass from a virtual character to an actual
+one, write it as \(\chi_U-\chi_W\) with \(\dim W\) minimal.
+A nonzero intertwiner \(U\to W\) would allow cancellation of its
+image by invariant complements. The group inner product equals
+the dimension of the space of intertwiners, so the two summands are
+orthogonal. Norm one and the value at the identity force \(W=0\).
+An invariant proper nonzero summand of \(U\) would give at least two
+independent endomorphisms. Thus \(U\) is irreducible.
+The theorem \texttt{trace\_row} also equates the class count
+to the count of negative real traces on that representation.
+
+\head{The partition ratio without a partition asymptotic.}
+For every sequence of nonnegative integers \(j_n\) satisfying
+\(j_n/\sqrt n\to x\), the theorem \texttt{partition\_ratio} gives
+\[
+                   \frac{p(n-j_n)}{p(n)}\longrightarrow
+                       \exp(-\alpha x),\qquad \alpha=\pi/\sqrt6.
+\]
+Here the use of the Hardy--Ramanujan formula in the deduction after
+Proposition~\ref{target} can be avoided. We still use that formula in
+the separate informal conditioning argument in Section~3.
+
+Set \(P_n=p(n)\), \(C_n=\sum_{i=0}^n P_i\),
+\(S_n=\sum_{j=1}^n jP_{n-j}\), and \(T_n=S_n+C_n=S_{n+1}\).
+Write \(D_j=\sum_{d\mid j}d\) and \(t(m)=m(m+1)/2\).
+Marking cycles in the set of partitions gives
+\(nP_n=\sum_{j=1}^n D_jP_{n-j}\). Also
+\[
+ \frac{\sum_{j=1}^m D_j}{t(m)}
+   =\sum_{k\ge1}\frac{t(\lfloor m/k\rfloor)}{t(m)}
+   \ \longrightarrow\ \sum_{k\ge1}\frac1{k^2}=\alpha^2 .
+\]
+The summands are bounded by \(2/k^2\). For any \(\epsilon>0\)
+the summatory divisor function is between
+\((\alpha^2\pm\epsilon)t(m)\) with additive errors bounded by a
+constant \(C_\epsilon\). Abel summation against \(P_{n-j}\) now gives
+\[
+ (\alpha^2-\epsilon)S_n-C_\epsilon P_n\le nP_n
+        \le(\alpha^2+\epsilon)S_n+C_\epsilon P_n .
+\]
+Consequently \(S_n/(nP_n)\to\alpha^{-2}\).
+The elementary singleton estimate in \texttt{NoOnes.lean} gives
+\(P_n/C_n\to0\) by telescoping. For fixed \(k\ge1\),
+\(kC_n\le k(k+1)P_n+S_n\), so \(C_n/(nP_n)\to0\)
+by letting \(k\) increase.
+
+The useful discrete difference quotient is
+\[
+ \frac{T_n^2-T_{n-1}^2}{nC_n^2-(n-1)C_{n-1}^2}
+ =\frac{2S_n/(nP_n)+C_n/(nP_n)}
+        {2-P_n/C_n+[C_n/(nP_n)](1-P_n/C_n)^2}
+ \ \longrightarrow\ \alpha^{-2}.
+\]
+The denominator sequence \(nC_n^2\) is strictly increasing and
+unbounded. Telescoping the two slope inequalities gives
+\(T_n^2/(nC_n^2)\to\alpha^{-2}\).
+Taking the positive square root and using \(T_n/(nP_n)\to\alpha^{-2}\)
+yields \(\sqrt n\,P_n/C_n\to\alpha\).
+Since \(\log C_n-\log C_{n-1}\) lies between \(P_n/C_n\) and
+\(P_n/C_{n-1}\), summing the logarithms over \(j_n\) consecutive
+indices gives \(C_{n-j_n}/C_n\to\e^{-\alpha x}\).
+The same ratio follows for \(P_n\) by the local limit just proved.
+
+\head{A window probability and the all-degree question.}
+For \(d_n/\sqrt n\to16/25\) let \(W_n\) count classes with
+\(1\le f_1\le d_n\). Removing singletons gives
+\(W_n=P_{n-1}-P_{n-d_n-1}\) eventually. Lean verifies
+\[
+ \frac{W_n}{P_n}\to\theta=1-\e^{-16\alpha/25},\qquad
+ 55.99345843 <100\theta<55.99345845 .
+\]
+The numerical enclosure uses rational bounds on \(\pi\), the square
+root and the exponential remainder. The sign row has limiting share
+\(1/2\). The desired limit for the competing row would follow from
+a two-sided window with an exceptional fraction tending to zero.
+This last transfer for every large degree is conditional.
+
+A separate sufficient criterion illustrates the size of the margin.
+On an unbounded sequence of degrees suppose that a valid row ending
+in \(1\) satisfies
+\[
+ A\ge0,\qquad d_n A<B
+ \quad\text{on the window }1\le f_1\le d_n
+\]
+except on at most \(5993P_n/100000\) classes. These inequalities
+imply \(f_1A-B<0\). By the strict numerical margin,
+\(W_n-5993P_n/100000\) eventually exceeds the sign count.
+This is the theorem \texttt{sparse\_wins}. The proof of Theorem~A
+instead counts the selected regular profiles directly, using the
+smaller fixed window \(1\le f_1\le\lfloor3M/5\rfloor\).
+
+\section*{The fitted contour proof of Theorem A}
+
+The Lean development first fixes the contour radius \(R=10^{15}\).
+The uniform constants and a single threshold for \(M\) are chosen
+before the sample, the column or the displacement. The sample
+selection allows both the degree and the auxiliary index to be
+arbitrarily large. This is the quantifier order of
+\texttt{UniformContour} and \texttt{PaddedEstimates}.
+
+\head{The exact transport equation.}
+The files beginning with \texttt{Coupled} work with finitely many
+active frequencies and the full gradient, with the one-body quadratic
+and collective top mean subtracted as in Section~\ref{trans}.
+For clarity set
+\[
+ A_{lk}(z)=\frac{N_l\e^{-kd_l}}{D_k}(\e^{\ii k\tau_l z}-1),
+ \qquad P_k^u=1+\sum_j\int A_{jk}(y+u_j(y))\,d\nu_j(y).
+\]
+For two displacements \(u,v\), the difference in the normalized
+power contribution to \(G_l(z)\) is obtained by integrating
+\[
+        -\sum_k\frac{b_k A_{lk}(z)A_{jk}(y)}
+                     {N_l^2P_k^u P_k^v}
+\]
+against the difference of the two image measures in block \(j\)
+and summing over \(j\). This is the exact finite difference of
+reciprocals. The cross interaction in the same formula carries
+\(N_j/N_l\). The diagonal uses twice the log-sine kernel and the
+additional term \(-zy\) at the top. These terms appear in
+\texttt{FiniteSource.exact\_secant}.
+
+A useful uniform test for the denominators is also verified. Put
+\(a_j=(R+1)|\tau_j|\). Assume \(d_0=0,\ N_0>0\),
+\(ka_0\le1/24\) for every active frequency, and for every \(j>0\)
+assume \(d_j,R_j>0\), \(d_g\le d_j/2\) for \(g<j\), and
+\(a_j\le d_j/4\). If
+\[
+              12\sum_{j>0}\frac{a_j}{d_j}\frac{N_j}{R_j}
+                        \le\frac14 ,
+\]
+then \(|P_k^u-1|\le1/2\) for all displacements of norm at most
+\(1/8\) and reference probabilities supported on the radius-\(R\)
+disk. Indeed \(D_k\ge R_j\e^{-kd_j/2}\), and the \(j\)-th term
+is bounded by
+\[
+ 3\frac{N_j}{R_j}\e^{-kd_j/2}(\e^{ka_j}-1)
+ \le 12\frac{a_j}{d_j}\frac{N_j}{R_j}.
+\]
+The top term costs at most \(1/4\).
+For the asymptotic choices in \eqref{counts} and \eqref{width}, the
+displayed sum is \(O_R(Lv^{3/2})=o(1)\) assuming those scale estimates.
+For the fitted hierarchy the uniform denominator test follows
+from the verified depth and width bounds. Write \(m\) for the
+number of blocks. The theorem \texttt{Outside.numerical} proves
+the uniform bounds
+\[
+ |G_i(0,z)|\le\tfrac14,\qquad
+ |K_{ij}|\le\tfrac18\ind_{i=j}+\frac{1}{8m}
+\]
+throughout the prescribed domains. The theorem
+\texttt{KernelData.transport} supplies a solution
+of the exact projected equation, with zero top mean and constant
+first variation in each later block. The top variation is affine.
+Reflection makes its slope purely imaginary, so its exponential
+has modulus one on the real retained trace. The central trace
+itself vanishes.
+
+\head{The density and its logarithm.}
+In the formal chart, angles are in turns. For \(d=N-1\) trace
+coordinates, one free rotation, top scale \(t\) and later coordinate
+scales \(s_i\), the volume factor is \(Nt^d\prod_i s_i\).
+The scaled top domain lies between the trace boxes of radii \(R/32\)
+and \(R\). Closing the later intervals preserves the two integrals.
+Regrouping the later angles by their physical labels has unit volume
+factor. For displacements and bases constant within each block and
+a column with \(f_1\ge1\), \texttt{Spin.split\_pulled} proves
+\[
+                      G_{\rm pulled}(y,x,b)=W(x,y)U(x,y).
+\]
+Here \(G=F\mc J\), \(W\) is the product of compact Gaussian
+Vandermonde densities, \(b\) is the free rotation and \(U\) is the
+explicit quotient of the remaining factors. When two real
+coordinates in a block coincide, both original products vanish.
+The proof treats this case separately. Rotation invariance includes
+the Jacobian.
+
+Write \(Y_i^2\) for the squared clipped fluctuation in the formal
+chart. Its exponential moment at \(1/1152\) is at most \(180\).
+For the constructed displacement, the theorem
+\texttt{central\_series\_uniform} constructs a \texttt{Spin.SeriesJet}
+including the physical height, power, same-block and cross-block
+terms. The top field has norm \(O_R(v^2)\). In later blocks a cubic
+approximation controls the divided difference after the linear terms
+annihilated by centring have been removed. The mixed coefficients
+are bounded by \(2v^2/m\). The actual Jacobian is retained.
+
+More precisely, on the active central chart the resulting
+\texttt{Spin.Slices} estimate reads
+\[
+ \begin{split}
+ U&=c_0\exp\left(\sum_{i>0}P_i(z_i)+X+E\right)(1+e),\\
+ |P_i|&\le C v Y_i^2,\quad |X|\le C v^2Y_0^2,\quad
+ |E|\le C v^2\sum_iY_i^2,\quad |e|\le C v^2 .
+ \end{split}
+\]
+The positive constant \(c_0\) is a physical prefactor times the
+exponential of the real reference action. Each \(P_i\) is continuous
+on the block cube and satisfies \(P_i(-z)=\overline{P_i(z)}\).
+The real means of these pieces enter the central mass \(X_*\)
+through the factor \(c_0\exp(\sum_{i>0}\E P_i)\).
+The theorem \texttt{common\_uniform} uses precisely this same
+uncentred \(c_0\) for the exterior calculation.
+
+\head{The exterior calculation.}
+The modules beginning with \texttt{Outside} give volume substitutions
+for scattered retained labels, an equilibrium equation for the
+deleted offsets, and recovery of the moving trace at an active
+clipped pivot. The formal bound permits domination of the restricted
+measure by a scaled image measure, so the parameterisation may
+overcount its image. This avoids assuming global injectivity of a
+choice of centre.
+
+For the fitted lists put \(\mc U=\sum_lN_lm_l\), where \(m_l\)
+counts the deleted coordinates of block \(l\). Let
+\(G^\circ\) denote the modified density and \(\prod_i\Phi_i\)
+the product of the formal padded majorants. The two estimates are
+\begin{equation}\label{verifiedtwo}
+ \begin{split}
+ |G|&\le\e^{-8\mc U}|G^\circ|,\\
+ |G^\circ|&\le\e^{3\mc U/50}c_0\prod_i\Phi_i .
+ \end{split}
+\end{equation}
+The first comparison is required almost everywhere outside the
+central chart, on nonzero configurations with distinct entries in
+each block. The second holds for every fitted list once the
+sample satisfies the smallness condition.
+
+\head{Why the first comparison keeps signed differences.}
+The high and low frequency estimates reserve \(10^9\mc U\) in the
+exponent before charging the changes of factors. A cross pair is
+charged its angular gain when its later endpoint is deleted or its
+earlier endpoint is severe or far. For the other changed pairs
+\texttt{quiet\_sum\_rate} bounds the sum of the absolute values of
+the \emph{differences} of angular costs. This sum is at most
+\(\mc U/(B T^d)\) for any fixed \(B>0\)
+and integer \(d\ge0\), beyond a corresponding threshold.
+Discarding the actual deficit on every changed pair would lose
+this cancellation.
+
+For the radial terms write \(\delta r_j\) for the actual depth
+minus the saved depth, and put
+\[
+ L_i=\sum_{k\le K}\frac{k b_k\e^{-kd_i}}{D_k}.
+\]
+Here the sum runs over active low frequencies. A supporting line
+for \(\log(1-\e^{-h})\) at the saved gap bounds the radial
+cross factors. Combined with the changed heights, the tangent
+sum differs from \(\sum_{j\ {\rm deleted}}\delta r_j L_{l(j)}\)
+by at most \(57\mc U\). The first variation in the low-frequency
+radial trace has the opposite sign. To control its prefactor
+error, evaluate \(A_{ik}\) at \(-\ii(R+1)\), where its real
+value is a positive exponential majorant. The mixed kernel estimate
+absorbs unequal block sizes. The diagonal estimate and the second
+moment bound then give an upper bound \(10^7\mc U\) after
+cancelling the displayed linear sum. This argument uses the
+actual trace denominator.
+
+The Jacobian costs at most \(6\mc U\) in the exterior exponent.
+The affected later pairs cost at most \(10^6\mc U\) plus one
+eighth of the selected angular gain. The reference deficits
+cost at most \(10^6\mc U+C_Rv\sqrt M(b_{\rm far}+b_{\rm sev})\).
+The severe and far estimates retain the latter quantity as a
+separate allowance. The theorem \texttt{suppression\_of\_costs}
+combines these bounds with the signed difference estimate.
+The resulting theorem \texttt{fitted\_suppression} has no
+remaining comparison hypothesis.
+
+\head{The common reference.}
+The padded action has the same reference action as the central
+one. Its remaining terms are the imaginary slope times a real
+trace, half the squared top trace statistic, the individual
+block terms and the mixed remainder. The latter two estimates
+use the original block sizes when centring, even if every
+coordinate in a block has been replaced by zero.
+The theorem \texttt{Solution.modified\_le} absorbs the trace square
+and the fluctuations into the padded majorants. Only the logarithms
+removed at deleted coordinates contribute the \(3\mc U/50\)
+loss in \eqref{verifiedtwo}. This loss is separate from the radial
+and angular comparison of the original product.
+
+Since \(-8+3/50=-397/50\le-7\), the two estimates give the
+following almost-everywhere bound on the entire exterior, with
+zero configurations and retained collisions covered by the
+vanishing factors.
+\begin{equation}\label{verified29}
+                 |G|\le\e^{-7\mc U}c_0\prod_i\Phi_i .
+\end{equation}
+The bound \eqref{verified29} is the exterior part of
+\texttt{equation29\_uniform}. Integrating it by the theorem
+\texttt{Geometry.integrated\_padded} gives
+\(\int_{C^c}|G|\le 2X_*/M^2\).
+
+\head{From the estimates to the count.}
+The central phase bound, the exterior integral and the bounds
+for \(Q\) in the same chart imply \(A>0\) and
+\(50|B-r^2A|\le MA\) on the selected profiles.
+The fixed integer scale and the same row apply to every profile
+in the sample. The proof of Theorem~A now applies.
+In Lean the chain is
+\[
+ \texttt{uniform\_contour}\ \Longrightarrow\
+ \texttt{padded\_estimates}\ \Longrightarrow\
+ \texttt{OPAC038.disproof}.
+\]
+The last step uses \texttt{winning\_of\_padded}. The separate
+count theorem retains the full \(534/1000\) bound.
+The all-degree statement in Theorem~\ref{main} would require
+uniform control of an asymptotically sharp window and a vanishing
+exceptional fraction. The fixed numerical inequalities used here
+do not supply that conclusion.
+
+\newpage
+\section*{How to verify Theorem A}
+
+The source archive pins Lean and Mathlib to version 4.19.0.
+The two source files cited after Theorem~A contain the public
+declarations for the strict comparison and the numerical margin.
+The statements use the permutation group on \(\operatorname{Fin}(n)\).
+The representation space is nonzero and finite dimensional over
+\(\C\). Simplicity of its module over the group algebra gives
+irreducibility. Both counts use the same choice of one representative
+of each conjugacy class. Taking the real part of a trace introduces
+no sign ambiguity because the imaginary part is proved to vanish
+on the entire group.
+
+\head{Reproduction.}
+In a fresh directory with the pinned toolchain available, unpack
+the archive and run the following commands from its root.
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env lean CheckDecay.lean
+lake env lean ScanDecay.lean
+lake env lean --run CheckReplay.lean modules.txt
+\end{verbatim}
+The first two commands obtain the prerequisite cache and compile
+the project. The next two check the reported types, inspect the
+axioms and locate the closed declarations. In particular,
+\begin{verbatim}
+#print OPAC038.disproof
+#print axioms OPAC038.disproof
+#print axioms OPAC038.unbounded_margin
+\end{verbatim}
+display the proof term and the two dependency reports.
+The body of the first theorem is the application
+\texttt{winning\_of\_padded padded\_estimates}. The second term is a closed proof of the estimates required
+by the first.
+The quantifier over the lower bound \(b\) belongs to the conclusion.
+
+\head{Kernel replay.}
+The final command imports the upstream environment separately and
+replays the safe project declarations through the Lean kernel.
+The recorded run covered 545 modules, 10,772 distinct safe
+declarations and 8,290 theorem entries. It skipped 1,738 partial
+or unsafe entries. Every replayed declaration passed.
+The checker rejects project axioms and references to
+\texttt{sorryAx}. It also tests that the types of the two public
+representation statements use only symbols from the upstream
+environment. The three transcripts in the archive give the exact
+results. This audit concerns the formal development. It does not
+certify the proposed all-degree limit.
+
+\newpage
+\section*{Points for independent verification}
+
+Three aspects of the argument warrant particular attention.
+
+\head{Variation of the logarithm.}
+The approximation in Lemma~\ref{localest} concerns the first two
+kernels after division by the block sizes. An error smaller than all
+inverse powers of \(\log M\) need not remain small after multiplication
+by \(N_l^2\). Section~\ref{trans} therefore solves the equation using
+the exact gradient, including interactions between blocks. After the
+explicit trace terms, the second variation is estimated against the
+centred statistics \(Y_l\).
+Replacing that gradient by its leading cubic expression would require
+a new bound on the resulting linear term.
+
+\head{Comparing different configurations.}
+In Section~\ref{high} the top radial mean must be removed from each
+list separately and then restored with the height contribution. In
+Section~\ref{low} the denominator of the pair deficit is
+\(|S_k^\circ|^2\). Replacing that denominator by the square of a
+global upper bound is justified for the actual deficits selected in
+Lemma~\ref{angular}. For the remaining pairs the comparison uses
+differences of deficits on the two lists. A loss of order \(o(M)\)
+alone would be too large when exactly one label is exceptional.
+
+\head{Trace and volume.}
+The comparison in \eqref{padded} retains the scales of the deleted
+pairs. The trace factor \(\exp(g_0^2/2)\) is integrated on a translated
+slice before summing the label sets. The factor \(2\pi N/\tau\)
+in \eqref{mass} and the compact normalisers refer to the same real
+angular variables on the central and exterior regions. These details
+allow the comparison to be made relative to the central mass even
+when the number of retained top variables changes.
+
+\head{Provenance and verification.}
+Simon Watts selected the problem and directed the investigation.
+OpenAI's ChatGPT generated the construction, mathematical arguments,
+Lean source and text. The formal result is Theorem~A. Its two
+public statements about irreducible representations use only
+standard Lean and Mathlib symbols in their types. The formal proof
+was checked with Lean~4.19.0. Both final theorems depend on the same
+three axioms, \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The source package includes the full declarations
+and instructions for kernel replay. Independent human review is
+invited, particularly for the interpretation of the formal statements
+and the separate paper argument for the all-degree asymptotic.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+\bibitem{bd} J. Breuer and M. Duits,
+\href{https://arxiv.org/abs/1301.2061}{The Nevai condition and a local law
+of large numbers for orthogonal polynomial ensembles},
+\emph{Adv. Math.} \textbf{265} (2014), 441--484.
+\bibitem{frob} P. Etingof, O. Golberg, S. Hensel, T. Liu, A. Schwendner,
+D. Vaintrob and E. Yudovina,
+\href{https://math.mit.edu/~etingof/representationtheorybook.pdf}{\emph{Introduction
+to Representation Theory}}, Section 5.15, Theorem 5.15.1 and Remark 5.15.2.
+\bibitem{el} P. Erd\H{o}s and J. Lehner,
+\href{https://www.renyi.hu/~p_erdos/1941-04.pdf}{The distribution of the
+number of summands in the partitions of a positive integer},
+\emph{Duke Math. J.} \textbf{8} (1941), 335--345.
+\bibitem{fristedt} B. Fristedt,
+\href{https://doi.org/10.1090/S0002-9947-1993-1094553-1}{The structure of
+random partitions of large integers},
+\emph{Trans. Amer. Math. Soc.} \textbf{337} (1993), 703--735.
+\bibitem{hopkins} S. Hopkins,
+\href{https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/}{Maximizing
+negative entries in symmetric group character tables},
+\emph{Open Problems in Algebraic Combinatorics}, OPAC-038, 2 May 2025.
+\bibitem{nist} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/27.14.E8}{Unrestricted partitions},
+Section 27.14, Eq.~27.14.8.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+Project modules 545, safe constants 10772, theorem entries 8290, skipped partial or unsafe declarations 1738
+Statement of OPAC038.unbounded_irreducible uses only upstream symbols.
+Statement of OPAC038.unbounded_margin uses only upstream symbols.
+Replaying all safe declarations through the Lean kernel.
+PASS. All listed safe declarations replayed. No project axiom or sorryAx.

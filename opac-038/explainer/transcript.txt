@@ -1,0 +1,39 @@
+OPAC-038 in motion
+Counting negative entries
+A visual introduction to Theorem A
+Simon Watts  ·  15 December 2026
+Silent film. Text and descriptions of the mathematical diagrams.
+
+00:00  In motion
+Can any row beat sign? Counting negative entries. Simon Watts.
+
+00:05  Shuffles
+Three objects, six shuffles. Stay put (1 way), swap two (3 ways), or cycle all three (2 ways). Each kind of shuffle gets one column in a table.
+
+00:14  Counting
+The character table for three objects. Read the columns in order, stay put, swap two, cycle all three. The trivial row reads 1, 1, 1. The standard row reads 2, 0, −1. The sign row reads 1, −1, 1. Count each entry below zero once. The sign row ties for first with one negative.
+
+00:23  The question
+Samuel F. Hopkins asked whether the sign row always wins or ties after some size. The size is the number of objects.
+
+00:30  The benchmark
+The sign row has a ceiling. An odd number of swaps gives −1. An even number gives +1. Odd shuffle types never outnumber even ones. At most 50% of the sign row is negative.
+
+00:38  The construction
+A rival row, built in blocks. Each way to split the total into parts labels a row. Picture three rows of 7 squares, two rows of 4 and one last square. This is an example shape only. The proof uses much larger sizes.
+
+00:47  Inside the proof
+What makes an entry negative? Start by counting fixed points, the objects that stay put. Swapping two objects out of five leaves three in place. For the columns selected in the proof, the fixed point count is less than B divided by A. A and B come from the row and the shuffle type. This inequality forces the entry below zero.
+
+00:59  The comparison
+How many columns turn negative? For the sizes in Theorem A the sign row is at most 50% negative, and the block row is at least 53.4% negative. A lead of at least 3.4 percentage points.
+
+01:07  The disproof
+No cutoff works. Pick any size. At that size or beyond, there is a table where the block row beats sign. It needn’t win at every size to disprove the claim. Theorem A, Lean 4, Simon Watts.
+
+Mathematical note
+A column corresponds to a conjugacy class of permutations. Each class counts once. In the proof, Dχ = f₁A − B, where D and A are positive for the selected columns and f₁ is the fixed point count. See Theorem A on page 1 and equation (2) on page 3 of A disproof of OPAC-038 by blocks of equal parts. The film makes no claim about the stronger all-degree argument.
+
+Provenance
+Simon Watts directed and verified the research. He used OpenAI’s ChatGPT to generate the construction, arguments, Lean source, manuscript and this visual explanation.
+Film, poster and transcript © 2026 Simon Watts. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
