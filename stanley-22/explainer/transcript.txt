@@ -1,0 +1,54 @@
+Stanley 22 | How can counting give −64?
+Simon Watts • Silent visual explainer • 1 min 38 sec
+Transcript and diagram descriptions
+
+00:00  The question
+How can counting give −64? Can a claw-free graph have a negative Schur coefficient? A network of twelve coloured dots appears.
+
+00:07  The starting graph
+Start with a square. Add a triangle at the left corner and another at the right, each sharing just the corner. At the top and bottom, add one edge ending at a new vertex. This makes 4 + 6 + 2 = 12 edges.
+
+00:15  The line graph
+Turn each edge into a dot. Join two dots when the original edges meet. The starting graph fades, leaving its line graph G with twelve vertices and twenty-two links.
+
+00:24  The claw test
+A claw has one centre and three mutually unconnected tips. A centre in the line graph represents an edge with two endpoints. Its three would-be tips represent edges that meet it. At least two share an endpoint, so their dots are joined. This extra link rules out a claw. The diagram highlights the link between A and B.
+
+00:35  Four colours
+Give neighbours different colours. Each of four dots on the left is joined to the other three. That forces at least four colours. The film finishes a proper colouring using exactly four, with numbers distinguishing the colours.
+
+00:45  The polynomial
+Group the dots by colour. The counts are 3, 3, 4 and 2 in that order. This colouring contributes x₁³ x₂³ x₃⁴ x₄². Exactly 320 colourings give that term. Adding one monomial for each of the 5,376 proper colourings with these four named colours gives the chromatic symmetric function in four variables.
+
+00:56  The Vandermonde factor
+To recover the Schur coefficient for (3, 3, 3, 3), write the colour variables as a, b, c and d. Multiply the polynomial by (a − b)(a − c)(a − d)(b − c)(b − d)(c − d). Add the staircase (3, 2, 1, 0) to the shape to get (6, 5, 4, 3). Read off the coefficient of a⁶ b⁵ c⁴ d³ in the product.
+
+01:08  A negative contribution
+The factor has 24 terms, one for each permutation of the staircase. The sign changes on each swap. Swap the last two exponents to get (3, 2, 0, 1). Subtract these powers from the target to get the colour counts (3, 3, 4, 2). There are 320 such colourings, now contributing −320.
+
+01:19  Cancellation
+Only five terms survive. In each column the top row shows the exponents of the factor, the middle row lists the required colour counts and the bottom row gives the signed contribution.
+
+    Factor powers     Colour counts     Contribution
+    3 2 1 0           3 3 3 3             +768
+    3 2 0 1           3 3 4 2             −320
+    3 1 2 0           3 4 2 3             −320
+    2 3 1 0           4 2 3 3             −320
+    2 3 0 1           4 2 4 2             +128
+
+The other 19 profiles never occur. Adding gives 896 − 960 = −64.
+
+01:30  The answer
+The coefficient of the Schur function indexed by (3, 3, 3, 3) is −64. A claw-free graph can therefore fail Schur positivity. Jitendra Prajapati and, independently, Jacob P. Matherne and Alejandro H. Morales reported counterexamples in 2026.
+
+Why four variables suffice
+A Schur function for a shape with more than four rows vanishes in four variables. For every remaining shape μ, multiplying its Schur polynomial by the Vandermonde factor gives an alternating determinant. Its only term with strictly decreasing exponents is the monomial with powers μ + (3, 2, 1, 0), and its coefficient is +1. The target powers (6, 5, 4, 3) therefore pick out exactly the coefficient for μ = (3, 3, 3, 3).
+
+Reproducing the counts
+The companion Python program count.py constructs the line graph from the twelve edges, tests for claws and recursively tries all four colours at each vertex, rejecting conflicts. It computes the full list of ordered colour counts and the 24 signed terms. The displayed example is generated from that enumeration.
+
+Research credits
+Jitendra Prajapati, A counterexample to the claw-free Schur-positivity conjecture (2026). https://arxiv.org/abs/2607.26364
+Jacob P. Matherne and Alejandro H. Morales, Chromatic symmetric functions of claw-free graphs are not Schur positive (2026). https://arxiv.org/abs/2607.21508
+
+Film, poster and transcript © 2026 Simon Watts. Prepared with OpenAI’s ChatGPT. The counterexample is due to the researchers credited above. Original explanatory material is available under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
