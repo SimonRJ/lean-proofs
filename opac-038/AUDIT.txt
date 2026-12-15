@@ -1,0 +1,279 @@
+OPAC-038   |   Lean 4.19.0   |   15 December 2026
+
+For every sufficiently large n, there is a partition row whose raw and nonzero-normalized negative fractions both exceed the corresponding sign fractions by more than 59/1000. The same construction gives length asymptotic to (4/5)n^(1/4), zero fraction tending to zero and both negative fractions tending to
+
+    θ = 1 − exp(−16π/(25√6)) = 0.559934584… .
+
+The count is over conjugacy classes, with each class counted once. The theorem excludes eventual maximality of sign under both statistics. The identity of a maximizing row in Miller’s question remains open.
+
+The construction above uses fitted integer rows. The full comparison for the particular Section 2 rows at every fixed 0 < γ < 1 remains open in Lean. The implication to the two lower bounds 1 − 1/e has been checked. Its antecedent is explicit. The all-degree fixed-parameter result gives unconditional lower bounds θ for both lower limits.
+
+## Final declarations
+
+Add the namespace OPAC038 to each name in the table.
+
+| Declaration | Meaning | File in Proof |
+| --- | --- | --- |
+| Limit.every_degree_comparison | One family of rows, with rank squared divided by √n tending to 16/25, and coefficient errors controlled off a set of vanishing relative size | AllDegrees.lean |
+| Limit.every_degree_limits | Length, two negative fractions and zero fraction for the same rows | AllDegrees.lean |
+| Limit.every_degree_liminfs | Both lower limits are at least θ | AllDegrees.lean |
+| Limit.boundary_nonvanishing | Standalone all-degree nonvanishing theorem for length constant 4/5 | AllDegrees.lean |
+| eventual_trace_limits | Every tolerance is attained at all sufficiently large degrees by a simple finite-dimensional representation, using actual traces | AllTraceLimits.lean |
+| eventual_raw_and_miller | One simple representation beats sign under both statistics at each sufficiently large degree | AllCorollaries.lean |
+| eventual_nonlinear_parity | Nonlinear representation with E⁻ − O⁺ − O⁰ > 59p/1000, also retaining q/2 in the weak inequality | AllCorollaries.lean |
+| disproof | The original unbounded disproof via winning_of_padded padded_estimates | QuantRateConclusion.lean |
+| Limit.full_consequences | **Conditional on Limit.PropositionTwo**. Both 1 − 1/e lower bounds and limits for all prescribed families | AllParameters.lean |
+
+## Audit
+
+The release contains 726 Lean modules. The final audit replayed 17,574 distinct safe constants, including 13,664 theorem entries, against an independently imported upstream environment. The theorem count includes generated specializations of proofs. The replay excluded 2,226 partial or unsafe declarations. Each of the 43 dependency reports in types.txt lists exactly propext, Classical.choice and Quot.sound. The checker also verifies that seven representation statements use only upstream symbols in their types.
+
+The absence of extra axioms does not rule out theorem premises. Inspect the type as well as the axiom report. ScanAll checks direct definitional matches for five types. The four matches are the original contour, padded estimates, disproof and coefficient refutation. There is no direct match for Limit.PropositionTwo. A scan of declaration types cannot establish that a conjecture is unprovable.
+
+KERNEL REPLAY
+
+Project modules 726, safe constants 17574, theorem entries 13664, skipped partial or unsafe declarations 2226
+Statement of OPAC038.unbounded_irreducible uses only upstream symbols.
+Statement of OPAC038.unbounded_margin uses only upstream symbols.
+Statement of OPAC038.unbounded_miller uses only upstream symbols.
+Statement of OPAC038.unbounded_parity_standard uses only upstream symbols.
+Statement of OPAC038.eventual_raw_and_miller uses only upstream symbols.
+Statement of OPAC038.eventual_nonlinear_parity uses only upstream symbols.
+Statement of OPAC038.eventual_trace_limits uses only upstream symbols.
+Replaying all safe declarations through the Lean kernel.
+PASS. All listed safe declarations replayed. No project axiom or sorryAx.
+
+DIRECT DECLARATION SCAN
+
+Direct match OPAC038.Torus.Iterated.Fitted.Outside.UniformContour in QuantRateConclusion at OPAC038.Torus.Iterated.Fitted.Outside.uniform_contour
+Direct match OPAC038.Torus.Iterated.Fitted.Outside.PaddedEstimates in QuantRateConclusion at OPAC038.Torus.Iterated.Fitted.Outside.padded_estimates
+Direct match AuditTarget.cofinal in QuantRateConclusion at OPAC038.disproof
+Direct match AuditTarget.refutation in QuantRateConclusion at OPAC038.not_eventual_maximum
+Modules 726, safe declarations 17574, direct matches 4.
+
+TYPES AND AXIOMS
+
+theorem OPAC038.disproof : (∀ (b : ℕ), ∃ n ≥ b, Schur.Winning n) ∧ ¬Reduction.EventualMaximum :=
+winning_of_padded padded_estimates
+def OPAC038.Limit.UniformComparison : (ℕ → List ℕ) → Prop :=
+fun e =>
+  ∃ bad ε,
+    Filter.Tendsto (Limit.badShare bad) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto ε Filter.atTop (nhds 0) ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (f : ℕ → ℕ), Profile n f → bad n f = false → 1 ≤ f 1 ∧ Limit.CentralComparison n (e n) f (ε n)
+def OPAC038.Limit.SectionTwo : ℝ → (ℕ → List ℕ) → Prop :=
+fun γ e =>
+  ∀ᶠ (n : ℕ) in Filter.atTop, AllScale.Constructed γ n (e n) ∧ Reduction.Valid n (e n) ∧ (e n).getLast? = some 1
+def OPAC038.Limit.PropositionTwo : Prop :=
+∀ (γ : ℝ), 0 < γ → γ < 1 → ∃ e, Limit.SectionTwo γ e ∧ Limit.UniformComparison e
+def OPAC038.Limit.SequentialCharts : (ℕ → List ℕ) → Prop :=
+fun e =>
+  ∀ (η : ℝ),
+    0 < η →
+      ∀ (f : ℕ → WindowLaw.P),
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          Profile n (f n) → Tilt.ExactDegree.rejected n (f n) = false → Limit.ChartAt n (e n) (f n) η
+def OPAC038.Limit.ChartAt : ℕ → List ℕ → WindowLaw.P → ℝ → Prop :=
+fun n row f η =>
+  ∃ ks i j D C X,
+    ks.sum = WindowLaw.rank row ∧
+      EqualBlock.matchesAt (Character.target row) 0 ks ∧
+        Limit.Relative (Torus.Iterated.Stage.density n f row ks D) (Torus.Iterated.Stage.pair D) C X
+          (↑(WindowLaw.rank row) ^ 2) η
+comparison_at_scale : ∀ (σ : Tilt.ScaleData) (ε : ℝ),
+  0 < ε →
+    ∃ m q,
+      ∀ (u n M : ℕ),
+        m ≤ M →
+          q ≤ u →
+            Tilt.Flex.Sampling σ (Tilt.Sweep.index u) n M →
+              ∃ row,
+                Reduction.Valid n row ∧
+                  row.getLast? = some 1 ∧
+                    16 * M ≤ 25 * (WindowLaw.rank row * WindowLaw.rank row) ∧
+                      200 * WindowLaw.rank row ^ 2 ≤ 129 * M ∧
+                        ↑(WindowLaw.rank row) ≤ (1 + Tilt.Growth.step M) * (4 / 5 * √↑M) + 1 ∧
+                          ∀ (f : ℕ → ℕ),
+                            Profile n f →
+                              Tilt.Flex.Admissible σ (Tilt.Sweep.index u) M f →
+                                ∃ X,
+                                  0 < X ∧
+                                    |↑(WindowLaw.A n row f) - X| ≤ ε * X ∧
+                                      |↑(WindowLaw.B n row f) - ↑(WindowLaw.rank row) ^ 2 * ↑(WindowLaw.A n row f)| ≤
+                                        ε * √↑n * X
+Limit.every_degree_comparison : ∃ e,
+  (∀ᶠ (n : ℕ) in Filter.atTop, Reduction.Valid n (e n) ∧ (e n).getLast? = some 1) ∧
+    Filter.Tendsto (fun n => ↑(WindowLaw.rank (e n)) ^ 2 / √↑n) Filter.atTop (nhds (16 / 25)) ∧
+      Limit.UniformComparison e
+Limit.every_degree_limits : ∃ e,
+  (∀ᶠ (n : ℕ) in Filter.atTop, Reduction.Valid n (e n) ∧ (e n).getLast? = some 1) ∧
+    Limit.UniformComparison e ∧
+      Filter.Tendsto (fun n => ↑(e n).length / ↑n ^ (1 / 4)) Filter.atTop (nhds (4 / 5)) ∧
+        Filter.Tendsto (fun n => Limit.rawShare n (e n)) Filter.atTop (nhds (Limit.predicted (16 / 25))) ∧
+          Filter.Tendsto (fun n => Limit.nonzeroShare n (e n)) Filter.atTop (nhds (Limit.predicted (16 / 25))) ∧
+            Filter.Tendsto (fun n => ↑(Limit.vanishing n (e n)) / ↑(Nat.card (SignCharacter.Classes n))) Filter.atTop
+              (nhds 0)
+Limit.every_degree_liminfs : Limit.predicted (16 / 25) ≤ Filter.liminf Limit.rawMax Filter.atTop ∧
+  Limit.predicted (16 / 25) ≤ Filter.liminf Limit.nonzeroMax Filter.atTop
+Limit.boundary_nonvanishing : ∃ e,
+  (∀ᶠ (n : ℕ) in Filter.atTop, Reduction.Valid n (e n)) ∧
+    Filter.Tendsto (fun n => ↑(e n).length / ↑n ^ (1 / 4)) Filter.atTop (nhds (4 / 5)) ∧
+      Filter.Tendsto (fun n => ↑(Limit.vanishing n (e n)) / ↑(Nat.card (SignCharacter.Classes n))) Filter.atTop (nhds 0)
+eventual_trace_limits : ∀ (δ : ℝ),
+  0 < δ →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∃ V x x_1,
+        ∃ (_ : Module.Finite ℂ V),
+          ∃ ρ,
+            IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+              (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+                let N := Nat.card { C // ((LinearMap.trace ℂ V) (ρ (Classical.choose ⋯))).re < 0 };
+                let D := Nat.card { C // (LinearMap.trace ℂ V) (ρ (Classical.choose ⋯)) ≠ 0 };
+                let Z := Nat.card { C // (LinearMap.trace ℂ V) (ρ (Classical.choose ⋯)) = 0 };
+                let P := Nat.card (ConjClasses (Equiv.Perm (Fin n)));
+                let L := 1 - Real.exp (-(Real.pi / √6 * (16 / 25)));
+                0 < D ∧ |↑N / ↑P - L| < δ ∧ |↑N / ↑D - L| < δ ∧ ↑Z / ↑P ≤ δ
+eventual_raw_and_miller : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∃ V x x_1,
+    ∃ (_ : Module.Finite ℂ V),
+      ∃ ρ,
+        IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+          (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+            let N := Nat.card { C // ((LinearMap.trace ℂ V) (ρ (Classical.choose ⋯))).re < 0 };
+            let D := Nat.card { C // (LinearMap.trace ℂ V) (ρ (Classical.choose ⋯)) ≠ 0 };
+            let S := Nat.card { C // ↑(Equiv.Perm.sign (Classical.choose ⋯)) < 0 };
+            let P := Nat.card (ConjClasses (Equiv.Perm (Fin n)));
+            0 < D ∧
+              S < N ∧
+                559 / 1000 ≤ ↑N / ↑P ∧
+                  559 / 1000 ≤ ↑N / ↑D ∧ ↑S / ↑P + 59 / 1000 < ↑N / ↑P ∧ ↑S / ↑P + 59 / 1000 < ↑N / ↑D
+eventual_nonlinear_parity : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∃ V x x_1,
+    ∃ (_ : Module.Finite ℂ V),
+      ∃ ρ,
+        IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+          (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+            1 < Module.finrank ℂ V ∧
+              let r := fun C => Classical.choose ⋯;
+              let χ := fun C => ((LinearMap.trace ℂ V) (ρ (r C))).re;
+              let Eminus := Nat.card { C // 0 < ↑(Equiv.Perm.sign (r C)) ∧ χ C < 0 };
+              let Oplus := Nat.card { C // ↑(Equiv.Perm.sign (r C)) < 0 ∧ 0 < χ C };
+              let Ozero := Nat.card { C // ↑(Equiv.Perm.sign (r C)) < 0 ∧ χ C = 0 };
+              let Q :=
+                Nat.card
+                  { C //
+                    ∀ (i : ℕ),
+                      0 < i →
+                        Multiset.count i (r C).partition.parts ≤ 1 ∧ Multiset.count (2 * i) (r C).partition.parts = 0 };
+              let P := Nat.card (ConjClasses (Equiv.Perm (Fin n)));
+              Oplus + Ozero < Eminus ∧
+                1000 * (Oplus + Ozero) + 59 * P < 1000 * Eminus ∧
+                  1000 * (Oplus + Ozero) + 59 * P + 500 * Q ≤ 1000 * Eminus
+Limit.obstruction_realized : ∃ e,
+  Limit.SectionTwo (9 / 10) e ∧
+    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (M : ℕ), M * M ≤ n + M → n ≤ M * M + M → 129 * M < 200 * WindowLaw.rank (e n) ^ 2
+Limit.proposition_two_of_sequences : (∀ (γ : ℝ),
+    0 < γ → γ < 1 → ∀ (e : ℕ → List ℕ), Limit.SectionTwo γ e → Limit.SequentialCharts e) →
+  Limit.PropositionTwo
+Limit.full_consequences : Limit.PropositionTwo →
+  (1 - Real.exp (-1) ≤ Filter.liminf Limit.rawMax Filter.atTop ∧
+      1 - Real.exp (-1) ≤ Filter.liminf Limit.nonzeroMax Filter.atTop) ∧
+    ∀ (γ : ℝ),
+      0 < γ →
+        γ < 1 →
+          ∀ (e : ℕ → List ℕ),
+            Limit.SectionTwo γ e →
+              Filter.Tendsto (fun n => ↑(e n).length / ↑n ^ (1 / 4)) Filter.atTop (nhds √(γ / Limit.alpha)) ∧
+                Filter.Tendsto (fun n => ↑(Limit.vanishing n (e n)) / ↑(Nat.card (SignCharacter.Classes n)))
+                    Filter.atTop (nhds 0) ∧
+                  Filter.Tendsto (fun n => Limit.rawShare n (e n)) Filter.atTop (nhds (1 - Real.exp (-γ))) ∧
+                    Filter.Tendsto (fun n => Limit.nonzeroShare n (e n)) Filter.atTop (nhds (1 - Real.exp (-γ)))
+Limit.maxima_of_approach : ∀ (x : ℕ → ℝ),
+  Filter.Tendsto (fun k => Limit.alpha * x k) Filter.atTop (nhds 1) →
+    (∀ᶠ (k : ℕ) in Filter.atTop,
+        0 < x k ∧
+          ∃ e,
+            (∀ᶠ (n : ℕ) in Filter.atTop, Reduction.Valid n (e n) ∧ (e n).getLast? = some 1) ∧
+              Filter.Tendsto (fun n => ↑(WindowLaw.rank (e n)) ^ 2 / √↑n) Filter.atTop (nhds (x k)) ∧
+                Limit.UniformComparison e) →
+      1 - Real.exp (-1) ≤ Filter.liminf Limit.rawMax Filter.atTop ∧
+        1 - Real.exp (-1) ≤ Filter.liminf Limit.nonzeroMax Filter.atTop
+'OPAC038.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.unbounded_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.unbounded_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.not_eventual_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.unbounded_miller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.unbounded_parity_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Miller.not_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.lemma_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.pair_radians' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.node_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.source_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.deformed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Gap.pair_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Gap.fitted_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Gap.fitted_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.boundary_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.section_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.boundary_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.excluded_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.select_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.prescribed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.boundary_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.maxima_of_proposition_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.comparison_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.every_degree_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.every_degree_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.every_degree_liminfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.boundary_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.eventual_trace_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.eventual_raw_and_miller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.eventual_nonlinear_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.obstruction_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.proposition_two_of_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.full_consequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.maxima_of_approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AllScale.exterior_low : ∀ {γ D : ℝ} {e : ℕ → List ℕ},
+  0 < γ →
+    γ < 1 →
+      Limit.SectionTwo γ e →
+        0 ≤ D →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ t,
+              AllScale.Chain γ n (AllScale.N n + AllScale.B n) t ∧
+                (∃ x y,
+                    AllScale.Hfirst n t ≤ y ∧
+                      y < AllScale.Hfirst n t + AllScale.N n ∧
+                        e n = Fit.shape (AllScale.N n) (AllScale.B n) x y (Tilt.Layout.expand (AllScale.rest n t))) ∧
+                  ∀ (f : ℕ → ℕ),
+                    Profile n f →
+                      Tilt.ExactDegree.rejected n f = false →
+                        ∀ (laws : AllScale.Labels n t → MeasureTheory.Measure ℂ)
+                          [inst : ∀ (i : AllScale.Labels n t), MeasureTheory.IsProbabilityMeasure (laws i)],
+                          (∀ (i : AllScale.Labels n t), ∀ᵐ (y : ℂ) ∂laws i, ‖y‖ ≤ D) →
+                            ∀ (u v : AllScale.Labels n t → Coupled.Disk D),
+                              ‖u‖ ≤ 1 / 8 →
+                                ‖v‖ ≤ 1 / 8 →
+                                  let s := AllScale.source n t (e n) f;
+                                  let A := AllScale.deformed n t (e n) f laws u;
+                                  let r := WindowLaw.rank (e n);
+                                  ∀ (ρ : Torus.Radii) (X : Torus.T r) (P : Finset (Tilt.Pairs.Edge r))
+                                    (i : Tilt.Pairs.Edge r → Fin (AllScale.B n :: t).length),
+                                    (∀ p ∈ P, AllScale.assigned s v ρ X (i p) p) →
+                                      Tilt.Pairs.low ρ X f A (Tilt.ExactDegree.lowEnd n) *
+                                            (∏ p ∈ P, Tilt.Pairs.factor ρ X p) ^ 2 *
+                                          Real.exp (∑ p ∈ P, AllScale.chordLoss n t (i p) (Tilt.Pairs.angle ρ X p)) ≤
+                                        Real.exp
+                                          (Tilt.Pairs.base ρ X f A (Tilt.ExactDegree.lowEnd n) -
+                                              ∑ p ∈ (Tilt.Pairs.both P)ᶜ,
+                                                Tilt.Pairs.total ρ X f A (Tilt.ExactDegree.lowEnd n) p -
+                                            ∑ p ∈ P, AllScale.localReserve γ s (i p) (Tilt.Pairs.angle ρ X p))
+'OPAC038.AllScale.tight_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.tight_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.local_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.local_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.local_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.exterior_low' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -9,18 +9,18 @@ Think of all the ways to shuffle a set of objects. Group the shuffles by their c
 
 [Sam Hopkins’s OPAC-038](https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/) asks whether, once the set is large enough, the sign row always has the most negative entries. Sign is negative in at most half the columns.
 
-Theorem A gives a different irreducible row that is negative in **at least 53.4% of all columns** for arbitrarily large degrees. Its partition has repeated blocks of equal parts and a final singleton. Every proposed cutoff has a counterexample at or beyond it.
+Theorem A gives a competing irreducible row with **at least 55.9% negative entries for every sufficiently large degree**. Its partition has repeated blocks and a final singleton. The limiting negative fraction is 1 − exp(−16π/(25√6)), approximately 55.99346%. The fraction of zeros tends to zero.
 
 ## What is verified?
 
-| Result | Evidence |
+| Result | Formal source |
 | --- | --- |
-| Strict victory and the negation of eventual sign maximality | [OPAC038.disproof and OPAC038.unbounded_irreducible](lean/Proof/QuantRateConclusion.lean) |
-| At least 53.4% negative for arbitrarily large degrees | [OPAC038.unbounded_margin](lean/Proof/QuantRateCount.lean) |
-| Miller’s nonzero fraction and the parity comparison | Paper deductions from Theorem A on page 2 |
-| Stronger all-degree consequences | Conditional on Proposition 2, outside the archived formal proof |
+| One family with length asymptotic to (4/5)n^(1/4), both negative fractions approaching the stated limit and a vanishing zero fraction | [AllDegrees.lean](lean/Proof/AllDegrees.lean) |
+| Strict victories over sign by more than 5.9 percentage points with and without zeros, plus the nonlinear parity inequality | [AllCorollaries.lean](lean/Proof/AllCorollaries.lean) |
+| Limiting statements in standard representation-theoretic terms | [AllTraceLimits.lean](lean/Proof/AllTraceLimits.lean) |
+| Conditional implication giving both 1 − 1/e lower bounds, assuming the full-parameter comparison | [AllParameters.lean](lean/Proof/AllParameters.lean) |
 
-The two declarations expressed entirely in standard Lean and Mathlib symbols are `OPAC038.unbounded_irreducible` and `OPAC038.unbounded_margin`. The recorded axiom checks list only `propext`, `Classical.choice` and `Quot.sound`.
+The 55.9% bound does not require the full-parameter estimate in Proposition 2. Identifying a maximising row in Miller’s question remains open. The [audit](AUDIT.txt) includes 43 axiom reports, each listing only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Replay the proof
 
@@ -30,12 +30,12 @@ Install [Lean using elan](https://lean-lang.org/install/) and Git. The toolchain
 cd lean
 lake exe cache get
 lake build
-lake env lean CheckDecay.lean
-lake env lean ScanDecay.lean
+lake env lean CheckAll.lean
+lake env lean ScanAll.lean
 lake env lean --run CheckReplay.lean modules.txt
 ```
 
-The [recorded run](lean/kernel-replay.txt) lists 545 modules, 10,772 safe declarations and 8,290 theorem entries. It skipped 1,738 partial or unsafe declarations. See the [type checks](lean/types.txt), [scan](lean/scan.txt) and [original file manifest](lean/SHA256SUMS). The original verification package retains its own manuscript copy and checksums. Use [paper/main.pdf](paper/main.pdf) when citing the paper.
+The [recorded run](lean/kernel-replay.txt) lists 726 modules, 17,574 safe declarations and 13,664 theorem entries. It skipped 2,226 partial or unsafe declarations. See the [type checks](lean/types.txt), [scan](lean/scan.txt) and [original file manifest](lean/SHA256SUMS). The verification package includes the same paper and LaTeX source as the paper directory. The checksums cover every file in the Lean supplement except its manifest. Use [paper/main.pdf](paper/main.pdf) when citing the paper.
 
 ## Read, present or reproduce
 

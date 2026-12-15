@@ -1,549 +1,224 @@
-def OPAC038.Torus.Iterated.Fitted.Outside.Numerical : Shift.Sample → (ℕ → ℕ) → ℝ → Prop :=
-fun a f R =>
-  let s := fittedSource a f;
-  (∀ (i : Index a) (z : ℂ), ‖z‖ ≤ 40 * R → ‖s.gradient (FittedReference.laws a R) 0 i z‖ ≤ 1 / 4) ∧
-    ∀ u ∈ Coupled.analyticSet (Index a) R,
-      ‖u‖ ≤ 1 / 8 →
-        ∀ v ∈ Coupled.analyticSet (Index a) R,
-          ‖v‖ ≤ 1 / 8 →
-            ∀ (i : Index a) (z : ℂ),
-              ‖z‖ ≤ 40 * R →
-                ∀ (j : Index a) (y : ℂ),
-                  ‖y‖ ≤ 40 * R → ‖s.secant (FittedReference.laws a R) u v i z j y‖ ≤ cellCap a i j
-def OPAC038.Torus.Iterated.Fitted.Outside.CentralPowers : {a : Shift.Sample} →
-  {f : ℕ → ℕ} → {R : ℝ} → PreparedColumn a f R → Solution a f R → Prop :=
-fun {a} {f} {R} p s =>
-  let H := Spin.QuantLog.fittedH f s.U;
-  let g := s.geometry ⋯;
-  (∀ (I : Finset (Spin.Empirical.Block a)), Continuous (H I)) ∧
-    (∀ (I : Finset (Spin.Empirical.Block a)) (z : Product a), H I (-z) = (starRingEnd ℂ) (H I z)) ∧
-      (∀ (z : Product a),
-          Spin.active g.D R g.t z →
-            Spin.Empirical.Represented R (2 * (40 * R * Tilt.Growth.step a.M + ‖s.U.u (first a)‖) ^ 2) (first a)
-              (first a) (z (first a)) (z (first a))
-              (H {first a} (Spin.Empirical.single (first a) (z (first a))) - H ∅ 0)) ∧
-        (∀ (i : Fin (blocks a)),
-            i ≠ first a →
-              ∀ (x : Coord a i),
-                Spin.Empirical.Represented R (20000 * (40 * R + 1) ^ 2 * Tilt.Growth.step a.M) i i x x
-                  (H {i} (Spin.Empirical.single i x) - H ∅ 0)) ∧
-          ∀ (z : Product a) (i j : Spin.Empirical.Block a) (I : Finset (Spin.Empirical.Block a)),
-            i ≠ j →
-              i ∉ I →
-                j ∉ I →
-                  Spin.Empirical.Represented R (Tilt.Growth.step a.M ^ 2 / ↑(blocks a)) i j (z i) (z j)
-                    (Spin.Rectangle.inc (Spin.Empirical.masked H z) i (insert j I) -
-                      Spin.Rectangle.inc (Spin.Empirical.masked H z) i I)
-def OPAC038.Torus.Iterated.Fitted.Outside.Saved.Expansion : {a : Shift.Sample} →
-  {f : ℕ → ℕ} → {R : ℝ} → Solution a f R → Widths a f R → Circles a → ℝ → ℂ → Prop :=
-fun {a} {f} {R} s w x b base =>
-  let g := s.geometry w;
-  ∃ t H,
-    ExteriorProduct.action s w x = base + s.slope (first a) * ↑t + ↑(g.Gsq x / 2) + (H Finset.univ - H ∅) ∧
-      Nonempty (Saved.Kernels g x b H)
-def OPAC038.Torus.Iterated.Fitted.Outside.PreparedColumn.Remaining : {a : Shift.Sample} →
-  {f : ℕ → ℕ} → {R : ℝ} → PreparedColumn a f R → Solution a f R → Circles a → Prop :=
-fun {a} {f} {R} p s x =>
-  let g := s.geometry ⋯;
-  p.adjustedFactors s x ≤ Real.exp ((10 ^ 9 - 8) * price (g.deleted x)) * (p.paid s.U x * p.modifiedFactors s x)
-def OPAC038.Torus.Iterated.Fitted.Outside.UniformContour : Prop :=
-∃ C,
-  0 < C ∧
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          Fitted.Small a (Spin.chargeConstant C) →
-            200 * WindowLaw.rank a.row ^ 2 ≤ 129 * a.M →
-              ∀ (f : ℕ → ℕ),
-                Profile a.n f →
-                  Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                    ∃ g c p,
-                      g.Floors ∧
-                        Stage.ClippedProduct.Input.Small g.D ∧
-                          Spin.Tied g.D g.scales ∧ Spin.Slices f g.D C g.L g.t c g.scales p ∧ g.AnalyticOutside f c
-def OPAC038.Torus.Iterated.Fitted.Outside.PaddedEstimates : Prop :=
-∃ C,
-  0 < C ∧
-    ∀ (b q : ℕ),
-      ∃ a,
-        b ≤ a.n ∧
-          q ≤ a.u ∧
-            ∀ (f : ℕ → ℕ),
-              Profile a.n f →
-                Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                  ∃ g c p,
-                    g.Floors ∧
-                      Stage.ClippedProduct.Input.Small g.D ∧
-                        Spin.Tied g.D g.scales ∧ Spin.Slices f g.D C g.L g.t c g.scales p ∧ g.Padded f c
-numerical : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M → ∀ (f : ℕ → ℕ), Profile a.n f → Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f → Numerical a f R
-cofinal_displacement : ∀ (R C : ℝ),
-  10 ^ 15 ≤ R →
-    0 < C →
-      ∀ (b q : ℕ),
-        ∃ a,
-          b ≤ a.n ∧
-            q ≤ a.u ∧
-              Fitted.Small a (Spin.chargeConstant C) ∧
-                534 * Singletons.p a.n ≤ 1000 * a.profiles.length ∧
-                  ∀ (f : ℕ → ℕ),
-                    Profile a.n f →
-                      Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                        Numerical a f R ∧
-                          ∃ (p : PreparedColumn a f R),
-                            ∃ s,
-                              let g := s.geometry ⋯;
-                              g.Floors ∧
-                                Stage.ClippedProduct.Input.Small g.D ∧
-                                  Spin.Tied g.D g.scales ∧
-                                    CentralPowers p s ∧
-                                      ∀ᵐ (x : Circles a),
-                                        (pack a) x ∈ g.coreᶜ →
-                                          ‖rawF a f g.D ⋯ ((pack a) x)‖ * p.paid s.U x ≤
-                                            Real.exp (-10 ^ 9 * price (g.deleted x)) *
-                                              (p.adjustedFactors s x * ‖ExteriorProduct.powerTerm s ⋯ x‖)
-numerical_gradient : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          200 * WindowLaw.rank a.row ^ 2 ≤ 129 * a.M →
-            ∀ (f : ℕ → ℕ),
-              Profile a.n f →
-                Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                  ∀ (i : Index a) (z : ℂ),
-                    ‖z‖ ≤ 40 * R → ‖(fittedSource a f).gradient (FittedReference.laws a R) 0 i z‖ ≤ 1 / 4
-numerical_kernel : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          200 * WindowLaw.rank a.row ^ 2 ≤ 129 * a.M →
-            ∀ (f : ℕ → ℕ),
-              Profile a.n f →
-                Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                  ∀ (u v : Index a → Coupled.Disk R),
-                    ‖u‖ ≤ 1 / 8 →
-                      ‖v‖ ≤ 1 / 8 →
-                        ∀ (i : Index a) (z : ℂ),
-                          ‖z‖ ≤ 40 * R →
-                            ∀ (j : Index a) (y : ℂ),
-                              ‖y‖ ≤ 40 * R →
-                                ‖(fittedSource a f).secant (FittedReference.laws a R) u v i z j y‖ ≤ cellCap a i j
-numerical_uniform : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          200 * WindowLaw.rank a.row ^ 2 ≤ 129 * a.M →
-            ∀ (f : ℕ → ℕ), Profile a.n f → Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f → Numerical a f R
-displacement_uniform : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          200 * WindowLaw.rank a.row ^ 2 ≤ 129 * a.M →
-            ∀ (f : ℕ → ℕ),
-              Profile a.n f →
-                Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                  PreparedColumn a f R ∧ Numerical a f R ∧ Nonempty (Solution a f R)
-central_power_series : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          ∀ (f : ℕ → ℕ),
-            Profile a.n f →
-              Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                ∀ (p : PreparedColumn a f R) (s : Solution a f R),
-                  let H := Spin.QuantLog.fittedH f s.U;
-                  let g := s.geometry ⋯;
-                  (∀ (I : Finset (Spin.Empirical.Block a)), Continuous (H I)) ∧
-                    (∀ (I : Finset (Spin.Empirical.Block a)) (z : Product a), H I (-z) = (starRingEnd ℂ) (H I z)) ∧
-                      (∀ (z : Product a),
-                          Spin.active g.D R g.t z →
-                            Spin.Empirical.Represented R (2 * (40 * R * Tilt.Growth.step a.M + ‖s.U.u (first a)‖) ^ 2)
-                              (first a) (first a) (z (first a)) (z (first a))
-                              (H {first a} (Spin.Empirical.single (first a) (z (first a))) - H ∅ 0)) ∧
-                        (∀ (i : Fin (blocks a)),
-                            i ≠ first a →
-                              ∀ (x : Coord a i),
-                                Spin.Empirical.Represented R (20000 * (40 * R + 1) ^ 2 * Tilt.Growth.step a.M) i i x x
-                                  (H {i} (Spin.Empirical.single i x) - H ∅ 0)) ∧
-                          ∀ (z : Product a) (i j : Spin.Empirical.Block a) (I : Finset (Spin.Empirical.Block a)),
-                            i ≠ j →
-                              i ∉ I →
-                                j ∉ I →
-                                  Spin.Empirical.Represented R (Tilt.Growth.step a.M ^ 2 / ↑(blocks a)) i j (z i) (z j)
-                                    (Spin.Rectangle.inc (Spin.Empirical.masked H z) i (insert j I) -
-                                      Spin.Rectangle.inc (Spin.Empirical.masked H z) i I)
-@Spin.QuantLog.power_identity : ∀ {a : Shift.Sample} {f : ℕ → ℕ} {R : ℝ},
-  1 ≤ R →
-    ∀ (U : Fields a R),
-      PreparedColumn a f R →
-        ∀ (z : Product a),
-          ∏ p, (∑ i, ∑ j, fittedNode f U i (Spin.QuantLog.grid R i (z i) j) ^ ↑p) ^ (fittedSource a f).multiplicity p =
-            ↑(ExteriorProduct.traces a f) *
-              Complex.exp
-                (Spin.QuantLog.baseline f U + Spin.QuantLog.firstVariation f U Finset.univ z +
-                  Spin.QuantLog.fittedH f U Finset.univ z)
-@Solution.saved_correction : ∀ {a : Shift.Sample} {f : ℕ → ℕ} {R : ℝ} (s : Solution a f R) (w : Widths a f R)
-  (x : Circles a),
-  let g := s.geometry w;
-  ∀ (t : ℝ),
-    ‖Complex.exp (s.slope (first a) * ↑t - defect a (g.deleted x) (s.pairLogs w x))‖ ≤
-      Real.exp (3 / 50 * price (g.deleted x))
-@ExteriorProduct.modified_identity : ∀ {a : Shift.Sample} {f : ℕ → ℕ} {R : ℝ} (s : Solution a f R) (w : Widths a f R)
-  (x : Circles a),
-  Safe a f R →
-    (∀ (p : { x // x ∈ powers a f }), ∑ i, (fittedSource a f).traceCost R p i ≤ 1 / 100) →
-      ExteriorProduct.modified s w x =
-        ↑(ExteriorProduct.pref a f) * ↑((s.geometry w).Wret x) *
-          Complex.exp (ExteriorProduct.action s w x - defect a ((s.geometry w).deleted x) (s.pairLogs w x))
-@Saved.modified_bound : ∀ {a : Shift.Sample} {f : ℕ → ℕ} {R C : ℝ} (s : Solution a f R) (w : Widths a f R)
-  (x : Circles a),
-  PreparedColumn a f R →
-    ∀ {base : ℂ},
-      0 < C →
-        Fitted.Small a (Spin.chargeConstant C) →
-          Saved.Expansion s w x (C * Tilt.Growth.step a.M) base →
-            let g := s.geometry w;
-            ‖ExteriorProduct.modified s w x‖ ≤
-              Real.exp (3 / 50 * price (g.deleted x)) *
-                (ExteriorProduct.pref a f * Real.exp base.re * g.paddedProduct x)
-@Saved.pointwise : ∀ {a : Shift.Sample} {f : ℕ → ℕ} {R C : ℝ} (s : Solution a f R) (w : Widths a f R) (x : Circles a),
-  PreparedColumn a f R →
-    ∀ {base : ℂ},
-      0 < C →
-        Fitted.Small a (Spin.chargeConstant C) →
-          Saved.Expansion s w x (C * Tilt.Growth.step a.M) base →
-            (let g := s.geometry w;
-              ‖rawF a f g.D ⋯ ((pack a) x)‖ ≤
-                Real.exp (-(353 / 50) * price (g.deleted x)) * ‖ExteriorProduct.modified s w x‖) →
-              let g := s.geometry w;
-              ‖rawF a f g.D ⋯ ((pack a) x)‖ ≤
-                Real.exp (-7 * price (g.deleted x)) * (ExteriorProduct.pref a f * Real.exp base.re * g.paddedProduct x)
-band_uniform : ∀ (R : ℝ),
-  10 ^ 15 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          ∀ (f : ℕ → ℕ),
-            Profile a.n f →
-              Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                ∀ (p : PreparedColumn a f R) (U : Fields a R),
-                  let g := ⋯.geom U;
-                  ∀ᵐ (x : Circles a),
-                    (pack a) x ∈ g.coreᶜ →
-                      p.bandActual U x ≤
-                        Real.exp (-10 ^ 9 * price (g.deleted x) + (p.residualCost U x - p.gain U x) / 2) *
-                          p.bandReference U x
-raw_uniform : ∀ (R : ℝ),
-  10 ^ 15 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          ∀ (f : ℕ → ℕ),
-            Profile a.n f →
-              Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                ∀ (p : PreparedColumn a f R) (s : Solution a f R),
-                  let g := s.geometry ⋯;
-                  ∀ᵐ (x : Circles a),
-                    (pack a) x ∈ g.coreᶜ →
-                      ‖rawF a f g.D ⋯ ((pack a) x)‖ * p.paid s.U x ≤
-                        Real.exp (-10 ^ 9 * price (g.deleted x)) *
-                          (p.adjustedFactors s x * ‖ExteriorProduct.powerTerm s ⋯ x‖)
-@uniform_of_remaining : ∀ {R C : ℝ},
-  10 ^ 15 ≤ R →
-    0 < C →
-      ∀ (m : ℕ),
-        (∀ (a : Shift.Sample),
-            m ≤ a.M →
-              Fitted.Small a (Spin.chargeConstant C) →
-                ∀ (f : ℕ → ℕ),
-                  Profile a.n f →
-                    Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                      ∀ (p : PreparedColumn a f R) (s : Solution a f R),
-                        let w := ⋯;
-                        let g := s.geometry w;
-                        ∃ j,
-                          j.pref = ExteriorProduct.pref a f ∧
-                            ∀ᵐ (x : Circles a),
-                              (pack a) x ∈ g.coreᶜ →
-                                rawF a f g.D ⋯ ((pack a) x) ≠ 0 →
-                                  (∀ (i : Index a), Function.Injective (x i)) →
-                                    Saved.Expansion s w x (C * Tilt.Growth.step a.M) (j.H ∅ 0) ∧ p.Remaining s x) →
-          UniformContour
-winning_of_padded : PaddedEstimates → (∀ (b : ℕ), ∃ n ≥ b, Schur.Winning n) ∧ ¬Reduction.EventualMaximum
-winning_of_uniform : UniformContour → (∀ (b : ℕ), ∃ n ≥ b, Schur.Winning n) ∧ ¬Reduction.EventualMaximum
-fitted_missing_represented : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          200 * WindowLaw.rank a.row ^ 2 ≤ 129 * a.M →
-            ∀ (f : ℕ → ℕ),
-              Profile a.n f →
-                Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                  ∀ (U : Fields a R) (i : Index a) (x : Coord a i),
-                    Spin.Empirical.Represented R (1 / 128) i i x x (Spin.QuantSeries.pairing R (logDisk f U i) i i x x)
-'OPAC038.Torus.Iterated.Fitted.Outside.numerical_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.numerical_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.numerical_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.displacement_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.fitted_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.central_power_series' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantLog.power_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantLog.linear_at' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantLog.later_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantLog.top_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantLog.mixed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantLog.fittedH_reflects' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantSeries.Disk.series' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantSeries.Disk.represented' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.AnalyticJet.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.fitted_pair_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Saved.records_fluct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Saved.Kernels.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Solution.saved_correction' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.ExteriorProduct.modified_identity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.ExteriorProduct.Wret_identity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Saved.modified_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Saved.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Geometry.ae_frameRegular' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.PreparedColumn.top_wall' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.PreparedColumn.trace_cross_sparse' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.incident_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Severe.physical_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.frame_high_actual_far' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.band_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.PreparedColumn.density_paid' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.raw_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.PreparedColumn.raw_suppression' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.uniform_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.winning_of_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.winning_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantLog.shift_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantLog.shift_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.fitted_missing_represented' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Spin.QuantSeries.CollisionDisk.represented' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.PreparedColumn.residual_sparse' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.cofinal_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
-def OPAC038.Schur.Winning : ℕ → Prop :=
-fun n =>
+theorem OPAC038.disproof : (∀ (b : ℕ), ∃ n ≥ b, Schur.Winning n) ∧ ¬Reduction.EventualMaximum :=
+winning_of_padded padded_estimates
+def OPAC038.Limit.UniformComparison : (ℕ → List ℕ) → Prop :=
+fun e =>
+  ∃ bad ε,
+    Filter.Tendsto (Limit.badShare bad) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto ε Filter.atTop (nhds 0) ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (f : ℕ → ℕ), Profile n f → bad n f = false → 1 ≤ f 1 ∧ Limit.CentralComparison n (e n) f (ε n)
+def OPAC038.Limit.SectionTwo : ℝ → (ℕ → List ℕ) → Prop :=
+fun γ e =>
+  ∀ᶠ (n : ℕ) in Filter.atTop, AllScale.Constructed γ n (e n) ∧ Reduction.Valid n (e n) ∧ (e n).getLast? = some 1
+def OPAC038.Limit.PropositionTwo : Prop :=
+∀ (γ : ℝ), 0 < γ → γ < 1 → ∃ e, Limit.SectionTwo γ e ∧ Limit.UniformComparison e
+def OPAC038.Limit.SequentialCharts : (ℕ → List ℕ) → Prop :=
+fun e =>
+  ∀ (η : ℝ),
+    0 < η →
+      ∀ (f : ℕ → WindowLaw.P),
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          Profile n (f n) → Tilt.ExactDegree.rejected n (f n) = false → Limit.ChartAt n (e n) (f n) η
+def OPAC038.Limit.ChartAt : ℕ → List ℕ → WindowLaw.P → ℝ → Prop :=
+fun n row f η =>
+  ∃ ks i j D C X,
+    ks.sum = WindowLaw.rank row ∧
+      EqualBlock.matchesAt (Character.target row) 0 ks ∧
+        Limit.Relative (Torus.Iterated.Stage.density n f row ks D) (Torus.Iterated.Stage.pair D) C X
+          (↑(WindowLaw.rank row) ^ 2) η
+comparison_at_scale : ∀ (σ : Tilt.ScaleData) (ε : ℝ),
+  0 < ε →
+    ∃ m q,
+      ∀ (u n M : ℕ),
+        m ≤ M →
+          q ≤ u →
+            Tilt.Flex.Sampling σ (Tilt.Sweep.index u) n M →
+              ∃ row,
+                Reduction.Valid n row ∧
+                  row.getLast? = some 1 ∧
+                    16 * M ≤ 25 * (WindowLaw.rank row * WindowLaw.rank row) ∧
+                      200 * WindowLaw.rank row ^ 2 ≤ 129 * M ∧
+                        ↑(WindowLaw.rank row) ≤ (1 + Tilt.Growth.step M) * (4 / 5 * √↑M) + 1 ∧
+                          ∀ (f : ℕ → ℕ),
+                            Profile n f →
+                              Tilt.Flex.Admissible σ (Tilt.Sweep.index u) M f →
+                                ∃ X,
+                                  0 < X ∧
+                                    |↑(WindowLaw.A n row f) - X| ≤ ε * X ∧
+                                      |↑(WindowLaw.B n row f) - ↑(WindowLaw.rank row) ^ 2 * ↑(WindowLaw.A n row f)| ≤
+                                        ε * √↑n * X
+Limit.every_degree_comparison : ∃ e,
+  (∀ᶠ (n : ℕ) in Filter.atTop, Reduction.Valid n (e n) ∧ (e n).getLast? = some 1) ∧
+    Filter.Tendsto (fun n => ↑(WindowLaw.rank (e n)) ^ 2 / √↑n) Filter.atTop (nhds (16 / 25)) ∧
+      Limit.UniformComparison e
+Limit.every_degree_limits : ∃ e,
+  (∀ᶠ (n : ℕ) in Filter.atTop, Reduction.Valid n (e n) ∧ (e n).getLast? = some 1) ∧
+    Limit.UniformComparison e ∧
+      Filter.Tendsto (fun n => ↑(e n).length / ↑n ^ (1 / 4)) Filter.atTop (nhds (4 / 5)) ∧
+        Filter.Tendsto (fun n => Limit.rawShare n (e n)) Filter.atTop (nhds (Limit.predicted (16 / 25))) ∧
+          Filter.Tendsto (fun n => Limit.nonzeroShare n (e n)) Filter.atTop (nhds (Limit.predicted (16 / 25))) ∧
+            Filter.Tendsto (fun n => ↑(Limit.vanishing n (e n)) / ↑(Nat.card (SignCharacter.Classes n))) Filter.atTop
+              (nhds 0)
+Limit.every_degree_liminfs : Limit.predicted (16 / 25) ≤ Filter.liminf Limit.rawMax Filter.atTop ∧
+  Limit.predicted (16 / 25) ≤ Filter.liminf Limit.nonzeroMax Filter.atTop
+Limit.boundary_nonvanishing : ∃ e,
+  (∀ᶠ (n : ℕ) in Filter.atTop, Reduction.Valid n (e n)) ∧
+    Filter.Tendsto (fun n => ↑(e n).length / ↑n ^ (1 / 4)) Filter.atTop (nhds (4 / 5)) ∧
+      Filter.Tendsto (fun n => ↑(Limit.vanishing n (e n)) / ↑(Nat.card (SignCharacter.Classes n))) Filter.atTop (nhds 0)
+eventual_trace_limits : ∀ (δ : ℝ),
+  0 < δ →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∃ V x x_1,
+        ∃ (_ : Module.Finite ℂ V),
+          ∃ ρ,
+            IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+              (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+                let N := Nat.card { C // ((LinearMap.trace ℂ V) (ρ (Classical.choose ⋯))).re < 0 };
+                let D := Nat.card { C // (LinearMap.trace ℂ V) (ρ (Classical.choose ⋯)) ≠ 0 };
+                let Z := Nat.card { C // (LinearMap.trace ℂ V) (ρ (Classical.choose ⋯)) = 0 };
+                let P := Nat.card (ConjClasses (Equiv.Perm (Fin n)));
+                let L := 1 - Real.exp (-(Real.pi / √6 * (16 / 25)));
+                0 < D ∧ |↑N / ↑P - L| < δ ∧ |↑N / ↑D - L| < δ ∧ ↑Z / ↑P ≤ δ
+eventual_raw_and_miller : ∀ᶠ (n : ℕ) in Filter.atTop,
   ∃ V x x_1,
     ∃ (_ : Module.Finite ℂ V),
       ∃ ρ,
-        Nontrivial V ∧
-          (∀ (U : Submodule ℂ V), (∀ (g : Equiv.Perm (Fin n)), ∀ x_3 ∈ U, (ρ g) x_3 ∈ U) → U = ⊥ ∨ U = ⊤) ∧
-            (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
-              Nat.card { C // ↑(Equiv.Perm.sign (SignCharacter.representative C)) < 0 } <
-                Nat.card { C // ((LinearMap.trace ℂ V) (ρ (SignCharacter.representative C))).re < 0 }
-def OPAC038.SignCharacter.representative : {n : ℕ} → SignCharacter.Classes n → Equiv.Perm (Fin n) :=
-fun {n} C => Classical.choose ⋯
-def OPAC038.Reduction.EventualMaximum : Prop :=
-∃ n₀, ∀ (n : ℕ), n₀ ≤ n → ∀ (row : List ℕ), Reduction.Valid n row → Reduction.negCount n row ≤ Reduction.signCount n
-theorem OPAC038.disproof : (∀ (b : ℕ), ∃ n ≥ b, Schur.Winning n) ∧ ¬Reduction.EventualMaximum :=
-winning_of_padded padded_estimates
-unbounded_irreducible : ∀ (b : ℕ),
-  ∃ n ≥ b,
-    ∃ V x x_1,
-      ∃ (_ : Module.Finite ℂ V),
-        ∃ ρ,
-          IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
-            (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
-              Nat.card { C // ↑(Equiv.Perm.sign (Classical.choose ⋯)) < 0 } <
-                Nat.card { C // ((LinearMap.trace ℂ V) (ρ (Classical.choose ⋯))).re < 0 }
-not_eventual_maximum : ¬Reduction.EventualMaximum
-uniform_contour : UniformContour
-padded_estimates : PaddedEstimates
-equation29_uniform : ∃ C,
-  0 < C ∧
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          Fitted.Small a (Spin.chargeConstant C) →
-            ∀ (f : ℕ → ℕ),
-              Profile a.n f →
-                Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                  ∀ (p : PreparedColumn a f (10 ^ 15)) (s : Solution a f (10 ^ 15)),
-                    let g := s.geometry ⋯;
-                    (∃ pieces, Spin.Slices f g.D C g.L g.t (normalization f s.U) g.scales pieces) ∧
-                      ∀ᵐ (x : Circles a),
-                        (pack a) x ∈ g.coreᶜ →
-                          ‖rawF a f g.D ⋯ ((pack a) x)‖ ≤
-                            Real.exp (-7 * price (g.deleted x)) * (normalization f s.U * g.paddedProduct x)
-central_series_uniform : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ C,
-      0 < C ∧
-        ∃ m,
-          ∀ (a : Shift.Sample),
-            m ≤ a.M →
-              ∀ (f : ℕ → ℕ),
-                Profile a.n f →
-                  Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                    ∀ (p : PreparedColumn a f R) (s : Solution a f R) (D : ℝ),
-                      C ≤ D →
-                        let g := s.geometry ⋯;
-                        ∃ j, j.scalar = normalization f s.U
-cofinal_series : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ C,
-      0 < C ∧
-        ∀ (b q : ℕ),
-          ∃ a,
-            b ≤ a.n ∧
-              q ≤ a.u ∧
-                Fitted.Small a (Spin.chargeConstant C) ∧
-                  534 * Singletons.p a.n ≤ 1000 * a.profiles.length ∧
-                    ∀ (f : ℕ → ℕ),
-                      Profile a.n f →
-                        Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                          Numerical a f R ∧
-                            ∃ (p : PreparedColumn a f R),
-                              ∃ s,
-                                let g := s.geometry ⋯;
-                                g.Floors ∧
-                                  Stage.ClippedProduct.Input.Small g.D ∧
-                                    Spin.Tied g.D g.scales ∧
-                                      Common p s C ∧
-                                        (∃ pieces, Spin.Slices f g.D C g.L g.t (normalization f s.U) g.scales pieces) ∧
-                                          ∀ (x : Circles a),
-                                            ‖ExteriorProduct.modified s ⋯ x‖ ≤
-                                              Real.exp (3 / 50 * price (g.deleted x)) *
-                                                (normalization f s.U * g.paddedProduct x)
-expansion_uniform : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ C,
-      0 < C ∧
-        ∃ m,
-          ∀ (a : Shift.Sample),
-            m ≤ a.M →
-              ∀ (f : ℕ → ℕ),
-                Profile a.n f →
-                  Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                    ∀ (p : PreparedColumn a f R) (s : Solution a f R) (D : ℝ),
-                      C ≤ D → ∀ (x : Circles a), s.expanded ⋯ x D
-fitted_suppression : UniformSuppression (10 ^ 15)
-radial_uniform : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ m,
-      ∀ (a : Shift.Sample),
-        m ≤ a.M →
-          ∀ (f : ℕ → ℕ),
-            Profile a.n f →
-              Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                ∀ (p : PreparedColumn a f R) (s : Solution a f R) (x : Circles a),
-                  p.radialChange s.U x / 2 +
-                      ∑ k ∈ (⋯.geom s.U).deleted x, p.radialShift s.U x k * driftPower a f k.fst ≤
-                    10 ^ 7 * price ((⋯.geom s.U).deleted x)
-savedTotal_uniform : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∃ K,
-      0 < K ∧
-        ∃ m,
-          ∀ (a : Shift.Sample),
-            m ≤ a.M →
-              ∀ (f : ℕ → ℕ),
-                Profile a.n f →
-                  Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                    ∀ (p : PreparedColumn a f R) (s : Solution a f R) (x : Circles a),
-                      p.withinChange s.U x / 2 + ∑ e ∈ p.livePairs s.U x, p.savedTotal s.U x e ≤
-                        10 ^ 6 * price ((⋯.geom s.U).deleted x) + K * Tilt.Growth.step a.M * √↑a.M * p.liveCount s.U x
-quiet_sum_rate : ∀ (R : ℝ),
-  10 ^ 6 ≤ R →
-    ∀ {B : ℝ},
-      0 < B →
-        ∀ (d : ℕ),
-          ∃ m,
-            ∀ (a : Shift.Sample),
-              m ≤ a.M →
-                ∀ (f : ℕ → ℕ),
-                  Profile a.n f →
-                    Tilt.Sweep.Regular (Tilt.Sweep.index a.u) a.M f →
-                      ∀ (p : PreparedColumn a f R) (U : Fields a R) (x : Circles a),
-                        ∑ e ∈ p.quietPairs U x, |p.quietCost U x e| ≤
-                          price ((⋯.geom U).deleted x) / (B * Tilt.Saddle.T a.M ^ d)
-'OPAC038.Torus.Iterated.Fitted.Outside.top_displacement_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.later_displacement_rate' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.central_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Formula.referenceAction_real' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Formula.central_formula' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.central_series_uniform' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Formula.saved_action' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.PaddedLog.slices_uniform' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Solution.modified_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.expansion_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.cofinal_series' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.PreparedColumn.exteriorJac_bound' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.late_edges_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.drift_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.Radial.row_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.radial_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.savedTotal_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.quiet_sum_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.raw_restored' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.suppression_of_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.fitted_suppression' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.equation29_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.uniform_contour' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.Torus.Iterated.Fitted.Outside.padded_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+        IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+          (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+            let N := Nat.card { C // ((LinearMap.trace ℂ V) (ρ (Classical.choose ⋯))).re < 0 };
+            let D := Nat.card { C // (LinearMap.trace ℂ V) (ρ (Classical.choose ⋯)) ≠ 0 };
+            let S := Nat.card { C // ↑(Equiv.Perm.sign (Classical.choose ⋯)) < 0 };
+            let P := Nat.card (ConjClasses (Equiv.Perm (Fin n)));
+            0 < D ∧
+              S < N ∧
+                559 / 1000 ≤ ↑N / ↑P ∧
+                  559 / 1000 ≤ ↑N / ↑D ∧ ↑S / ↑P + 59 / 1000 < ↑N / ↑P ∧ ↑S / ↑P + 59 / 1000 < ↑N / ↑D
+eventual_nonlinear_parity : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∃ V x x_1,
+    ∃ (_ : Module.Finite ℂ V),
+      ∃ ρ,
+        IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+          (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+            1 < Module.finrank ℂ V ∧
+              let r := fun C => Classical.choose ⋯;
+              let χ := fun C => ((LinearMap.trace ℂ V) (ρ (r C))).re;
+              let Eminus := Nat.card { C // 0 < ↑(Equiv.Perm.sign (r C)) ∧ χ C < 0 };
+              let Oplus := Nat.card { C // ↑(Equiv.Perm.sign (r C)) < 0 ∧ 0 < χ C };
+              let Ozero := Nat.card { C // ↑(Equiv.Perm.sign (r C)) < 0 ∧ χ C = 0 };
+              let Q :=
+                Nat.card
+                  { C //
+                    ∀ (i : ℕ),
+                      0 < i →
+                        Multiset.count i (r C).partition.parts ≤ 1 ∧ Multiset.count (2 * i) (r C).partition.parts = 0 };
+              let P := Nat.card (ConjClasses (Equiv.Perm (Fin n)));
+              Oplus + Ozero < Eminus ∧
+                1000 * (Oplus + Ozero) + 59 * P < 1000 * Eminus ∧
+                  1000 * (Oplus + Ozero) + 59 * P + 500 * Q ≤ 1000 * Eminus
+Limit.obstruction_realized : ∃ e,
+  Limit.SectionTwo (9 / 10) e ∧
+    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (M : ℕ), M * M ≤ n + M → n ≤ M * M + M → 129 * M < 200 * WindowLaw.rank (e n) ^ 2
+Limit.proposition_two_of_sequences : (∀ (γ : ℝ),
+    0 < γ → γ < 1 → ∀ (e : ℕ → List ℕ), Limit.SectionTwo γ e → Limit.SequentialCharts e) →
+  Limit.PropositionTwo
+Limit.full_consequences : Limit.PropositionTwo →
+  (1 - Real.exp (-1) ≤ Filter.liminf Limit.rawMax Filter.atTop ∧
+      1 - Real.exp (-1) ≤ Filter.liminf Limit.nonzeroMax Filter.atTop) ∧
+    ∀ (γ : ℝ),
+      0 < γ →
+        γ < 1 →
+          ∀ (e : ℕ → List ℕ),
+            Limit.SectionTwo γ e →
+              Filter.Tendsto (fun n => ↑(e n).length / ↑n ^ (1 / 4)) Filter.atTop (nhds √(γ / Limit.alpha)) ∧
+                Filter.Tendsto (fun n => ↑(Limit.vanishing n (e n)) / ↑(Nat.card (SignCharacter.Classes n)))
+                    Filter.atTop (nhds 0) ∧
+                  Filter.Tendsto (fun n => Limit.rawShare n (e n)) Filter.atTop (nhds (1 - Real.exp (-γ))) ∧
+                    Filter.Tendsto (fun n => Limit.nonzeroShare n (e n)) Filter.atTop (nhds (1 - Real.exp (-γ)))
+Limit.maxima_of_approach : ∀ (x : ℕ → ℝ),
+  Filter.Tendsto (fun k => Limit.alpha * x k) Filter.atTop (nhds 1) →
+    (∀ᶠ (k : ℕ) in Filter.atTop,
+        0 < x k ∧
+          ∃ e,
+            (∀ᶠ (n : ℕ) in Filter.atTop, Reduction.Valid n (e n) ∧ (e n).getLast? = some 1) ∧
+              Filter.Tendsto (fun n => ↑(WindowLaw.rank (e n)) ^ 2 / √↑n) Filter.atTop (nhds (x k)) ∧
+                Limit.UniformComparison e) →
+      1 - Real.exp (-1) ≤ Filter.liminf Limit.rawMax Filter.atTop ∧
+        1 - Real.exp (-1) ≤ Filter.liminf Limit.nonzeroMax Filter.atTop
 'OPAC038.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.unbounded_winning' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.not_eventual_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC038.unbounded_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
-unbounded_margin : ∀ (b : ℕ),
-  ∃ n ≥ b,
-    ∃ V x x_1,
-      ∃ (_ : Module.Finite ℂ V),
-        ∃ ρ,
-          IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
-            (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
-              534 * Nat.card (ConjClasses (Equiv.Perm (Fin n))) ≤
-                1000 * Nat.card { C // ((LinearMap.trace ℂ V) (ρ (Classical.choose ⋯))).re < 0 }
-'OPAC038.eligible_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OPAC038.class_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC038.unbounded_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.not_eventual_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.unbounded_miller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.unbounded_parity_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Miller.not_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.lemma_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.pair_radians' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.node_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.source_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.deformed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Gap.pair_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Gap.fitted_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Gap.fitted_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.boundary_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.section_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.boundary_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.excluded_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Tilt.ExactDegree.select_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.prescribed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.boundary_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.maxima_of_proposition_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.comparison_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.every_degree_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.every_degree_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.every_degree_liminfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.boundary_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.eventual_trace_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.eventual_raw_and_miller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.eventual_nonlinear_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.obstruction_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.proposition_two_of_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.full_consequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.Limit.maxima_of_approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AllScale.exterior_low : ∀ {γ D : ℝ} {e : ℕ → List ℕ},
+  0 < γ →
+    γ < 1 →
+      Limit.SectionTwo γ e →
+        0 ≤ D →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ t,
+              AllScale.Chain γ n (AllScale.N n + AllScale.B n) t ∧
+                (∃ x y,
+                    AllScale.Hfirst n t ≤ y ∧
+                      y < AllScale.Hfirst n t + AllScale.N n ∧
+                        e n = Fit.shape (AllScale.N n) (AllScale.B n) x y (Tilt.Layout.expand (AllScale.rest n t))) ∧
+                  ∀ (f : ℕ → ℕ),
+                    Profile n f →
+                      Tilt.ExactDegree.rejected n f = false →
+                        ∀ (laws : AllScale.Labels n t → MeasureTheory.Measure ℂ)
+                          [inst : ∀ (i : AllScale.Labels n t), MeasureTheory.IsProbabilityMeasure (laws i)],
+                          (∀ (i : AllScale.Labels n t), ∀ᵐ (y : ℂ) ∂laws i, ‖y‖ ≤ D) →
+                            ∀ (u v : AllScale.Labels n t → Coupled.Disk D),
+                              ‖u‖ ≤ 1 / 8 →
+                                ‖v‖ ≤ 1 / 8 →
+                                  let s := AllScale.source n t (e n) f;
+                                  let A := AllScale.deformed n t (e n) f laws u;
+                                  let r := WindowLaw.rank (e n);
+                                  ∀ (ρ : Torus.Radii) (X : Torus.T r) (P : Finset (Tilt.Pairs.Edge r))
+                                    (i : Tilt.Pairs.Edge r → Fin (AllScale.B n :: t).length),
+                                    (∀ p ∈ P, AllScale.assigned s v ρ X (i p) p) →
+                                      Tilt.Pairs.low ρ X f A (Tilt.ExactDegree.lowEnd n) *
+                                            (∏ p ∈ P, Tilt.Pairs.factor ρ X p) ^ 2 *
+                                          Real.exp (∑ p ∈ P, AllScale.chordLoss n t (i p) (Tilt.Pairs.angle ρ X p)) ≤
+                                        Real.exp
+                                          (Tilt.Pairs.base ρ X f A (Tilt.ExactDegree.lowEnd n) -
+                                              ∑ p ∈ (Tilt.Pairs.both P)ᶜ,
+                                                Tilt.Pairs.total ρ X f A (Tilt.ExactDegree.lowEnd n) p -
+                                            ∑ p ∈ P, AllScale.localReserve γ s (i p) (Tilt.Pairs.angle ρ X p))
+'OPAC038.AllScale.tight_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.tight_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.local_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.local_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.local_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC038.AllScale.exterior_low' depends on axioms: [propext, Classical.choice, Quot.sound]

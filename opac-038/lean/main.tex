@@ -6,7 +6,7 @@
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdfauthor={Simon Watts},
  pdftitle={A disproof of OPAC-038 by blocks of equal parts},
- pdfsubject={Lean-verified counterexamples in arbitrarily large degrees},
+ pdfsubject={Lean-verified counterexamples in every sufficiently large degree},
  pdfkeywords={symmetric group, irreducible characters, partitions, Frobenius formula, Vandermonde determinant}}
 \pagestyle{fancy}
 \fancyhf{}
@@ -64,21 +64,21 @@ by blocks of equal parts\par}
 15 December 2026 \quad$\cdot$\quad Research manuscript
 \end{center}
 \begin{abstract}
-For arbitrarily large \(n\), an irreducible character of \(S_n\) is
-strictly negative on at least \(53.4\%\) of the conjugacy classes.
-The sign character is negative on at most half. This disproves
-the eventual maximality proposed by Hopkins in OPAC-038.
-The same rows beat sign in Alex Miller's comparison among nonzero
-entries and violate the corresponding parity inequality. The Lean~4
-proof of the count uses blocks of equal parts and a final singleton.
-Separately, under the all-degree comparison of Proposition~2, both
-maximum negative fractions have lower limit at least \(1-1/e\).
-The rows used for that comparison have order \(n^{1/4}\) parts and a
-vanishing fraction of zero entries. These all-degree conclusions
-lie outside the formal result.
+For every sufficiently large \(n\), an irreducible character of
+\(S_n\) is negative on at least \(55.9\%\) of its conjugacy classes.
+This disproves Hopkins's OPAC-038. We construct rows of length
+asymptotic to \((4/5)n^{1/4}\) for which the fraction of zeros tends
+to zero and the fraction of negatives tends to
+\(1-\exp(-16\pi/(25\sqrt6))=0.55993458\ldots\).
+The same limit holds after zero entries are removed. Lean~4
+verifies these statements, the comparison with sign for Miller's
+statistic and a strict parity imbalance. A separate argument for a
+family of rows depending on \(0<\gamma<1\) would raise the lower
+bound for the lower limits of both maxima to \(1-1/e\). That improvement
+depends on the full comparison in Proposition~2.
 \end{abstract}
 
-\section{A disproof in unbounded degrees}
+\section{A disproof in every sufficiently large degree}
 
 For \(\lambda\vdash n\) put
 \(N_-(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)<0\}\).
@@ -95,35 +95,35 @@ Hopkins~\cite{hopkins} asks whether this row maximises \(N_-\) for every
 sufficiently large \(n\).
 
 \begin{verified}[Lean-verified disproof of OPAC-038]
-For every integer \(b\ge1\) there exist \(n\ge b\) and an irreducible
-complex character \(\chi\) of \(S_n\) such that
+There are partitions \(\lambda_n\vdash n\) for all sufficiently
+large \(n\) such that, with \(N_0\) counting the zero entries,
 \[
- \#\{\mu\vdash n:\chi(\mu)<0\}\ \ge\ \frac{534}{1000}\,p(n)
- \ >\ N_-((1^n)).
+ \ell(\lambda_n)\sim\tfrac45 n^{1/4},\qquad
+ \frac{N_0(\lambda_n)}{p(n)}\longrightarrow0,\qquad
+ \frac{N_-(\lambda_n)}{p(n)}
+ \longrightarrow\theta:=1-\exp\!\left(-\frac{16\pi}{25\sqrt6}\right).
 \]
+In particular \(N_-(\lambda_n)\ge(559/1000)p(n)>N_-((1^n))\)
+eventually.
 \end{verified}
 \begin{proof}
-Here is the counting argument and the precise input from the formal
-proof. At arbitrarily large degrees the fitted construction produces
-one row ending in \(1\) and an integer \(M\) with
-\(M^2-M\le n\le M^2+M\). Write \(r\) for its number of parts
-before the last part. Then \(16M\le25r^2\) and \(r^2\le M\).
-At least \(534p(n)/1000\) classes pass the regularity tests
-with \(1\le f_1\le\lfloor3M/5\rfloor\), where \(f_1\) counts fixed points.
+Write \(\alpha=\pi/\sqrt6\). The fitted construction gives a row
+ending in \(1\) with \(r=\ell(\lambda_n)-1\) and
+\(r^2/\sqrt n\to16/25\). For the coefficients of \eqref{frob},
+the all-degree estimate in
+\texttt{AllDegrees.lean} gives \(A>0\) and
+\(B/(A\sqrt n)=16/25+o(1)\) uniformly off a set of \(o(p(n))\)
+columns. The construction and error estimates are detailed in the
+formal proof section below.
 
-For each such profile the verified integral estimates give the
-coefficients in \eqref{frob} the bounds
-\[
- A>0,\qquad |B-r^2A|\le MA/50.
-\]
-Consequently \(f_1 A-B\le(3/5-16/25+1/50)MA=-MA/50<0\).
-The row is fixed before the choice of profile. The character
-interpretation proved below therefore turns the entire selected
-set into strictly negative conjugacy classes of one irreducible
-representation. The inequality for sign follows from its exact count.
-The complete formal proof is \texttt{OPAC038.unbounded\_margin}
-in \texttt{QuantRateCount.lean}. The strict comparison is also
-verified directly by \texttt{OPAC038.disproof}.
+Removing \(j\) fixed points gives
+\(\Prb(f_1\ge j)=p(n-j)/p(n)\), tending to \(\exp(-\alpha x)\)
+for \(j/\sqrt n\to x\ge0\). The sign in \eqref{frob} is negative
+below \(16/25-\epsilon\) and positive above \(16/25+\epsilon\)
+on the \(f_1/\sqrt n\) scale, outside the exceptional set.
+Letting \(\epsilon\downarrow0\) proves both limits. The verified
+enclosure \(0.5599345843<\theta<0.5599345845\) proves the
+last assertion.
 \end{proof}
 
 \newpage
@@ -147,10 +147,10 @@ row maximises \(b_n\) and suggests that sign may fail to do so
 \cite{hopkins}. In every degree furnished by Theorem~A, its witness
 \(\lambda\) satisfies
 \[
- b_n(\lambda)\ \ge\ a_n(\lambda)\ \ge\ 0.534
+ b_n(\lambda)\ \ge\ a_n(\lambda)\ \ge\ 0.559
    \ >\ \frac{s_-(n)}{p(n)}=b_n((1^n)).
 \]
-In particular the advantage over sign is at least \(3.4\) percentage
+In particular the advantage over sign is more than \(5.9\) percentage
 points even after zero entries are removed. This excludes eventual
 maximality of sign for Miller's statistic. Identifying a maximising
 row remains a separate question.
@@ -167,10 +167,10 @@ is negative precisely on odd classes,
  N_-(\lambda)-s_-(n)&=E^--(O^++O^0).
  \end{aligned}
 \]
-In particular the negative odd entries cancel. On the same sequence
-of degrees Theorem~A gives the quantitative violation
+In particular the negative odd entries cancel. For every sufficiently
+large degree Theorem~A gives the quantitative violation
 \[
- E^--(O^++O^0)\ \ge\ \frac{17}{500}\,p(n)+\frac{q(n)}2>0.
+ E^--(O^++O^0)\ \ge\ \frac{59}{1000}\,p(n)+\frac{q(n)}2>0.
 \]
 Every one-dimensional representation of \(S_n\) sends all
 transpositions to the same sign, since they are conjugate
@@ -178,24 +178,24 @@ involutions. As transpositions generate \(S_n\), only the trivial
 and sign characters can occur in dimension one. Neither beats
 sign, so each witness above is nonlinear.
 
-\head{What follows without an all-degree estimate.}
+\head{Lower limits of the maxima.}
 Writing \(m_n=\max_{\lambda\vdash n}a_n(\lambda)\) and
 \(\widetilde m_n=\max_{\lambda\vdash n}b_n(\lambda)\), we obtain
 \[
- \limsup_{n\to\infty}\widetilde m_n\ \ge\
- \limsup_{n\to\infty}m_n\ \ge\ 0.534.
+ \liminf_{n\to\infty}\widetilde m_n\ \ge\
+ \liminf_{n\to\infty}m_n\ \ge\ \theta .
 \]
-A bound on the lower limit requires control across all large degrees.
+Indeed \(a_n(\lambda_n)\to\theta\), and dividing by
+\(1-N_0(\lambda_n)/p(n)\to1\) gives the same limit for
+\(b_n(\lambda_n)\).
 
 \newpage
-\head{A separate question about all degrees.}
-Theorem~A rules out any threshold beyond which sign is always
-maximal. It does not assert that a competing row wins in every
-large degree. Sections~\ref{row}--\ref{finish} give a proposed
-stronger asymptotic and its paper proof. The formal proof uses a
-fixed window, a fixed radius and an unbounded sequence of fitted
-rows. It requires neither the limit nor Proposition~\ref{target}
-in its full generality.
+\head{Dependence on the length constant.}
+The formal argument fixes the limiting value of \(r^2/\sqrt n\).
+Sections~\ref{row}--\ref{finish} treat a family of prescribed rows
+for arbitrary \(0<\gamma<1\). The full parameter range in
+Proposition~\ref{target} is the part of this argument that remains
+outside the closed Lean proof. Theorem~A does not depend on it.
 
 \begin{theorem}[All-degree asymptotic, paper argument]\label{main}
 
@@ -210,8 +210,8 @@ a final singleton, the asserted limit is
 \end{theorem}
 
 The choice \(\gamma=16\alpha/25\) gives \(r\sim(4/5)n^{1/4}\)
-and a predicted limit \(0.55993458\ldots\). In particular this would
-give a strict violation in every sufficiently large degree.
+and the limit in Theorem~A. The two constructions agree in these
+asymptotic parameters. We do not identify their integer rows.
 The argument fixes \(\gamma\) before taking the limit. It supplies
 no numerical threshold for \(n\).
 
@@ -284,8 +284,8 @@ will be used for both estimates.
 Put \(M=\sqrt n,\ T=\log M,\ v=T^{-1/3},\ K=\lfloor M^{17/20}\rfloor\).
 Take \(N=N_0\) to be the largest power of two not exceeding
 \(\sqrt M/T^5\). For \(l\ge1\) put \(R_l=\sum_{g<l}N_g\).
-Take \(N_1\) to be the nearest positive odd integer to \(vR_1\)
-and \(N_l=\lceil vR_l\rceil\) thereafter. Stop at the first \(L\)
+Round \(vR_1\) to the nearest positive odd integer \(N_1\), breaking
+ties downwards. Take \(N_l=\lceil vR_l\rceil\) thereafter. Stop at the first \(L\)
 with \(r=\sum_{l=0}^L N_l\ge\sqrt{\gamma s}\). Set \(p_l=N_l/R_l\)
 for \(l>0\). With constants allowed to depend on fixed \(\gamma\),
 \begin{gather}
@@ -1786,7 +1786,7 @@ Consequently both \(a_n(\lambda_n)\) and \(b_n(\lambda_n)\) tend to
 \(1-\e^{-\gamma}\).
 
 \head{Lower limits for the two maxima.}
-The sign row alone gives the baseline \(1/2\) for both lower limits,
+Sign alone gives the baseline \(1/2\) for both lower limits,
 since \(s_-(n)/p(n)\to1/2\). Assuming Proposition~\ref{target}
 for every fixed \(0<\gamma<1\), the preceding row gives
 \[
@@ -1803,20 +1803,20 @@ in \eqref{width} and the angular surplus in Lemma~\ref{angular}.
 
 \section*{What is proved in Lean}
 
-The formal proof has two endpoints. The statement
-\texttt{OPAC038.unbounded\_irreducible} compares two counts over
-conjugacy classes of the permutation group on \(n\) letters. It
-uses the ordinary trace of a finite-dimensional complex
-representation, requires a simple module and proves that the
-trace is real on every permutation. The theorem
-\texttt{OPAC038.unbounded\_margin} gives the explicit lower bound
-in Theorem~A with the same conventions. In particular the counts
-do not weight a conjugacy class by its size.
+The statement \texttt{OPAC038.eventual\_trace\_limits} uses only
+standard Lean and Mathlib symbols. For each \(\epsilon>0\) it gives,
+in every sufficiently large degree, an irreducible complex
+representation with real trace for which both negative proportions
+are within \(\epsilon\) of \(\theta\) and the proportion of zero
+traces is at most \(\epsilon\). Every conjugacy class has weight one.
+The statement \texttt{Limit.every\_degree\_limits} additionally
+specifies the asymptotic length of the witnessing rows. Throughout
+this discussion we suppress the namespace \texttt{OPAC038}.
 
-We describe the representation and partition results first.
-The subsequent section explains how the estimates for the fitted
-samples yield the required signs. The proof of Theorem~A is
-independent of the all-degree comparison in Proposition~\ref{target}.
+The formal proof combines the representation and partition results
+below with a contour estimate for fitted rows. The extension from
+an unbounded set of degrees to all sufficiently large degrees is
+given after the contour argument.
 
 \head{An irreducible character for every valid row.}
 Write \(m=\ell(\lambda)\), \(\delta_i=m-1-i\) for \(0\le i<m\),
@@ -1964,9 +1964,10 @@ For \(d_n/\sqrt n\to16/25\) let \(W_n\) count classes with
 \]
 The numerical enclosure uses rational bounds on \(\pi\), the square
 root and the exponential remainder. The sign row has limiting share
-\(1/2\). The desired limit for the competing row would follow from
-a two-sided window with an exceptional fraction tending to zero.
-This last transfer for every large degree is conditional.
+\(1/2\). For the fitted rows the transfer to the
+competing character uses a two-sided window. The final estimate
+takes account of every column outside a set of vanishing relative
+size, including columns above the window.
 
 A separate sufficient criterion illustrates the size of the margin.
 On an unbounded sequence of degrees suppose that a valid row ending
@@ -1978,11 +1979,11 @@ in \(1\) satisfies
 except on at most \(5993P_n/100000\) classes. These inequalities
 imply \(f_1A-B<0\). By the strict numerical margin,
 \(W_n-5993P_n/100000\) eventually exceeds the sign count.
-This is the theorem \texttt{sparse\_wins}. The proof of Theorem~A
-instead counts the selected regular profiles directly, using the
+This is the theorem \texttt{sparse\_wins}. The earlier proof for
+unbounded degrees counts the selected regular profiles directly, using the
 smaller fixed window \(1\le f_1\le\lfloor3M/5\rfloor\).
 
-\section*{The fitted contour proof of Theorem A}
+\section*{Contour estimates for the fitted rows}
 
 The Lean development first fixes the contour radius \(R=10^{15}\).
 The uniform constants and a single threshold for \(M\) are chosen
@@ -2189,27 +2190,151 @@ The central phase bound, the exterior integral and the bounds
 for \(Q\) in the same chart imply \(A>0\) and
 \(50|B-r^2A|\le MA\) on the selected profiles.
 The fixed integer scale and the same row apply to every profile
-in the sample. The proof of Theorem~A now applies.
-In Lean the chain is
+in the sample. Thus for \(1\le f_1\le 3M/5\), using \(16M\le25r^2\),
+we get \(f_1 A-B\le(3/5-16/25+1/50)MA<0\). The theorem
+\texttt{uniform\_contour} yields \texttt{padded\_estimates}.
+From those estimates \texttt{OPAC038.unbounded\_margin} gives the
+earlier \(534/1000\) bound in arbitrarily large degrees, and
+\texttt{OPAC038.disproof} gives the strict comparison with sign.
+
+\newpage
+\section*{From the fitted estimates to every degree}
+
+\head{An error that tends to zero.}
+For \(0<\eta\le1/2000\) the sharper estimates of
+\texttt{AllIntegralErrors.lean} give a positive scale \(X\) and
 \[
- \texttt{uniform\_contour}\ \Longrightarrow\
- \texttt{padded\_estimates}\ \Longrightarrow\
- \texttt{OPAC038.disproof}.
+ |A-X|\le31\eta X,\qquad
+ |B-r^2A|\le10\eta\sqrt n\,X.
 \]
-The last step uses \texttt{winning\_of\_padded}. The separate
-count theorem retains the full \(534/1000\) bound.
-The all-degree statement in Theorem~\ref{main} would require
-uniform control of an asymptotically sharp window and a vanishing
-exceptional fraction. The fixed numerical inequalities used here
-do not supply that conclusion.
+Here we use the coefficient convention of the Lean development.
+The common factorial in \eqref{frob} has been divided out of both
+coefficients and the reference mass. The proof bounds the difference
+of the central integral from its positive reference value, bounds
+the absolute mass of the complement, and uses the variation of \(Q\)
+on the central set. The earlier bound on \(f_1\) was needed for the
+sign deduction. The integral estimates extend to \(f_1\ge1\)
+without that upper cutoff.
+
+\head{Typical columns at the prescribed degree.}
+Put \(L_n=\lceil\sqrt n/\alpha\rceil\).
+The exceptional set \texttt{ExactDegree.excluded} is a union of
+three sets. The first checks the simultaneous moment and angular
+bounds and the presence of a singleton. The second checks the
+centred weighted prefixes from \(j=4\cdot10^{10}\) onwards. The
+last checks pointwise bounds on \(kf_k\), with a smaller constant
+for the finitely many initial \(k\). Together these bounds cover
+short prefixes, long prefixes and \(j>n\). Their union has relative
+size tending to zero. The tests are fixed before the tolerance is
+chosen. Theorems \texttt{excluded\_rare} and \texttt{admissible}
+give this result and its use in the contour estimates.
+
+\head{Selecting the scale.}
+For \(d=4096u\) allow an arbitrary integer function \(\sigma\) with
+\(2^{8d}\le\sigma(d)\le2^{8d+\lfloor d/100\rfloor}\).
+For fixed \(\sigma\) and \(\epsilon>0\),
+\texttt{comparison\_at\_scale} gives the relative estimates with
+both constants replaced by \(\epsilon\) for all sufficiently large
+\(u,M\) satisfying the sampling bounds. Whenever \(\sigma(d)=L_n\),
+the nearest integer \(M\) to \(\sqrt n\) satisfies those bounds
+for large \(d\). In particular \(M^2\le n+M\) and \(n\le M^2+M\).
+
+The scale intervals overlap eventually. If an estimate at fixed
+tolerance failed in arbitrarily large degrees, choose one failing
+scale in each interval containing one. Complete the resulting
+function arbitrarily in the other intervals. Failures then occur
+for arbitrarily large \(u\) for this single \(\sigma\), contradicting
+the preceding estimate. This is the argument of
+\texttt{select\_uniform}. It allows the threshold to depend on
+\(\sigma\).
+
+\head{Choosing the rows.}
+For each \(n\), take the largest \(k\le n\) for which a row works
+at tolerance \(1/(k+1)\), with an arbitrary choice when the set is
+empty. Each fixed \(k\) works eventually, so the chosen tolerances
+tend to zero. The same rows obey
+\[
+ \tfrac45\sqrt M\le r\le
+ (1+(\log M)^{-1/3})\tfrac45\sqrt M+1.
+\]
+Hence \(r^2/\sqrt n\to16/25\). Applying the window argument proves
+Theorem~A.
+
+\newpage
+\section*{Scope of the parameter-dependent comparison}
+
+\head{The two row constructions.}
+The fixed-parameter comparison in \texttt{AllDegrees.lean}
+chooses a fitted row at every sufficiently large degree.
+Proposition~\ref{target} specifies the integer rows of
+Section~\ref{row} for each fixed \(\gamma\). In the formal version,
+\texttt{Limit.SectionTwo} records their construction, validity and
+last part. The smaller odd integer breaks ties. The stopping rule and modular correction make the family
+eventually unique. Theorems \texttt{boundary\_rows} and
+\texttt{section\_unique} prove existence and uniqueness. For these
+rows Lean proves \(r^2/\sqrt n\to\gamma/\alpha\).
+
+\head{What changes as \(\gamma\) increases.}
+The fitted comparison uses \(200r^2\le129M\) with
+\(M/\sqrt n\to1\). If \(\gamma>(129/200)\alpha\), then
+\(r^2/\sqrt n\to\gamma/\alpha>129/200\) on the prescribed rows.
+Thus the bound fails eventually. The formal example
+\texttt{obstruction\_realized} takes \(\gamma=9/10\).
+This rules out simply substituting the new parameter in the
+existing estimate. It gives no counterexample to
+Proposition~\ref{target}.
+
+\head{Estimates available for arbitrary fixed \(\gamma\).}
+The theorem \texttt{lemma\_three} proves the typical column bounds.
+For a later block write \(R=R_l\), \(b=N_l\), \(s=\sqrt n/\alpha\),
+\(\eta=(1-\gamma)/100\) and \(z=\e^{\ii u}\).
+For each assigned cross-block pair the exponent available in
+\texttt{AllScale.local\_product} contains twice the quantity
+\[
+ W=\frac{\eta V_{d_l}(u)+(s-R^2)U_{d_l}(u)/R^2}{10^{16}} .
+\]
+The proof bounds the aligned radial sum on the reciprocal band by
+\((1+\eta/3)R\) and the change of its normalised trace by \(\eta/3\).
+The resulting bound holds for the actual deformed reference powers
+under the support, displacement and pair assignment conditions.
+The width estimate pays for the chord through
+\[
+ \frac{16b}{R}\log\max\left(1,\frac{|z-1|}{10^{18}\tau_l}\right)
+ \le W .
+\]
+Thus \texttt{AllScale.exterior\_low} retains \(W\) per charged pair.
+The central integral and the remaining exterior costs still need
+bounds in a common chart for these prescribed rows.
+
+\head{A sufficient criterion.}
+For each prescribed family \(e\), \texttt{SequentialCharts} asks
+for a contour estimate at each fixed tolerance along every single
+sequence of accepted profiles. The central real mass must be
+bounded below, its absolute mass bounded above, and the relative
+tail and the variation of \(Q/r^2\) on the core made arbitrarily
+small. A bad column in each failing degree would give a sequence
+contradicting the criterion. The formal implication
+\texttt{proposition\_two\_of\_sequences} then yields the comparison.
+Its premise remains open in the full parameter range.
+
+\head{Consequences.}
+The theorem \texttt{full\_consequences} uses
+\texttt{Limit.PropositionTwo} as a hypothesis. This formal premise
+allows any exceptional set of vanishing relative size. The estimate
+on the columns of Lemma~\ref{profiles} would suffice. The implication
+gives both \(1-1/e\) lower bounds and the zero and negative fraction
+limits for every prescribed family. For the lower bounds alone it suffices
+to prove the comparison on families with
+\(\alpha\lim_{n\to\infty}r^2/\sqrt n\) approaching one.
+This weaker sufficient criterion is \texttt{maxima\_of\_approach}.
 
 \newpage
 \section*{How to verify Theorem A}
 
 The source archive pins Lean and Mathlib to version 4.19.0.
-The two source files cited after Theorem~A contain the public
-declarations for the strict comparison and the numerical margin.
-The statements use the permutation group on \(\operatorname{Fin}(n)\).
+The files \texttt{AllDegrees.lean}, \texttt{AllCorollaries.lean}
+and \texttt{AllTraceLimits.lean} contain the final row and
+representation statements. The statements use the permutation group on \(\operatorname{Fin}(n)\).
 The representation space is nonzero and finite dimensional over
 \(\C\). Simplicity of its module over the group algebra gives
 irreducibility. Both counts use the same choice of one representative
@@ -2219,40 +2344,44 @@ on the entire group.
 
 \head{Reproduction.}
 In a fresh directory with the pinned toolchain available, unpack
-the archive and run the following commands from its root.
+the Lean archive and run the following commands in the directory containing
+\texttt{lean-toolchain} (the \texttt{lean/} directory in the GitHub repository).
 \begin{verbatim}
 lake exe cache get
 lake build
-lake env lean CheckDecay.lean
-lake env lean ScanDecay.lean
+lake env lean CheckAll.lean
+lake env lean ScanAll.lean
 lake env lean --run CheckReplay.lean modules.txt
 \end{verbatim}
 The first two commands obtain the prerequisite cache and compile
 the project. The next two check the reported types, inspect the
 axioms and locate the closed declarations. In particular,
 \begin{verbatim}
-#print OPAC038.disproof
-#print axioms OPAC038.disproof
-#print axioms OPAC038.unbounded_margin
+#check @OPAC038.Limit.every_degree_limits
+#print axioms OPAC038.Limit.every_degree_limits
+#print axioms OPAC038.eventual_trace_limits
+#print axioms OPAC038.eventual_raw_and_miller
+#print axioms OPAC038.eventual_nonlinear_parity
+#check @OPAC038.Limit.full_consequences
 \end{verbatim}
-display the proof term and the two dependency reports.
-The body of the first theorem is the application
-\texttt{winning\_of\_padded padded\_estimates}. The second term is a closed proof of the estimates required
-by the first.
-The quantifier over the lower bound \(b\) belongs to the conclusion.
+show the conclusions and distinguish the final conditional
+implication. An axiom list alone cannot detect the presence of
+a hypothesis in a theorem's type.
 
 \head{Kernel replay.}
-The final command imports the upstream environment separately and
-replays the safe project declarations through the Lean kernel.
-The recorded run covered 545 modules, 10,772 distinct safe
-declarations and 8,290 theorem entries. It skipped 1,738 partial
+Some modules construct new declarations from previously checked
+proof terms by changing the sampling parameters and replacing the
+arithmetic inputs. Each new declaration is submitted to Lean.
+The final command independently imports the upstream environment
+and replays the safe project declarations through the Lean kernel.
+The recorded run covered 726 modules, 17,574 distinct safe
+declarations and 13,664 theorem entries. It skipped 2,226 partial
 or unsafe entries. Every replayed declaration passed.
 The checker rejects project axioms and references to
-\texttt{sorryAx}. It also tests that the types of the two public
-representation statements use only symbols from the upstream
-environment. The three transcripts in the archive give the exact
-results. This audit concerns the formal development. It does not
-certify the proposed all-degree limit.
+\texttt{sorryAx}. It checks that the public representation
+statements listed in the transcript use only upstream symbols
+in their types. The theorem count includes generated specialisations.
+The full transcripts are included in the archive.
 
 \newpage
 \section*{Points for independent verification}
@@ -2290,17 +2419,17 @@ allow the comparison to be made relative to the central mass even
 when the number of retained top variables changes.
 
 \head{Provenance and verification.}
-Simon Watts selected the problem and directed the investigation.
-OpenAI's ChatGPT generated the construction, mathematical arguments,
-Lean source and text. The formal result is Theorem~A. Its two
-public statements about irreducible representations use only
-standard Lean and Mathlib symbols in their types. The formal proof
-was checked with Lean~4.19.0. Both final theorems depend on the same
-three axioms, \texttt{propext}, \texttt{Classical.choice} and
+Simon Watts selected the problem, conducted and directed the research,
+and verified the work. He used OpenAI's ChatGPT to generate and refine
+the construction, mathematical arguments, Lean source and manuscript.
+Lean~4.19.0 verifies Theorem~A, the two comparisons with sign, the parity
+violation and the vanishing proportion of zeros at the fixed length
+constant. The closed endpoints depend on the
+same three axioms, \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound}. The source package includes the full declarations
 and instructions for kernel replay. Independent human review is
 invited, particularly for the interpretation of the formal statements
-and the separate paper argument for the all-degree asymptotic.
+and the argument for the full parameter range.
 
 \begin{thebibliography}{9}
 \small

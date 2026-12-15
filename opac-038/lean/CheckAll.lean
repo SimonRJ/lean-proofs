@@ -1,3 +1,7 @@
+import AllLocalTrace
+import AllLocalReserve
+import AllLocalChord
+import AllLocalExterior
 import Profiles
 import Count
 import Singletons
@@ -543,131 +547,251 @@ import QuantRateRadial
 import QuantRateDeficit
 import QuantRateConclusion
 import QuantRateCount
+import AllEulerBound
+import AllExactScaleBase
+import AllConditioning
+import AllDominateBase
+import AllDominateCount
+import AllDominateTail
+import AllExactScaleSlack
+import AllAngleBag
+import AllAngleClip
+import AllAngleSize
+import AllAngleBands
+import AllAngleScale
+import AllAngle
+import AllAngleRadians
+import AllExactScale
+import AllExactScaleBound
+import AllExactScalePaper
+import AllFlexDiagonal
+import AllFlexGapCore
+import AllIntegralGapEdge
+import AllIntegralGapEnergy
+import AllIntegralLiftBase
+import AllIntegralBandBase
+import AllIntegralNodes
+import AllIntegralPhase
+import AllIntegralShrink
+import AllIntegralMass
+import AllIntegralScale
+import AllIntegralErrors
+import AllIntegralLift
+import AllIntegralFree
+import AllIntegralBand
+import AllIntegralVariableBase
+import AllFlexGap
+import AllFlexMomentBase
+import AllFlexCalBase
+import AllFlexMomentCore
+import AllFlexMoment
+import AllFlexCal
+import AllFlexSelect
+import AllFlexSelectSampling
+import AllIntegralVariableCode
+import AllIntegralVariableOutlier
+import AllIntegralVariableSeed
+import AllIntegralVariablePrefix
+import AllIntegralVariableRank
+import AllIntegralVariableSource
+import AllIntegralVariableMinor
+import AllIntegralVariable
+import AllIntegralVariableResult
+import AllIntegralWindow
+import AllMaxRows
+import AllMax
+import AllMillerBase
+import AllMiller
+import AllMomentArcBase
+import AllMomentArcGrid
+import AllMomentArcTail
+import AllMomentArcWeighted
+import AllMomentArc
+import AllMomentBase
+import AllMoment
+import AllMomentCycles
+import AllObstructionGap
+import AllObstructionWindow
+import AllFlexRank
+import AllObstruction
+import AllParityBalance
+import AllParityDimension
+import AllParity
+import AllParityEventual
+import AllProfileDeficit
+import AllProfileEuler
+import AllProfileLambert
+import AllMomentRadiansBase
+import AllProfileKernel
+import AllProfileOnes
+import AllProfileRadius
+import AllProfilePayment
+import AllProfileRoundedWindow
+import AllProfileTrial
+import AllProfileMass
+import AllProfileStep
+import AllProfileLower
+import AllProbability
+import AllRareSampleBase
+import AllRareSampleBridge
+import AllRareSampleChain
+import AllRatioBase
+import AllRatioUpper
+import AllDominate
+import AllScaleBase
+import AllScaleDefinition
+import AllScaleChain
+import AllComparison
+import AllFlexBarrier
+import AllFlexPayoff
+import AllMillerEventual
+import AllScaleGamma
+import AllScaleHeight
+import AllScaleCap
+import AllScaleLadder
+import AllScaleSample
+import AllScaleSpacing
+import AllScaleRows
+import AllScaleIndex
+import AllScaleSeparation
+import AllScaleTrim
+import AllProfileDecayTerm
+import AllScaleArc
+import AllScaleUnique
+import AllScaleWidth
+import AllScaleFloor
+import AllSequence
+import AllSubMax
+import AllSubsequence
+import AllTailAtom
+import AllTailCharge
+import AllTailSize
+import AllTailTests
+import AllTail
+import AllRareSample
+import AllRareColumns
+import AllTestCount
+import AllFamilyCore
+import AllAccepted
+import AllTestsBase
+import AllTested
+import AllShortPrefix
+import AllStrongPrefix
+import AllTestsCard
+import AllMomentPaper
+import AllProfileBand
+import AllScaleTop
+import AllScaleShort
+import AllScaleSource
+import AllProfileDecayRadius
+import AllProfileRadialBase
+import AllProfileRadialBand
+import AllSharp
+import AllFlexAngle
+import AllMomentRadians
+import AllProfileDecayPrefix
+import AllProfileDecay
+import AllProfileDecaySource
+import AllProfilePair
+import AllIntegralGapBand
+import AllIntegralGapSplit
+import AllIntegralGapPay
+import AllIntegralGapUniform
+import AllProfileRadialPair
+import AllProfileRadians
+import AllProfileRounded
+import AllProfileProduct
+import AllProfileRoundedArc
+import AllProfileRoundedBand
+import AllProfilePaid
+import AllFlexColumns
+import AllFlexBridge
+import AllDegrees
+import AllCorollaries
+import AllProfileTrade
+import AllTraceLimits
+import AllTypical
+import AllChartTransfer
+import AllParameters
+import AllScaleHierarchy
+import AllProfileTrace
+import AllProfileDeformed
+import AllProfileSection
+import AllProfileEdge
+import AllProfileNode
+import AllProfileNodePayment
+import AllProfileNodeProduct
+import AllProfileDeformedPower
+import AllWindowSequence
+import AllBoundary
 
-open OPAC038 OPAC038.Torus.Iterated OPAC038.Torus.Iterated.Fitted
-open OPAC038.Torus.Iterated.Fitted.Outside
+open OPAC038 OPAC038.Torus.Iterated.Fitted.Outside
 
-#print Numerical
-#print CentralPowers
-#print Saved.Expansion
-#print PreparedColumn.Remaining
-#print UniformContour
-#print PaddedEstimates
-#check @OPAC038.Torus.Iterated.Fitted.Outside.numerical
-#check @cofinal_displacement
-#check @numerical_gradient
-#check @numerical_kernel
-#check @numerical_uniform
-#check @displacement_uniform
-#check @central_power_series
-#check @Spin.QuantLog.power_identity
-#check @Solution.saved_correction
-#check @ExteriorProduct.modified_identity
-#check @Saved.modified_bound
-#check @Saved.pointwise
-#check @band_uniform
-#check @raw_uniform
-#check @uniform_of_remaining
-#check @winning_of_padded
-#check @winning_of_uniform
-#check @fitted_missing_represented
-#print axioms numerical_kernel
-#print axioms numerical_gradient
-#print axioms numerical_uniform
-#print axioms displacement_uniform
-#print axioms fitted_displacement
-#print axioms central_power_series
-#print axioms Spin.QuantLog.power_identity
-#print axioms Spin.QuantLog.linear_at
-#print axioms Spin.QuantLog.later_uniform
-#print axioms Spin.QuantLog.top_uniform
-#print axioms Spin.QuantLog.mixed_uniform
-#print axioms Spin.QuantLog.fittedH_reflects
-#print axioms Spin.QuantSeries.Disk.series
-#print axioms Spin.QuantSeries.Disk.represented
-#print axioms Spin.AnalyticJet.slices
-#print axioms fitted_pair_paired
-#print axioms Saved.records_fluct
-#print axioms Saved.Kernels.slices
-#print axioms Solution.saved_correction
-#print axioms ExteriorProduct.modified_identity
-#print axioms ExteriorProduct.Wret_identity
-#print axioms Saved.modified_bound
-#print axioms Saved.pointwise
-#print axioms Geometry.ae_frameRegular
-#print axioms PreparedColumn.top_wall
-#print axioms PreparedColumn.trace_cross_sparse
-#print axioms incident_card_bound
-#print axioms Severe.physical_gain
-#print axioms frame_high_actual_far
-#print axioms band_uniform
-#print axioms PreparedColumn.density_paid
-#print axioms raw_uniform
-#print axioms PreparedColumn.raw_suppression
-#print axioms uniform_of_remaining
-#print axioms winning_of_padded
-#print axioms winning_of_uniform
-#print axioms Spin.QuantLog.shift_trace
-#print axioms Spin.QuantLog.shift_drift
-#print axioms fitted_missing_represented
-#print axioms Spin.QuantSeries.CollisionDisk.represented
-#print axioms PreparedColumn.residual_sparse
-#print axioms OPAC038.Torus.Iterated.Fitted.Outside.numerical
-#print axioms cofinal_displacement
-
-#print OPAC038.Schur.Winning
-#print OPAC038.SignCharacter.representative
-#print OPAC038.Reduction.EventualMaximum
 #print OPAC038.disproof
-#check @OPAC038.unbounded_irreducible
-#check @OPAC038.not_eventual_maximum
-#check @uniform_contour
-#check @padded_estimates
-#check @equation29_uniform
-#check @central_series_uniform
-#check @cofinal_series
-#check @expansion_uniform
-#check @fitted_suppression
-#check @radial_uniform
-#check @savedTotal_uniform
-#check @quiet_sum_rate
-#print axioms top_displacement_rate
-#print axioms later_displacement_rate
-#print axioms central_rates
-#print axioms Formula.referenceAction_real
-#print axioms Formula.central_formula
-#print axioms central_series_uniform
-#print axioms Formula.saved_action
-#print axioms PaddedLog.slices_uniform
-#print axioms Solution.modified_le
-#print axioms expansion_uniform
-#print axioms cofinal_series
-#print axioms PreparedColumn.exteriorJac_bound
-#print axioms late_edges_uniform
-#print axioms drift_uniform
-#print axioms Radial.row_uniform
-#print axioms radial_uniform
-#print axioms savedTotal_uniform
-#print axioms quiet_sum_rate
-#print axioms raw_restored
-#print axioms suppression_of_costs
-#print axioms fitted_suppression
-#print axioms equation29_uniform
-#print axioms uniform_contour
-#print axioms padded_estimates
-#print axioms OPAC038.disproof
-#print axioms OPAC038.unbounded_winning
-#print axioms OPAC038.not_eventual_maximum
-#print axioms OPAC038.unbounded_irreducible
-
--- Successful checks against closed target types, with no local assumptions.
-example : UniformContour := uniform_contour
-example : PaddedEstimates := padded_estimates
-example : (∀ b : ℕ, ∃ n ≥ b, OPAC038.Schur.Winning n) ∧ ¬ Reduction.EventualMaximum :=
+#print OPAC038.Limit.UniformComparison
+#print OPAC038.Limit.SectionTwo
+#print OPAC038.Limit.PropositionTwo
+#print OPAC038.Limit.SequentialCharts
+#print OPAC038.Limit.ChartAt
+#check @OPAC038.comparison_at_scale
+#check @OPAC038.Limit.every_degree_comparison
+#check @OPAC038.Limit.every_degree_limits
+#check @OPAC038.Limit.every_degree_liminfs
+#check @OPAC038.Limit.boundary_nonvanishing
+#check @OPAC038.eventual_trace_limits
+#check @OPAC038.eventual_raw_and_miller
+#check @OPAC038.eventual_nonlinear_parity
+#check @OPAC038.Limit.obstruction_realized
+#check @OPAC038.Limit.proposition_two_of_sequences
+#check @OPAC038.Limit.full_consequences
+#check @OPAC038.Limit.maxima_of_approach
+example : OPAC038.Torus.Iterated.Fitted.Outside.UniformContour := uniform_contour
+example : OPAC038.Torus.Iterated.Fitted.Outside.PaddedEstimates := padded_estimates
+example : (∀ b : ℕ, ∃ n ≥ b, OPAC038.Schur.Winning n) ∧ ¬ OPAC038.Reduction.EventualMaximum :=
   OPAC038.disproof
-example : ¬ Reduction.EventualMaximum := OPAC038.not_eventual_maximum
-#check @OPAC038.unbounded_margin
-#print axioms OPAC038.eligible_negative
-#print axioms OPAC038.class_total
+example : OPAC038.Limit.ScaleComparison := OPAC038.comparison_at_scale
+example : OPAC038.Limit.EventualMiller := OPAC038.eventual_raw_and_miller
+#print axioms OPAC038.disproof
+#print axioms OPAC038.unbounded_irreducible
 #print axioms OPAC038.unbounded_margin
-
+#print axioms OPAC038.not_eventual_maximum
+#print axioms OPAC038.unbounded_miller
+#print axioms OPAC038.unbounded_parity_standard
+#print axioms OPAC038.Miller.not_eventual
+#print axioms OPAC038.Tilt.ExactDegree.lemma_three
+#print axioms OPAC038.Tilt.ExactDegree.pair_radians
+#print axioms OPAC038.AllScale.node_product
+#print axioms OPAC038.AllScale.source_decay
+#print axioms OPAC038.AllScale.deformed_power
+#print axioms OPAC038.Gap.pair_uniform
+#print axioms OPAC038.Gap.fitted_chord
+#print axioms OPAC038.Gap.fitted_absorption
+#print axioms OPAC038.Limit.boundary_rows
+#print axioms OPAC038.Limit.section_unique
+#print axioms OPAC038.Limit.boundary_sequence
+#print axioms OPAC038.Tilt.ExactDegree.admissible
+#print axioms OPAC038.Tilt.ExactDegree.excluded_rare
+#print axioms OPAC038.Tilt.ExactDegree.select_sampling
+#print axioms OPAC038.Limit.transfer
+#print axioms OPAC038.Limit.prescribed_iff
+#print axioms OPAC038.Limit.boundary_limits
+#print axioms OPAC038.Limit.maxima_of_proposition_two
+#print axioms OPAC038.comparison_at_scale
+#print axioms OPAC038.Limit.every_degree_comparison
+#print axioms OPAC038.Limit.every_degree_limits
+#print axioms OPAC038.Limit.every_degree_liminfs
+#print axioms OPAC038.Limit.boundary_nonvanishing
+#print axioms OPAC038.eventual_trace_limits
+#print axioms OPAC038.eventual_raw_and_miller
+#print axioms OPAC038.eventual_nonlinear_parity
+#print axioms OPAC038.Limit.obstruction_realized
+#print axioms OPAC038.Limit.proposition_two_of_sequences
+#print axioms OPAC038.Limit.full_consequences
+#print axioms OPAC038.Limit.maxima_of_approach
+#check @OPAC038.AllScale.exterior_low
+#print axioms OPAC038.AllScale.tight_band
+#print axioms OPAC038.AllScale.tight_trace
+#print axioms OPAC038.AllScale.local_payment
+#print axioms OPAC038.AllScale.local_chord
+#print axioms OPAC038.AllScale.local_product
+#print axioms OPAC038.AllScale.exterior_low

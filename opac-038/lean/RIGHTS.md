@@ -1,0 +1,1 @@
+The MIT licence in LICENSE applies to the original Lean code. The accompanying manuscript and LaTeX text are © Simon Watts 2026, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dependencies retain their respective licences.

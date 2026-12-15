@@ -23,16 +23,16 @@ The sign row has a ceiling. An odd number of swaps gives −1. An even number gi
 A rival row, built in blocks. Each way to split the total into parts labels a row. Picture three rows of 7 squares, two rows of 4 and one last square. This is an example shape only. The proof uses much larger sizes.
 
 00:47  Inside the proof
-What makes an entry negative? Start by counting fixed points, the objects that stay put. Swapping two objects out of five leaves three in place. For the columns selected in the proof, the fixed point count is less than B divided by A. A and B come from the row and the shuffle type. This inequality forces the entry below zero.
+What makes an entry negative? Start by counting fixed points, the objects that stay put. Swapping two objects out of five leaves three in place. For almost all columns, the test is whether the fixed point count is less than B divided by A. A and B come from the row and the shuffle type. This inequality forces the entry below zero.
 
 00:59  The comparison
-How many columns turn negative? For the sizes in Theorem A the sign row is at most 50% negative, and the block row is at least 53.4% negative. A lead of at least 3.4 percentage points.
+For every sufficiently large size, the sign row is less than 50% negative, and the block row is at least 55.9% negative. A lead of more than 5.9 percentage points.
 
 01:07  The disproof
-No cutoff works. Pick any size. At that size or beyond, there is a table where the block row beats sign. It needn’t win at every size to disprove the claim. Theorem A, Lean 4, Simon Watts.
+The sign row loses. Once the number of objects is large enough, a block row beats sign at every size. Its share of negative entries approaches 55.993458…%. Theorem A, Lean 4, Simon Watts.
 
 Mathematical note
-A column corresponds to a conjugacy class of permutations. Each class counts once. In the proof, Dχ = f₁A − B, where D and A are positive for the selected columns and f₁ is the fixed point count. See Theorem A on page 1 and equation (2) on page 3 of A disproof of OPAC-038 by blocks of equal parts. The film makes no claim about the stronger all-degree argument.
+A column corresponds to a conjugacy class of permutations. Each class counts once. In the proof, Dχ = f₁A − B, where D and A are positive for the selected columns and f₁ is the fixed point count. See Theorem A on page 1 and equation (2) on page 3 of A disproof of OPAC-038 by blocks of equal parts. For almost all columns, B/A divided by √n approaches 16/25. The limiting fraction of negatives is θ = 1 − exp(−16π/(25√6)) = 0.559934584… . That limit exceeds 0.559, so 55.9% is an eventual lower bound. For n ≥ 3, the sign row is strictly below half. Every odd n is itself a partition into distinct odd parts, and each even n ≥ 4 admits the parts n − 1 and 1. This makes q(n) positive in the sign count (p(n) − q(n))/2. The displayed bars mark the two bounds. Theorem A holds independently of Proposition 2. The proposed improvement to 1 − 1/e for the lower limits of the maxima depends on the full range of Proposition 2.
 
 Provenance
 Simon Watts directed and verified the research. He used OpenAI’s ChatGPT to generate the construction, arguments, Lean source, manuscript and this visual explanation.

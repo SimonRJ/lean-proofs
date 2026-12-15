@@ -2,68 +2,88 @@
 
 Simon Watts · 15 December 2026
 
-For every lower bound on the degree there exists an irreducible complex character of a symmetric group with strictly more negative entries than sign. The quantitative theorem gives at least 534 negative classes per 1,000 of all conjugacy classes in arbitrarily large degrees. Each class has weight one. Zeros are excluded from the negative count.
+## Scope
 
-The consequences on page 2 for Miller’s statistic and the parity count are mathematical deductions from Theorem A. They are not separate Lean declarations. The nonvanishing result and the two lower limits on page 25 require Proposition 2. All 545 Lean modules are unchanged from the preceding disproof release.
+For every sufficiently large n, there is a partition row whose raw and nonzero-normalized negative fractions both exceed the corresponding sign fractions by more than 59/1000. The same construction gives length asymptotic to (4/5)n^(1/4), zero fraction tending to zero and both negative fractions tending to
 
-This is Theorem A of main.pdf. The all-degree limit in Theorem 1 and the corresponding uniform comparison in Proposition 2 are paper arguments. Those stronger statements are outside the formal conclusion.
+    θ = 1 − exp(−16π/(25√6)) = 0.559934584… .
 
-## Start with the final declarations
+The count is over conjugacy classes, with each class counted once. The theorem excludes eventual maximality of sign under both statistics. The identity of a maximizing row in Miller’s question remains open.
 
-| Declaration | What to inspect |
-| --- | --- |
-| OPAC038.disproof | The closed proof is the application of winning_of_padded to padded_estimates. It proves both unbounded strict victories and the negation of eventual sign maximality. |
-| OPAC038.unbounded_irreducible | The comparison is stated using only Lean and Mathlib symbols. It quantifies a finite-dimensional complex representation, requires a simple module, verifies real-valued traces and counts strict negatives over conjugacy classes. |
-| OPAC038.not_eventual_maximum | This is the direct negation of the coefficient formulation of the conjecture. |
-| OPAC038.unbounded_margin | A second statement using only standard symbols proves the 534/1000 bound on actual negative traces. |
+The construction above uses fitted integer rows. The full comparison for the particular Section 2 rows at every fixed 0 < γ < 1 remains open in Lean. The implication to the two lower bounds 1 − 1/e has been checked. Its antecedent is explicit. The all-degree fixed-parameter result gives unconditional lower bounds θ for both lower limits.
 
-The first three declarations are in Proof/QuantRateConclusion.lean. The last is in Proof/QuantRateCount.lean. The full logical definitions appear in Proof/SchurCount.lean and Proof/Reduction.lean. The proof of class counting is in Proof/SignCharacter.lean. A comment about outstanding estimates in an earlier module refers to the stage reached in that module. The closing proofs import the earlier statements without changing them.
+## Final declarations
 
-## Reproduce the verification
+Add the namespace OPAC038 to each name in the table.
 
-Install Git and elan and open a shell at the root of this extracted archive. The toolchain file selects Lean 4.19.0. The manifest pins Mathlib and its dependencies. A first build needs access to those dependencies and enough disk space for their cache. The proof modules are all in Proof/. No precompiled project objects are distributed.
+| Declaration | Meaning | File in Proof |
+| --- | --- | --- |
+| Limit.every_degree_comparison | One family of rows, with rank squared divided by √n tending to 16/25, and coefficient errors controlled off a set of vanishing relative size | AllDegrees.lean |
+| Limit.every_degree_limits | Length, two negative fractions and zero fraction for the same rows | AllDegrees.lean |
+| Limit.every_degree_liminfs | Both lower limits are at least θ | AllDegrees.lean |
+| Limit.boundary_nonvanishing | Standalone all-degree nonvanishing theorem for length constant 4/5 | AllDegrees.lean |
+| eventual_trace_limits | Every tolerance is attained at all sufficiently large degrees by a simple finite-dimensional representation, using actual traces | AllTraceLimits.lean |
+| eventual_raw_and_miller | One simple representation beats sign under both statistics at each sufficiently large degree | AllCorollaries.lean |
+| eventual_nonlinear_parity | Nonlinear representation with E⁻ − O⁺ − O⁰ > 59p/1000, also retaining q/2 in the weak inequality | AllCorollaries.lean |
+| disproof | The original unbounded disproof via winning_of_padded padded_estimates | QuantRateConclusion.lean |
+| Limit.full_consequences | **Conditional on Limit.PropositionTwo**. Both 1 − 1/e lower bounds and limits for all prescribed families | AllParameters.lean |
+
+## Audit
+
+The release contains 726 Lean modules. The final audit replayed 17,574 distinct safe constants, including 13,664 theorem entries, against an independently imported upstream environment. The theorem count includes generated specializations of proofs. The replay excluded 2,226 partial or unsafe declarations. Each of the 43 dependency reports in types.txt lists exactly propext, Classical.choice and Quot.sound. The checker also verifies that seven representation statements use only upstream symbols in their types.
+
+The absence of extra axioms does not rule out theorem premises. Inspect the type as well as the axiom report. ScanAll checks direct definitional matches for five types. The four matches are the original contour, padded estimates, disproof and coefficient refutation. There is no direct match for Limit.PropositionTwo. A scan of declaration types cannot establish that a conjecture is unprovable.
+
+## Reproduction
+
+Extract to a short path. The toolchain and manifest pin Lean and Mathlib to version 4.19.0 and the corresponding dependencies. Git and elan are needed to fetch and build them. The project objects used for the audit are excluded from the source archive. From its root, run
 
 ```sh
 lake exe cache get
 lake build
-lake env lean CheckDecay.lean
-lake env lean ScanDecay.lean
+lake env lean CheckAll.lean
+lake env lean ScanAll.lean
 lake env lean --run CheckReplay.lean modules.txt
 ```
 
-For a short check after building, use the following Lean file.
+A smaller inspection file after building is
 
 ```lean
-import QuantRateCount
-#print OPAC038.disproof
-#print axioms OPAC038.disproof
-#check @OPAC038.unbounded_irreducible
-#print axioms OPAC038.unbounded_irreducible
-#check @OPAC038.unbounded_margin
-#print axioms OPAC038.unbounded_margin
+import AllCorollaries
+import AllTraceLimits
+import AllParameters
+import AllLocalExterior
+
+#check @OPAC038.Limit.every_degree_limits
+#print axioms OPAC038.Limit.every_degree_limits
+#check @OPAC038.eventual_trace_limits
+#print axioms OPAC038.eventual_trace_limits
+#check @OPAC038.eventual_raw_and_miller
+#print axioms OPAC038.eventual_raw_and_miller
+#check @OPAC038.eventual_nonlinear_parity
+#print axioms OPAC038.eventual_nonlinear_parity
+#check @OPAC038.AllScale.exterior_low
+#print OPAC038.Limit.PropositionTwo
+#check @OPAC038.Limit.full_consequences
 ```
 
-The kernel reports exactly propext, Classical.choice and Quot.sound on the closed results. CheckDecay.lean also checks the types by applying the results directly in empty contexts. The three transcripts are types.txt, scan.txt and kernel-replay.txt. The scan compares full declaration types by definitional equality. Its four matches are the uniform contour, padded estimates, disproof and direct negation. Kernel replay checks the safe project declarations against a separate environment containing upstream imports. It rejects a project axiom or a reference to sorryAx and checks the two public representation statements for project-specific symbols in their types.
+CheckAll.lean produces types.txt and ScanAll.lean produces scan.txt. The final command produces kernel-replay.txt. SHA256SUMS covers every other archive entry.
 
-The completed run covered 545 modules, with 10,772 unique safe declarations, 8,290 theorem entries and 1,738 skipped partial or unsafe entries. All 74 recorded axiom reports gave only the standard three axioms. The original 411 proof sources were preserved byte for byte. The 134 additional sources were compiled against the existing pinned prerequisites. A separate clean installation from the network was not tested.
+## How the quantifiers change
 
-## Guide to the analytic argument
+1. AllIntegralErrors proves estimates at an arbitrary positive tolerance, with a common positive reference mass. AllIntegralLift and AllIntegralFree remove the singleton cutoff for the analytic comparison. AllIntegralBand replaces joint sampling by the needed degree conditions. AllIntegralVariable transports the proof to a variable tilt schedule, with separate arithmetic proofs where the previous proof terms no longer apply. The metaprograms submit their generated definitions, inductive types and theorem terms using Lean.addDecl. The kernel replay independently checks those safe declarations.
+2. AllFlexColumns proves that one fixed exceptional family has relative size tending to zero. Outside this set, the estimates apply to each matching schedule. AllFlexSelect and AllFlexSelectSampling let the threshold depend on the entire schedule. A schedule selecting a failing degree in every interval that contains one would contradict that result. The intervals overlap for all sufficiently large scale indices.
+3. AllFlexBridge applies this argument at fixed tolerance. AllFlexDiagonal selects a row at tolerances tending to zero. AllFlexRank squeezes the normalized rank. AllFlexPayoff uses the partition ratio law and the two-sided sign window. The new endpoints concern the full sequence of degrees.
+4. The coefficient counts are related to traces of genuine irreducible representations. The final simple-module statements for both normalizations, parity and the joint trace limits use ordinary Mathlib symbols in their types.
 
-The main namespace for the following declarations is OPAC038.Torus.Iterated.Fitted.Outside.
+## Precise remaining work
 
-| Files in Proof/ | Role |
-| --- | --- |
-| QuantNumerical, QuantVerified, QuantRateField | Uniform gradient and secant estimates, existence of the fitted solution, decay of its first field and control of later blocks. |
-| QuantRateCentral, QuantRateAction, QuantRateSeries | The real reference action, physical quotient including the Jacobian, and one uniform Spin.SeriesJet. |
-| QuantRatePaddedSlices, QuantRateSavedAction, QuantRateSavedEstimate | Exact retained trace square and imaginary affine term. The modified density costs at most exp(3 U / 50) against the uncentred reference times the padded product. |
-| QuantRateRestoreBase, QuantRateRestore, QuantRateQuiet | Retain both angular differences when the later point stays and the earlier point is neither severe nor far. This avoids paying the full reference deficit on all changed pairs. |
-| QuantRateExteriorDriftSum, QuantRateRadial, QuantRateDeficit | Cancellation of the height and radial first variations and control of the reference deficits. |
-| QuantRateEdges, QuantRateExteriorJac, QuantRateAbsorb | Control of changed later pairs and the Jacobian, then restoration of all factors with the exterior savings. |
-| QuantRateConclusion | At the fixed radius 10^15, fitted_suppression proves the exp(-8 U) comparison. equation29_uniform supplies the central slices and the almost-everywhere exterior bound with exp(-7 U) at one scalar. uniform_contour and padded_estimates are closed proofs. |
-| OutsidePadded, OutsideTransfer, IteratedCriterion, QuantRateCount | Integration, the two-coefficient comparison, negativity in the selected window and the explicit count. |
+The predicate Limit.SectionTwo specifies the integer construction in the manuscript. Limit.boundary_rows and Limit.section_unique give existence and eventual uniqueness for each fixed 0 < γ < 1. Limit.prescribed_iff connects existence of a successful family to the statement for every such family. Neither the 4/5 fitted family nor a single successful parameter suffices to discharge Limit.PropositionTwo.
 
-The proof builds Spin.SeriesJet directly and proves the actual padded expansion in Solution.expanded. It uses a signed comparison of changed angular terms. The earlier alternative requirements Spin.AnalyticJet, Saved.Expansion and PreparedColumn.Remaining are not inputs to the final theorem.
+Theorem Limit.obstruction_realized exhibits the family at γ = 9/10. Its rank eventually exceeds the fixed hypothesis 200r² ≤ 129M for every admissible nearest square. This rules out reusing that cap, without disproving the comparison.
 
-## Manuscript and integrity
+AllTypical provides the uniform column bounds. AllProfileDeformedPower identifies the actual reference powers. AllLocalTrace proves sharp trace ceilings. AllLocalReserve and AllLocalChord give the variable local payment at the actual displaced nodes and the chord estimate with the actual block widths. AllLocalExterior combines them into AllScale.exterior_low, retaining half the angular reserve. Its hypotheses specify the allowed support, displacements and assignment of cross-block pairs. It covers the low-frequency product.
 
-The manuscript is main.pdf. Its self-contained source is main.tex. Compile with Tectonic or a LaTeX distribution containing the listed standard packages. SHA256SUMS covers all other archive entries. The audit records local Lean verification. Independent review of both the statement and the separate all-degree argument is invited.
+A sufficient next target is Limit.SequentialCharts for every fixed γ and prescribed row family. Limit.ChartAt specifies the integral bounds. A full proof still requires central control and all the remaining exterior contributions at the same normalization. AllChartTransfer gives the implication to Limit.PropositionTwo. For just the 1 − 1/e lower bounds, Limit.maxima_of_approach permits arbitrary valid families with normalized squared-rank constants approaching 1/α.
+
+The manuscript is main.pdf and its self-contained source is main.tex. Independent review of the interpretation of the formal statements and of the full parameter argument is invited.

@@ -173,60 +173,58 @@ pdfkeywords={OPAC-038, algebraic combinatorics, character tables, Lean 4}}
 \stopart
 \end{frame}
 
-% 6. The comparison f_1 A - B < 0 after division by M A > 0.
+% 6. For typical columns the scaled threshold B/(A sqrt n) tends to 16/25.
 \begin{frame}[plain]
 \startart{paper}
 \heading{How the proof finds negative entries}
-\putline{56}{123}{21}{}{An object that stays put is a \textbf{fixed point}. For the columns the proof selects,}
-\putline{56}{152}{21}{}{the entry is negative if the fixed point count falls below a cutoff.}
-\putline[blue]{88}{226}{19}{\bfseries}{Fixed point count}
-\labelr[rust]{872}{226}{19}{\bfseries}{Cutoff}
-\draw[rule,line width=2bp] (88,284)--(872,284);
-\draw[blue,line width=9bp] (88,284)--(414.667,284);
-\draw[red,line width=9bp] (545.333,284)--(872,284);
-\draw[blue,line width=2bp] (414.667,260)--(414.667,308);
-\draw[red,line width=2bp] (545.333,260)--(545.333,308);
-\labelr[blue]{413}{342}{25}{\bfseries}{At most 0.60}
-\putline[rust]{547}{342}{25}{\bfseries}{At least 0.62}
-\putline{56}{416}{21}{}{Both numbers use the same scale, close to the square root of the object count.}
-\putline{56}{445}{21}{}{The gap guarantees a negative entry in every selected column.}
-\footer{Watts, pp.~1, 3. The bounds are $f_1/M \leq 0.60$ and $B/(MA) \geq 0.62$, with $M,A>0$.}
+\putline{56}{123}{21}{}{An object that stays put is a \textbf{fixed point}. Count the fixed points in a shuffle,}
+\putline{56}{152}{21}{}{then divide by the square root of the number of objects.}
+\cent{480}{222}{20}{\bfseries}{Limiting cutoff}
+\draw[red,line width=9bp] (88,272)--(480,272);
+\draw[blue,line width=9bp] (480,272)--(872,272);
+\draw[ink,line width=2bp] (480,246)--(480,298);
+\cent[rust]{247}{326}{23}{\bfseries}{Negative below}
+\cent{480}{330}{30}{\bfseries}{0.64}
+\cent[blue]{713}{326}{23}{\bfseries}{Positive above}
+\putline{56}{402}{21}{}{As the number of objects grows, the cutoff for almost all columns approaches}
+\putline{56}{431}{21}{}{0.64. Counting the columns below it gives the limiting share of negative entries.}
+\footer{Watts, pp.~1, 3. The cutoff $B/(A\sqrt n)$ approaches $16/25$ outside a vanishing fraction of columns.}
 \stopart
 \end{frame}
 
 % 7. Both bars begin at zero, end at the stated bound, and share the same scale.
 \begin{frame}[plain]
 \startart{paper}
-\heading{A gap of at least 3.4 percentage points}
-\putline{56}{127}{22}{}{The proof shows that at least 53.4\% of all columns pass the test for one row.}
+\heading{A gap of at least 5.9 percentage points}
+\putline{56}{127}{22}{}{For every sufficiently large number of objects, a row beats the sign row.}
 \putline[mute]{56}{190}{17}{\bfseries}{Share of all columns with negative entries}
-\foreach \y/\name/\proportion/\colour/\wording in {236/Sign row/.5/ink/{At most 50\%},316/New row/.534/blue/{At least 53.4\%}}{
+\foreach \y/\name/\proportion/\colour/\wording in {236/Sign row/.5/ink/{At most 50\%},316/New row/.559/blue/{At least 55.9\%}}{
   \putline{56}{\y+7}{21}{\bfseries}{\name}
   \fill[cloud] (195,\y-18) rectangle (895,\y+18);
   \fill[\colour] (195,\y-18) rectangle (195+700*\proportion,\y+18);
   \putline[\colour]{212+700*\proportion}{\y+7}{20}{\bfseries}{\wording}}
 \draw[ink,line width=1bp,dashed] (545,205)--(545,348);
 \foreach \x/\val in {195/0,370/25,545/50,720/75,895/100}{\cent[mute]{\x}{372}{15}{}{\val\%}}
-\putline{56}{429}{21}{}{Choose any threshold. The proof gives a larger number of objects for which}
-\putline{56}{458}{21}{}{the sign row loses outright. This answers Hopkins's question.}
-\footer{Watts, Theorem A, p.~1. The bars show bounds on the two shares.}
+\putline{56}{429}{21}{}{The new row's share of negative entries approaches about 55.993458\% as the number}
+\putline{56}{458}{21}{}{of objects grows. Theorem A guarantees at least 55.9\% beyond some threshold.}
+\footer{Watts, Theorem A, p.~1. The bars show bounds. The exact limit for the new row is $1-\exp(-16\pi/(25\sqrt{6}))$.}
 \stopart
 \end{frame}
 
-% 8. Separate the formal conclusion from the corollary and stronger paper claims.
+% 8. The fixed-parameter results are formal. The separate improvement is conditional.
 \begin{frame}[plain]
 \startart{ink}
 \putline[paper]{54}{76}{39}{\bfseries}{What the disproof settles}
-\putline[tint]{56}{146}{21}{\bfseries}{Arbitrarily large tables}
-\putline[paper]{56}{179}{20}{}{Theorem A gives a row with at least 53.4\% negative entries for arbitrarily large}
-\putline[paper]{56}{206}{20}{}{numbers of objects. The manuscript records a Lean 4.19.0 check of this result.}
+\putline[tint]{56}{146}{21}{\bfseries}{Every sufficiently large table}
+\putline[paper]{56}{179}{20}{}{Beyond some size, the sign row always loses. The proof gives no specific starting}
+\putline[paper]{56}{206}{20}{}{size. The manuscript reports that Lean 4.19.0 checked the proof across 726 modules.}
 \putline[tint]{56}{269}{21}{\bfseries}{What if we ignore zeros?}
-\putline[paper]{56}{302}{20}{}{Removing zeros can only increase the new row's negative share or leave it}
-\putline[paper]{56}{329}{20}{}{unchanged. The sign row has no zeros, so it still loses.}
-\putline[tint]{56}{392}{21}{\bfseries}{What about every large table?}
-\putline[paper]{56}{425}{20}{}{The stronger claim that the sign row loses for every sufficiently large number}
-\putline[paper]{56}{452}{20}{}{of objects relies on a separate argument outside the formal proof.}
-\putline[paper]{56}{499}{11}{\itshape}{Watts, pp.~1--3, 32--33. Simon Watts conducted, directed and verified the research.}
+\putline[paper]{56}{302}{20}{}{The sign row still loses. The fraction of zeros in the new row tends to zero, so}
+\putline[paper]{56}{329}{20}{}{its share of negatives approaches the same limit with or without zeros.}
+\putline[tint]{56}{392}{21}{\bfseries}{Could another row do even better?}
+\putline[paper]{56}{425}{20}{}{A proposed lower bound of about 63.2\% for the lower limit of the best share}
+\putline[paper]{56}{452}{20}{}{requires Proposition 2 for all parameters. The formal proof leaves that step open.}
+\putline[paper]{56}{499}{11}{\itshape}{Watts, pp.~1--3, 33--35. Simon Watts conducted, directed and verified the research.}
 \putline[paper]{56}{515}{11}{\itshape}{Watts used OpenAI's ChatGPT for the construction, proofs, code, text and explanations.}
 \labelr[tint]{905}{499}{11}{\bfseries}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
 \labelr[tint]{905}{515}{12}{\bfseries}{OPAC-038\quad /\quad\insertframenumber}

@@ -40,7 +40,7 @@ def main (args : List String) : IO Unit := do
   let env ← importModules deps {}
   for (key, _) in cs do
     if env.contains key then throw (IO.userError s!"Already in base {key}")
-  for key in [`OPAC038.unbounded_irreducible, `OPAC038.unbounded_margin] do
+  for key in [`OPAC038.unbounded_irreducible, `OPAC038.unbounded_margin, `OPAC038.unbounded_miller, `OPAC038.unbounded_parity_standard, `OPAC038.eventual_raw_and_miller, `OPAC038.eventual_nonlinear_parity, `OPAC038.eventual_trace_limits] do
     let some ci := cs[key]? | throw (IO.userError s!"No declaration {key}")
     for ref in ci.type.getUsedConstants do
       unless env.contains ref do throw (IO.userError s!"Project symbol {ref} in type of {key}")

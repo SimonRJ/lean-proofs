@@ -189,14 +189,14 @@ def why(t):
             if selected:rect(x-44,448,88*rise(t,2.75),5,blend(C,R,k))
         tx(640,545,'This swap leaves three objects in place.',37,N,'b',k=rise(t,2.48)*(1-rise(t,4.65)))
     else:
-        tx(640,323,'For the columns selected in the proof',35,G,'s',k=rise(t,5.3))
+        tx(640,323,'For almost all columns, the test is',35,G,'s',k=rise(t,5.3))
         tx(640,412,'fixed point count  <  B / A',60,B,'b',k=rise(t,5.72))
         tx(640,511,'A and B come from the row and the shuffle type.',34,G,'s',k=rise(t,6.5))
         note('This inequality forces the entry below zero.',t,7.65)
 def compare(t):
-    title('How many columns turn negative?',t)
+    title('For every sufficiently large size',t)
     x=97; w=1086
-    for i,(s,frac,label,c) in enumerate([('Sign row',.5,'At most 50%',B),('Block row',.534,'At least 53.4%',R)]):
+    for i,(s,frac,label,c) in enumerate([('Sign row',.5,'Below 50%',B),('Block row',.559,'At least 55.9%',R)]):
         y=298+166*i
         k=rise(t,.6+1.3*i,.6);u=rise(t,.95+1.3*i,1.25)
         tx(x,y-50,s,39,N,'b','lm',k)
@@ -205,12 +205,12 @@ def compare(t):
         rect(x,y,w*frac*u,57,c,6)
     k=rise(t,3.6)
     for y in range(279,542,15):line(640,y,640,y+8,blend(C,N,k),3) if k else None
-    note('A lead of at least 3.4 percentage points.',t,4.15)
+    note('A lead of more than 5.9 percentage points.',t,4.15)
 def end(t):
-    tx(640,193,'No cutoff works.',88,Y,'t',k=rise(t,.04))
-    tx(640,313,'Pick any size. At that size or beyond,',48,C,'s',k=rise(t,.55))
-    tx(640,375,'there is a table where the block row beats sign.',48,C,'s',k=rise(t,.84))
-    tx(640,478,'It needn’t win at every size to disprove the claim.',37,K,'s',k=rise(t,2.75))
+    tx(640,193,'The sign row loses.',88,Y,'t',k=rise(t,.04))
+    tx(640,313,'Once the number of objects is large enough,',48,C,'s',k=rise(t,.55))
+    tx(640,375,'a block row beats sign at every size.',48,C,'s',k=rise(t,.84))
+    tx(640,478,'Its share of negative entries approaches 55.993458…%.',37,K,'s',k=rise(t,2.75))
     tx(640,596,'THEOREM A     /     LEAN 4     /     SIMON WATTS     /     CC BY 4.0',26,C,'m',k=rise(t,4.15))
 scenes=[
 (5,'In motion',opening,'Can any row beat sign? Counting negative entries. Simon Watts.'),
@@ -219,9 +219,9 @@ scenes=[
 (7,'The question',question,'Samuel F. Hopkins asked whether the sign row always wins or ties after some size. The size is the number of objects.'),
 (8,'The benchmark',bound,'The sign row has a ceiling. An odd number of swaps gives −1. An even number gives +1. Odd shuffle types never outnumber even ones. At most 50% of the sign row is negative.'),
 (9,'The construction',blocks,'A rival row, built in blocks. Each way to split the total into parts labels a row. Picture three rows of 7 squares, two rows of 4 and one last square. This is an example shape only. The proof uses much larger sizes.'),
-(12,'Inside the proof',why,'What makes an entry negative? Start by counting fixed points, the objects that stay put. Swapping two objects out of five leaves three in place. For the columns selected in the proof, the fixed point count is less than B divided by A. A and B come from the row and the shuffle type. This inequality forces the entry below zero.'),
-(8,'The comparison',compare,'How many columns turn negative? For the sizes in Theorem A the sign row is at most 50% negative, and the block row is at least 53.4% negative. A lead of at least 3.4 percentage points.'),
-(9,'The disproof',end,'No cutoff works. Pick any size. At that size or beyond, there is a table where the block row beats sign. It needn’t win at every size to disprove the claim. Theorem A, Lean 4, Simon Watts.')]
+(12,'Inside the proof',why,'What makes an entry negative? Start by counting fixed points, the objects that stay put. Swapping two objects out of five leaves three in place. For almost all columns, the test is whether the fixed point count is less than B divided by A. A and B come from the row and the shuffle type. This inequality forces the entry below zero.'),
+(8,'The comparison',compare,'For every sufficiently large size, the sign row is less than 50% negative, and the block row is at least 55.9% negative. A lead of more than 5.9 percentage points.'),
+(9,'The disproof',end,'The sign row loses. Once the number of objects is large enough, a block row beats sign at every size. Its share of negative entries approaches 55.993458…%. Theorem A, Lean 4, Simon Watts.')]
 def frame(j,t,elapsed):
     sec,name,func,s=scenes[j]
     base(j,t,elapsed+t,sec);func(t)
@@ -245,6 +245,6 @@ def run():
     if not preview:
         p.stdin.close()
         if p.wait():raise RuntimeError('FFmpeg failed')
-    lines+=['Mathematical note','A column corresponds to a conjugacy class of permutations. Each class counts once. In the proof, Dχ = f₁A − B, where D and A are positive for the selected columns and f₁ is the fixed point count. See Theorem A on page 1 and equation (2) on page 3 of A disproof of OPAC-038 by blocks of equal parts. The film makes no claim about the stronger all-degree argument.','','Provenance','Simon Watts directed and verified the research. He used OpenAI’s ChatGPT to generate the construction, arguments, Lean source, manuscript and this visual explanation.','Film, poster and transcript © 2026 Simon Watts. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/']
+    lines+=['Mathematical note','A column corresponds to a conjugacy class of permutations. Each class counts once. In the proof, Dχ = f₁A − B, where D and A are positive for the selected columns and f₁ is the fixed point count. See Theorem A on page 1 and equation (2) on page 3 of A disproof of OPAC-038 by blocks of equal parts. For almost all columns, B/A divided by √n approaches 16/25. The limiting fraction of negatives is θ = 1 − exp(−16π/(25√6)) = 0.559934584… . That limit exceeds 0.559, so 55.9% is an eventual lower bound. For n ≥ 3, the sign row is strictly below half. Every odd n is itself a partition into distinct odd parts, and each even n ≥ 4 admits the parts n − 1 and 1. This makes q(n) positive in the sign count (p(n) − q(n))/2. The displayed bars mark the two bounds. Theorem A holds independently of Proposition 2. The proposed improvement to 1 − 1/e for the lower limits of the maxima depends on the full range of Proposition 2.','','Provenance','Simon Watts directed and verified the research. He used OpenAI’s ChatGPT to generate the construction, arguments, Lean source, manuscript and this visual explanation.','Film, poster and transcript © 2026 Simon Watts. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/']
     Path('transcript.txt').write_text('\n'.join(lines)+'\n',encoding='utf8')
 if __name__=='__main__':run()
