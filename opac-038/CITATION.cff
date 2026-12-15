@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the version of the Lean proof you used. The manuscript is a separate work."
+message: "Cite the preprint and the version of the accompanying proof you used."
 type: software
 title: "OPAC-038: A disproof by blocks of equal parts in Lean 4"
 authors:
@@ -25,3 +25,14 @@ keywords:
   - character tables
   - Lean 4
   - formal verification
+
+preferred-citation:
+  type: unpublished
+  title: "A disproof of OPAC-038 by blocks of equal parts"
+  authors:
+    - given-names: "Simon"
+      family-names: "Watts"
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25224583"
+  url: "https://zenodo.org/records/25224583"

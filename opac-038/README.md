@@ -3,6 +3,10 @@
 **Simon Watts** · 15 December 2026  
 [Read the paper](paper/main.pdf) · [Slides](explainer/slides.pdf) · [Silent film](explainer/explainer.mp4) · [Interactive guide](https://simonrj.github.io/#guide-038) · [Lean verification](lean/README.md)
 
+**Cite the preprint** · Simon Watts (2026). *A disproof of OPAC-038 by blocks of equal parts*. Version 1.0.0. Zenodo. [10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583)
+
+The [archived release](https://zenodo.org/records/25224583) includes the paper, LaTeX source, Lean project, verification logs, slides and film. Use the [all-versions DOI](https://doi.org/10.5281/zenodo.25224582) to follow the work across editions.
+
 ## Can another row beat the sign row?
 
 Think of all the ways to shuffle a set of objects. Group the shuffles by their cycle structure. Each group gets one column in a character table. Count each column once, whatever the number of shuffles it represents.
