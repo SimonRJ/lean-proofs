@@ -41,7 +41,7 @@ The [recorded run](lean/kernel-replay.txt) lists 726 modules, 17,574 safe declar
 
 - [Paper source](paper/main.tex) and [slide source](explainer/slides.tex) are self-contained. Run pdfLaTeX twice in the respective directory.
 - The 76-second visual explanation includes a [transcript and diagram descriptions](explainer/transcript.txt). The [renderer](explainer/render.py) documents its Python, Pillow and FFmpeg requirements.
-- [CITATION.cff](CITATION.cff) describes the software. Cite the paper and media separately when using those works.
+- The [release metadata](.zenodo.json) describes the preprint and its accompanying files. [CITATION.cff](CITATION.cff) describes the Lean software. The top-level manifest contains SHA-256 hashes for the files in this edition.
 
 ## Provenance and permissions
 
