@@ -891,6 +891,40 @@ the project that cross Durfee sizes, and they hold for every n in the two residu
 the carries S_d of section 15 for larger d (which for d ≥ 5 involve the extra term α), together
 with a within-Durfee matching that reaches the floor.
 
+## 18. The leftover pieces are centred strings (round 13, continued; Python only)
+
+After `starPerm` and the bucket pairing P\*\*, the remaining partitions fall into a few
+*pieces* (the leftover segments of the global strings). `centered_check.py` and
+`leftover_pieces.py` show:
+
+* **Every leftover piece is a centred step-2 string.** A piece of length L has ranks
+  −(L − 1), −(L − 3), …, L − 1 modulo m, the weights of an sl₂ string of length L. This holds
+  for *every* n tested, not only n ≡ 4 (mod 5) or n ≡ 5 (mod 7): mod 5 at n = 4, …, 44 and
+  20, 21, 22, 23, 30, 31; mod 7 at n = 5, …, 40 and 20, 21, 22, 23.
+* **Lengths L and m − L occur equally often exactly in the Dyson classes.** For n = 5k + 4
+  and 7k + 5 the counts balance in every case tested (also n = 49, 54, 59 for mod 5). For the
+  other n they do not.
+
+Because a centred piece's residues depend only on its length, the leftover set is
+equidistributed if and only if the counts of lengths L and m − L agree. So for this pipeline,
+Dyson's theorem on the leftovers is *equivalent* to this balance of string lengths, and any
+pairing of a length-L piece with a length-(m − L) piece (their union is one full step-2 cycle
+of residues) gives a rank cycle there.
+
+The numbers are small. Mod 5: 2, 4, 2, 4, 4, 6 pieces at n = 19, …, 44, then 8, 12, 14 at
+n = 49, 54, 59. Mod 7: 4, 6, 6, 14, 20 pieces at n = 12, …, 40. In every case up to n = 44
+(mod 5), pairing the length-1 pieces with the length-4 pieces in order of Durfee size reproduces
+the top cycle and gives one further 5-cycle per carry (for example (8, 8, 8) with a length-4
+piece of Durfee size 4 at n = 24).
+
+**What this does and does not give.** It is not a solution. The balance of lengths is proved
+here only through Dyson's theorem, and a pairing "in order of Durfee size" is a global choice,
+not a natural local rule. What it does give is a sharp target: a natural, provable rule that
+pairs centred leftover strings of complementary lengths, presumably by carrying pieces between
+Durfee sizes as the series S_d of section 15 suggest. The top cycles of section 17 are the
+first case (length-4 pieces at Durfee size 1 with length-1 pieces at Durfee size 2 or 3), and
+they are proved in Lean.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
