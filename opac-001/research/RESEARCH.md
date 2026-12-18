@@ -975,6 +975,43 @@ P\*\* survivors was not checked beyond the cases in section 17.
 cycle take 10 of them. The analogous families for mod 7, and for the other leftover pieces of
 section 18 (lengths 2 and 3), are the next targets.
 
+## 20. Family (b): Durfee size 5 to 6, proved in Lean (round 14, continued)
+
+Proposed by ChatGPT (via Simon) from the n = 44 leftovers of section 17, and labelled there as
+conjectured: for t ≥ 0 and n = 44 + 30t,
+
+* P0: d = 5, a = (2, 1, 10t, 1, 2), b = (1, 0, 0, 0, 0), rank 5 + 10t ≡ 0;
+* R(a0, b0): d = 6, a = (a0, 1, 0, 0, 0, 5t), b = (b0, 0, 1, 0, 0, 0), a0 + b0 = 3, rank
+  a0 − b0 + 5t; residues 1, 2, 3, 4 for (a0, b0) = (2, 1), (0, 3), (3, 0), (1, 2).
+
+**Exact check (`familyb_check.py`):** t = 0, …, 39 (n = 44, …, 1214). All members are fixed by
+`starPerm`, the ranks are right, and the cycle is disjoint from the top cycle and every carry
+cycle of section 19. 0 failures.
+
+**Lean (`CarryFiveB.lean`), for every t.** Fixedness by `starPerm`:
+
+* P0: doubling pair (2, 4) with M = 3, e = (1, 1, 1); tripling pair (1, 3) with M = 3,
+  e = (0, 2, 0); neither is cycled. The reordered scan gives (E, F) = (0, 5), and F = 5 is not
+  in a complete block of E + F = 5.
+* R: doubling pairs (2, 4) and (3, 6) with M = 1, e = (0, 1, 0) and M = 1, e = (0, 0, 0); no
+  tripling pair at Durfee size 6; the reordered scan (factor order 0, 4, 1, 3, 2, 5) gives
+  E + F = 3.
+
+Disjointness from the carry cycles uses their shape (Durfee size ≤ 4, or Durfee size 5 with no
+column of height 5); P0 has two columns of height 5.
+
+`Combine.lean` adds a general tool: `RankPerm5` packages a rank-raising permutation of order 5
+with its domain, and `addCycle` adds any disjoint explicit 5-cycle with ranks 0, …, 4.
+`fullB5 k` is the whole rule so far.
+
+**Why these families work: inert multiplicities.** In both families the parameters enter only as
+multiples of 5 added to arm counts at indices that the rule reads only modulo 5: upper indices of
+Glaisher pairs (where only s mod 5 enters M) and unpaired indices (where only r = s − base(s) and
+c = a − base(s) enter the crystal). Adding 5 to such an arm count changes neither the block test,
+nor M and e, nor the crystal data. A general Lean lemma of this form would turn every leftover
+cycle found at small n into an infinite family, provided the sizes of the five members grow
+together. This is the next structural target.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.

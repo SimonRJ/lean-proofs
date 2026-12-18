@@ -118,6 +118,13 @@ import OPAC001
 #print axioms OPAC001.fullPermC_pow
 #print axioms OPAC001.fullDomainC_iff
 #print axioms OPAC001.fullC_five_equidistributed
+#print axioms OPAC001.RankPerm5.equidistributed
+#print axioms OPAC001.RankPerm5.addCycle
+#print axioms OPAC001.bP0_fixed
+#print axioms OPAC001.bR_fixed
+#print axioms OPAC001.cycB_disj
+#print axioms OPAC001.fullB5_equidistributed
+#print axioms OPAC001.fullB5_pow
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -166,6 +173,9 @@ import OPAC001
 #check @OPAC001.carryPerm
 #check @OPAC001.fullPermC
 #check @OPAC001.fullC_five_equidistributed
+#check @OPAC001.RankPerm5.addCycle
+#check @OPAC001.fullB5
+#check @OPAC001.fullB5_equidistributed
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/

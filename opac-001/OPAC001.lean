@@ -16,3 +16,5 @@ import OPAC001.GlaisherStarSeven
 import OPAC001.TopCycleFive
 import OPAC001.TopCycleSeven
 import OPAC001.CarryFive
+import OPAC001.Combine
+import OPAC001.CarryFiveB

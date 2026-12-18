@@ -113,6 +113,13 @@
 'OPAC001.fullPermC_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.fullDomainC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.fullC_five_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPerm5.equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPerm5.addCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.bP0_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.bR_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.cycB_disj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullB5_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullB5_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -188,4 +195,9 @@ OPAC001.full_seven_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
 OPAC001.carryPerm : (k : ℕ) → Equiv.Perm (5 * k + 4).Partition
 OPAC001.fullPermC : (k : ℕ) → Equiv.Perm (5 * k + 4).Partition
 OPAC001.fullC_five_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+@OPAC001.RankPerm5.addCycle : {n : ℕ} →
+  (R : OPAC001.RankPerm5 n) → (C : OPAC001.RankPerm5.Cyc5 n) → (∀ p ∈ C.L, ¬R.dom p) → OPAC001.RankPerm5 n
+OPAC001.fullB5 : (k : ℕ) → OPAC001.RankPerm5 (5 * k + 4)
+OPAC001.fullB5_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
