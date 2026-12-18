@@ -103,6 +103,16 @@
 'OPAC001.fullPerm7_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.fullDomain7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.full_seven_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.csrc_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.c4_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.c5_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_carryPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.cycL_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.not_full5_of_cd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_fullPermC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullPermC_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullDomainC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullC_five_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -174,4 +184,8 @@ OPAC001.full_five_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
 OPAC001.fullPerm7 : (k : ℕ) → Equiv.Perm (7 * k + 5).Partition
 OPAC001.full_seven_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.carryPerm : (k : ℕ) → Equiv.Perm (5 * k + 4).Partition
+OPAC001.fullPermC : (k : ℕ) → Equiv.Perm (5 * k + 4).Partition
+OPAC001.fullC_five_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card

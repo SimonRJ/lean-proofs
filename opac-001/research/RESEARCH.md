@@ -925,6 +925,56 @@ Durfee sizes as the series S_d of section 15 suggest. The top cycles of section 
 first case (length-4 pieces at Durfee size 1 with length-1 pieces at Durfee size 2 or 3), and
 they are proved in Lean.
 
+## 19. A family of carry cycles, proved in Lean (round 14)
+
+An outside write-up (pasted into the session by Simon) proposed a two-parameter family of cycles
+between Durfee sizes for m = 5. Some symbols were lost in the paste; the construction was
+reconstructed from it and from the leftover data of sections 17 and 18:
+
+* **Source:** Durfee size 3, arm data (0, 5A, 5B), no legs, with B ≥ 1 and 2A + 3B = k − 1
+  (so the size is 9 + 10A + 15B = 5k + 4). Rank 5A + 5B ≡ 0.
+* **Destination for A = 2h:** Durfee size 4, arm data (0, a₁, 5(B − 1), a₃), leg data
+  (0, b₁, 0, b₃), with (a₁, b₁, a₃, b₃) = (1, 1, 1 + 5h, 0), (0, 2, 5h, 1), (2, 0, 1 + 5h, 0),
+  (0, 2, 1 + 5h, 0): ranks 1, 2, 3, 4 modulo 5.
+* **Destination for A = 2h + 1:** Durfee size 5, arm data (a₀, a₁, 5(B − 1), 1 + 5h, 0), leg data
+  (b₀, b₁, 0, 0, 0), with (a₀, b₀, a₁, b₁) = (2, 1, 0, 1), (0, 3, 0, 1), (2, 1, 1, 0), (1, 2, 0, 1).
+
+Examples: (8, 8, 8) at n = 24, (13, 13, 8) at n = 34, (18, 18, 8) at n = 44, each with the
+length-4 piece listed in section 17. The number of cycles for n = 5k + 4 is the number of B ≥ 1
+with 3B ≤ k − 1 and k − 1 − 3B even, about k/6.
+
+**Exact check (`carry_check.py`).** 1180 cycles, every n = 9, …, 604 with n ≡ 4 (mod 5): sizes,
+ranks 0, 1, 2, 3, 4 in cycle order, every member fixed by `starPerm`, disjoint from the top cycle
+and from each other. 0 failures.
+
+**Lean (`CarryFive.lean`), for every k and every admissible B.** Fixedness by `starPerm` is proved
+symbolically from the Durfee data, with one criterion (`not_sd5_of`) for Durfee sizes up to 5:
+
+* no chain lies in a complete block (the parameters enter only through multiples of 5 at the
+  upper indices 2 and 3, the "inert multiplicities" of the write-up);
+* the doubling pair (2, 4) and the tripling pair (1, 3) have U-coordinates that the
+  kernel-checked tables do not cycle: M = 4, e = (1, a₁, a₃ − 5h) and M = 0, e = (0, 0, 0) at
+  Durfee size 4; M = 3, e = (1, a₁, 1) and M = 3, e = (0, a₀, 0) at Durfee size 5;
+* the crystal rule does not fire: at Durfee size 4 the leftover strings are short; at Durfee
+  size 5 the reordered scan (factor order 4, 1, 3, 0, 2) is computed exactly and gives
+  E + F = 3 < 4.
+
+The members of a cycle are distinct (different numbers of parts), `B` is recovered from any member
+(`ckey`), so different cycles are disjoint, and no member has the top-cycle shape. `carryPerm k`
+is the product of the cycles, and `fullPermC k = starPerm, then the top cycle, then carryPerm` is a
+permutation of order 5 that raises the rank by 1 modulo 5 on everything it moves
+(`fullC_five_equidistributed`).
+
+**What the write-up claimed that is not used here.** Its eligibility argument went through the
+bucket-pairing stage P\*\* (Python only). The Lean theorem does not need P\*\*: it only needs the
+members to be fixed by `starPerm`, which is proved directly. Its claim that these are exactly the
+P\*\* survivors was not checked beyond the cases in section 17.
+
+**Size of the step.** About k/6 cycles (5k/6 partitions) per n, against the much larger set that
+`starPerm` leaves. At n = 44, `starPerm` leaves 175 partitions; the top cycle and the one carry
+cycle take 10 of them. The analogous families for mod 7, and for the other leftover pieces of
+section 18 (lengths 2 and 3), are the next targets.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
