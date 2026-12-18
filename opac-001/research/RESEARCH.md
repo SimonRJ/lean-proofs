@@ -722,6 +722,73 @@ For comparison (`config_cov.py`), at n = 44 (mod 5):
 | + tripling | 490 |
 | + complementary pairing (Python only) | 305 |
 
+## 15. String pairing across Glaisher groups; the first carries between Durfee sizes (round 12)
+
+**Stage G* (`glaisher_star.py`).** Zero-sum groups are not needed. Every admissible pair
+(i, c·i) defines a group of families for *any* M. Each member's two-factor pair box
+B(r_i) ⊗ B(r) splits into sl2 strings. The rule then cycles:
+
+- strings of length ≡ 0 mod m;
+- pairs of strings with complementary lengths mod m, matched in canonical order across the
+  members.
+
+These are cycled on the U-coordinate, with S′ fixed. In a two-factor box each string length
+occurs once, so the pairing is nearly forced.
+
+Pairs are taken in order: doubling, then tripling. They use disjoint coordinates, so the
+selection is the same for every member. Elements left unpaired at every level go to the
+crystal stage on S′ ⊗ W₁ ⊗ W₂ ⊗ …, with factor order "other coordinates, then the pairs".
+This is a subcrystal because every Wₗ is a union of pair-box strings.
+
+**Stage P*.** The leftover pieces of these global strings are paired by complementary length
+across the whole super-group (all member tuples with the same S′ and the same M values). On
+every partition, the script checks that the map is a bijection of order m that raises the rank
+by 1.
+
+| n (mod 5) | 24 | 34 | 44 | 54 | 64 |
+| --- | --- | --- | --- | --- | --- |
+| Lean `glaisherPerm` | 3.17% | 0.85% | 0.65% | 0.32% | 0.24% |
+| block + G* + crystal | 1.27% | 0.49% | 0.23% | 0.12% | 0.08% |
+| + P* | 1.27% | 0.41% | **0.15%** | **0.07%** | **0.04%** |
+
+| n (mod 7) | 26 | 33 | 40 | 47 |
+| --- | --- | --- | --- | --- |
+| Lean `glaisherPerm` | 16.1% | 10.9% | 7.4% | 4.1% |
+| block + G* + crystal | 6.0% | 2.6% | 1.5% | 1.0% |
+| + P* | 3.2% | **1.3%** | **0.77%** | **0.44%** |
+
+Partitions left, against the cross-Durfee floor:
+
+| | mod 5, n = 44 | mod 5, n = 54 | mod 7, n = 33 | mod 7, n = 40 |
+| --- | --- | --- | --- | --- |
+| left | 115 | 285 | 133 | 287 |
+| floor | 15 | 20 | 21 | 42 |
+
+What is left in each Durfee size needs moves that change S′ or the complete blocks t
+(stage 3b).
+
+**The first carries between Durfee sizes are natural.** For mod 5 and n = 5k + 4:
+
+- Ê₃ = x/((1−x²)(1−x³)), and its atoms are partitions of k − 1 into 2s and 3s (complete
+  blocks of parts 2 and 3).
+- S₂ = −x/(1−x²) is one negative atom (the four top hooks) for odd k. It cancels the Ê₃ atom
+  with t₃ = 0. That atom is the partition ((n−3)/2, (n−3)/2, 3), which is exactly the
+  observed partner: [3,3,3] at 9, [8,8,3] at 19, [13,13,3] at 29.
+- For even k the partner is (n/2, n/2), the Ê₂ atom.
+- S₃ = x⁴/((1−x²)(1−x³)) → S₄ = x⁶/((1−x³)(1−x⁴)) is the identity
+  p_{2,3}(N) = p_{3,4}(N) + p_{3,4}(N−2). A bijection for it is Glaisher doubling on the
+  complete blocks: pair up the blocks of part 2 into blocks of part 4.
+- S₄ → S₅ adds one more block insertion. From d = 5 on, an α-carry
+  α x⁹(1−x)/((1−x³)(1−x⁴)(1−x⁵)) appears. So between Durfee sizes, too, the moves for
+  d ≤ 4 are Glaisher moves, now on the complete blocks.
+
+For mod 7 the first carries are S₁ = −β/(1−x), S₂ = −x(1+β)/(1−x²) and
+S₃ = −x²(1+β)/(1−x³) (`carries7b.py`).
+
+**A negative test (`bailey_finite.py`).** The finite Bailey-type sums
+Σ_{d≤N} q^{d²}/((zq)_d (q/z)_d (q)_{N−d}) are not equidistributed (N = 2 already fails at
+n = 4). So they give no refinement.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
