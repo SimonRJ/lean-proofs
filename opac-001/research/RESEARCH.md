@@ -1,6 +1,6 @@
 # OPAC-001 research log
 
-18 December 2026 (six rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records a computer-verified conjecture. Section 5 gives an explicit natural rule that covers most partitions.
+18 December 2026 (seven rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records a computer-verified conjecture. Section 5 gives an explicit natural rule that covers most partitions.
 
 Everything in this file is computer evidence, not proof. The one result here that is proved in Lean is marked as such. Scripts are in this folder. The C program and the Python scripts need only a C compiler, NumPy, SciPy, NetworkX and OR-Tools.
 
@@ -358,6 +358,45 @@ carry acquires α-terms with period-3 structure, for example
 **Consequence for the plan.** Natural within-Durfee rules must reduce each Durfee size to its
 tiny residual. That is the main missing piece. Only then do the Durfee transitions matter,
 and for d ≤ 4 their structure is already explicit.
+
+## 8. Crystal strings are optimal inside each family (round 7)
+
+Inside a family (Durfee size d and all multiplicities sᵢ fixed), the rank contribution of
+the coordinates (a₁, …, a_d) is exactly the weight of the sl₂ tensor product
+V_{s₁} ⊗ ⋯ ⊗ V_{s_d}, where V_s is the string of weights −s, −s+2, …, s. A family-preserving
+rule can cycle at most m·min_r N_r of a family whose residue counts are N_r
+(`family_residual.py`).
+
+**Fact.** Take any string of length L and cut it into blocks of m consecutive elements. The
+r = L mod m leftover elements always have residues {−(r−1), …, r−1}, wherever the blocks are
+placed. Leftovers of lengths r and m − r therefore combine into a complete residue system.
+
+**Rule (crystal strings).** Decompose each family into irreducible sl₂ strings (the
+Clebsch–Gordan decomposition, realised canonically by crystal operators that move one part
+between leg and arm). Rotate along each string within blocks of m. Then pair leftovers of
+complementary lengths.
+
+**Result (`crystal_strings.py`, exact).** This rule leaves exactly the family optimum in every
+case tested, for both moduli: mod 5 for n ≤ 49 and mod 7 for n ≤ 40. The same holds when the
+crystal step is applied only to the block rule's leftover boxes. That keeps the Lean-proven
+block rule as stage 1.
+
+| n (mod 5) | 24 | 34 | 44 | 49 |
+| --- | --- | --- | --- | --- |
+| block rule fixes | 355 | 1,860 | 7,520 | 14,805 |
+| block rule + crystal strings + pairing | 160 | 605 | 1,950 | 3,365 |
+| family optimum | 160 | 605 | 1,950 | 3,365 |
+
+| n (mod 7) | 26 | 33 | 40 |
+| --- | --- | --- | --- |
+| block rule fixes | 1,036 | 3,584 | 10,822 |
+| crystal strings + pairing | 518 | 1,449 | 3,787 |
+| family optimum | 518 | 1,449 | 3,787 |
+
+After this stage, what remains are leftover "atoms" of residue type {0}, {±1}, {0, ±2} and
+the complement types. They have to be matched across families of the same Durfee size, and
+finally the handful of partitions counted in section 7 must change Durfee size. Neither the
+optimality of the crystal stage for all n nor its Lean formalisation is done yet.
 
 ## Suggested next steps
 
