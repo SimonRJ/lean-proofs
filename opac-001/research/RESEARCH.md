@@ -1,6 +1,6 @@
 # OPAC-001 research log
 
-18 December 2026 (four rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records a computer-verified conjecture. Section 5 gives an explicit natural rule that covers most partitions.
+18 December 2026 (five rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records a computer-verified conjecture. Section 5 gives an explicit natural rule that covers most partitions.
 
 Everything in this file is computer evidence, not proof. The one result here that is proved in Lean is marked as such. Scripts are in this folder. The C program and the Python scripts need only a C compiler, NumPy, SciPy, NetworkX and OR-Tools.
 
@@ -252,9 +252,49 @@ bijective proof is missing.
 operator whose maximal chains all have length divisible by 5. This works with A-moves from
 the highest row (up to n = 19). Adding conjugation symmetry makes it infeasible at n = 14.
 
+## 6. The exact remaining gap (round 5)
+
+Everything outside the Durfee block rule's domain comes down to one identity, computed in
+`core_identity.py`. For d ≥ 1, let w_d(x) be defined by
+
+  q⁴ · w_d(q⁵) = (exponent ≡ 4 mod 5 part of) q^{d²} ∏_{i ≤ d} (1 + α qⁱ − α q²ⁱ − q³ⁱ),
+
+where α = ζ + ζ⁻¹ and α² = 1 − α. Then:
+
+**Core identity.** Σ_{d ≥ 1} w_d(x) / (x; x)_d = 0. Checked coefficient by coefficient
+through x⁶⁰, which covers every 5k + 4 ≤ 304.
+
+The first few polynomials:
+
+- w₁ = −1;
+- w₂ = 1 − x;
+- w₃ = x − x²;
+- w₄ = −x⁴ + x⁵ + x⁶ − x⁷;
+- from w₅ on, coefficients involve α.
+
+Combinatorially, the coefficient of x^k in w_d is the sum of ζ^rank over *reduced*
+partitions (every part multiplicity sᵢ ≤ 3 in the Durfee pieces) with Durfee size d and size
+5k + 4. The factor 1/(x; x)_d counts the inert part τ, a partition with parts ≤ d. So the
+identity is precisely the statement that the leftovers are rank-equidistributed.
+
+What a full answer to OPAC-001 now needs is a **sign-reversing involution, or a bijection,
+proving the core identity**. Combined with the Lean-proven block rule, that gives an
+explicit rank 5-cycle on all partitions of 5k + 4. Even with the involution principle, which
+gives explicit but not especially natural bijections, this would be the first combinatorial
+proof of Dyson's rank conjecture. A 2022 *Electronic Journal of Combinatorics* paper still
+describes such a proof as elusive.
+
+The most promising known tools are:
+
+- the bijective proofs of the Rogers–Ramanujan identities, especially Boulet–Pak's proof
+  via symmetries of a generalised Dyson rank on iterated Durfee squares;
+- Ramanujan's lost-notebook form of R(ζ₅, q), whose φ and ψ terms are Rogers–Ramanujan-type
+  sums. The golden ratio that appears in w_d is the same golden ratio that appears there.
+
 ## Suggested next steps
 
-1. Combine the Durfee block rule (section 5) with a natural matching of its leftovers. The leftovers are a vanishing fraction, and section 5 describes their structure exactly.
-2. Find a canonical rule for single-cell strings (section 4). Promising handles: A-moves from the highest removable row, the near-canonical choice of B-moves, conjugation symmetry, and agreement with the hook-block rule of section 2. Then look for a pattern that is stable across n.
-3. Study the leftover set from section 2 recursively. Check whether it is in bijection with a known family, such as one defined by a smaller instance.
-4. If a candidate rule appears, test it far beyond n = 40 before attempting any Lean proof. A Lean proof for all n would then need its own combinatorial argument, since nothing in this project proves Dyson's theorem.
+1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
+2. Combine the Durfee block rule (section 5) with a natural matching of its leftovers. The leftovers are a vanishing fraction, and section 5 describes their structure exactly.
+3. Find a canonical rule for single-cell strings (section 4). Promising handles: A-moves from the highest removable row, the near-canonical choice of B-moves, conjugation symmetry, and agreement with the hook-block rule of section 2. Then look for a pattern that is stable across n.
+4. Study the leftover set from section 2 recursively. Check whether it is in bijection with a known family, such as one defined by a smaller instance.
+5. If a candidate rule appears, test it far beyond n = 40 before attempting any Lean proof. A Lean proof for all n would then need its own combinatorial argument, since nothing in this project proves Dyson's theorem.
