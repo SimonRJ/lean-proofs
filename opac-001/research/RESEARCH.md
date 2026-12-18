@@ -512,6 +512,71 @@ proves mod 5 from Hecke–Rogers double sums. One of them is
 (zq)∞(z⁻¹q)∞(q)∞ R(z;q²) = Σ_{n≥0} Σ_{|j|≤n} (−1)ʲ zʲ q^{n(3n+1)/2 − j²} (1 − q^{2n+1}).
 Garvan reports that the same method falls one equation short for mod 7.
 
+## 11. The Durfee-size carries, and where stage 3 really happens (round 9)
+
+These are exact generating-function computations (sympy, integer arithmetic). They are
+evidence, not proofs.
+
+**Carries (`carries*.py`).** Let S_d = Σ_{j≤d} w_j(x)/(x;x)_j be the partial sums of the core
+identity. S_d is the value at ζ of all partitions of 5k+4 with Durfee size ≤ d.
+
+- *Denominator:* S_d · (x^{⌊d/2⌋+1}; x)_{⌈d/2⌉} is a polynomial for every d ≤ 14 (mod 5),
+  e.g. S_3 = x⁴/((1−x²)(1−x³)), S_4 = x⁶/((1−x³)(1−x⁴)), S_5 = x⁸/((1−x⁴)(1−x⁵)) +
+  α x⁹(1−x)/((1−x³)(1−x⁴)(1−x⁵)).
+- *Mod 7:* the same holds for d ≤ 10.
+- *All residue classes:* it also holds for every residue class of n mod 5, not just n ≡ 4. So
+  it is a structural property of the rank generating function, not a consequence of
+  equidistribution.
+- *Source:* the pattern comes from **w_d being divisible by (x;x)_{⌊d/2⌋}** (checked for
+  d ≤ 11). A pole count makes this plausible: a pole of 1/((ζq)_d(ζ⁻¹q)_d) at a k-th root of
+  unity occurs for about 2/5 of the multiples of k up to d, which is fewer than d/(2k).
+- *Size:* the carries vanish to order about d²/4 in x, more than the trivial d²/5.
+
+**Stage 3 splits in two (`stage3a.py`, `stage3b.py`).** In Durfee size d a partition is
+(t, ν, c):
+
+- t: complete blocks, a partition into parts ≤ d;
+- ν: the leftover r-vector;
+- c: the position in the leftover box.
+
+Two kinds of cross-family move follow:
+
+- *3a, t-independent:* match leftovers of different ν with the same |ν|. What remains per t is
+  the minimal form of a coefficient of w_d. This leaves **8,655** partitions at n = 124.
+- *3b, t-shifts by parts ≤ d/2:* since w_d = (x;x)_{⌊d/2⌋} u_d, the t-parts ≤ d/2 cancel by
+  inclusion–exclusion. What remains lives on t with parts in (d/2, d] and is carried by the
+  small polynomials u_d. This leaves only **155** at n = 124. The best possible within each
+  Durfee size is 90.
+
+Leftover after 3b, mod 5:
+
+| n | 24 | 44 | 64 | 84 | 104 | 124 |
+| --- | --- | --- | --- | --- | --- | --- |
+| after stage 3b | 10 | 15 | 30 | 55 | 95 | 155 |
+
+u_1 = −1, u_2 = 1, u_3 = x and u_4 = −x⁴, so Ê_d = u_d/(x^{⌊d/2⌋+1};x)_{⌈d/2⌉}. For d ≤ 4,
+stage 3b is an explicit natural move. For example, at d = 3 the {0}-atom of family r = 0 at t
+pairs with the {±1,±2}-atom of the |ν| = 5 group at t − e₁, which changes two parts 1 into one
+part 2. Together they form a full 5-cycle, and what is left is counted by partitions into 2s
+and 3s. For d ≥ 5 the coefficients of u_d involve α and stay small: |coefficient| ≤ 4 up to
+d = 11.
+
+**The reduced core identity:** Σ_d u_d(x)/(x^{⌊d/2⌋+1}; x)_{⌈d/2⌉} = 0. A combinatorial proof
+of this identity, with natural matchings realising w_d = (x;x)_{⌊d/2⌋} u_d, would complete
+stages 3 and 4.
+
+**Stage 2b is not canonical (`pairing_ambiguity.py`).** The complementary pairing inside a
+leftover box is forced only when each of the two classes has exactly one string. Forced pairs
+cover:
+
+| | mod 5, n = 54 | mod 7, n = 40 |
+| --- | --- | --- |
+| forced | 410 | 245 |
+| ambiguous | 7,880 | 2,499 |
+
+So a natural rule for stage 2b still needs a principled choice. For that reason it is not yet
+formalised in Lean.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
