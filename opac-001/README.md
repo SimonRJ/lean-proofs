@@ -1,1 +1,53 @@
-# opac-001
+# OPAC-001 · Ranks and cranks: the missing bijections
+
+**Status: open.** This repository does **not** solve OPAC-001. It contains a Lean 4 formal statement of the problem, kernel-checked small cases, one theorem valid for all sizes about how "local" a solution must be, and a research log.
+
+## The problem
+
+[Dennis Stanton's OPAC-001](https://realopacblog.wordpress.com/2019/09/02/rankcrank/) asks for an explicit bijection on the partitions of 5k + 4 that cycles them through the five rank classes modulo 5. It asks for the same with 7k + 5 and modulo 7. Dyson's rank is the largest part minus the number of parts.
+
+Atkin and Swinnerton-Dyer proved in 1954 that the rank classes have equal sizes. Their proof uses q-series, and no natural bijection is known.
+
+## What is proved
+
+The project builds with Lean 4.19.0 and Mathlib v4.19.0.
+
+| Result | Lean name | File |
+| --- | --- | --- |
+| A rank cycle of order m exists on the partitions of n exactly when the m rank classes have equal size | `nonempty_rankCycle_iff` | [Rank.lean](OPAC001/Rank.lean) |
+| A rank cycle on every 5k + 4 (or 7k + 5) exists exactly when Dyson's equidistribution holds | `dysonRank5_iff`, `dysonRank7_iff` | [Rank.lean](OPAC001/Rank.lean) |
+| A verified enumeration of partitions: sound, complete and duplicate-free | `valid_of_mem_gen`, `mem_gen_of_valid`, `nodup_gen` | [Enumerate.lean](OPAC001/Enumerate.lean) |
+| Equal rank classes for 4, 9, 14, 19, 24, 29 (mod 5) and 5, 12, 19, 26 (mod 7), so rank cycles exist there | `dysonRank5_upTo`, `rankCycle5_upTo`, `dysonRank7_upTo`, `rankCycle7_upTo` | [SmallCases.lean](OPAC001/SmallCases.lean) |
+| **Locality bound, for every n:** any map raising the rank by 1 mod m sends 1ⁿ to a partition with at most n − ⌈(m+1)/2⌉ parts. So some partition must move at least 3 cells for mod 5, and 4 cells for mod 7 | `lower_bound_ones`, `lower_bound_ones_five`, `lower_bound_ones_seven` | [Locality.lean](OPAC001/Locality.lean) |
+
+The [axiom audit](audit.txt) shows that every result depends only on `propext`, `Classical.choice` and `Quot.sound`. The project uses no `sorry`, no `native_decide` and no new axioms. The small cases are evaluated by the Lean kernel with `decide +kernel`.
+
+## Why Lean cannot settle OPAC-001 as stated
+
+OPAC-001 asks for a *natural*, *explicit* rule, and Lean has no way to define "natural". `nonempty_rankCycle_iff` makes the gap precise. Once the rank classes are known to be equal, a rank cycle always exists, for example by sorting each class and matching the k-th member to the k-th. A Lean proof of that construction would be correct but would not answer the question.
+
+Dyson's equidistribution theorem itself (`DysonRank5`, `DysonRank7`) is stated but **not** formalised here.
+
+## Research log
+
+[research/RESEARCH.md](research/RESEARCH.md) records the computer experiments. They are evidence, not proofs. The main observations:
+
+- None of 16 natural statistics can be preserved by a rank cycle. These include Durfee square size, the 5-core, BG-rank and the Andrews–Garvan crank.
+- The hook decomposition gives a natural cycle on about two thirds of the partitions for mod 5, and about half for mod 7. The leftovers are where the difficulty sits.
+- Rank shifts with every move at most 3 cells (mod 5) or 4 cells (mod 7) exist for every size tested, up to n = 39 and 40. Genuine rank cycles with the same bound were found up to n = 19. This matches the Lean lower bound exactly.
+
+## Replay
+
+```sh
+lake exe cache get
+lake build
+lake env lean CheckAll.lean
+```
+
+The kernel checks of the larger cases need about 5 GB of memory and a few minutes.
+
+## Provenance
+
+Simon Watts selected the problem and directed the work. The Lean code, experiments and text were prepared with Claude (Anthropic). Independent human review is welcome.
+
+The Lean code is under the MIT licence.

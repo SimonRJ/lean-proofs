@@ -1,0 +1,46 @@
+import OPAC001
+
+/-! Axiom audit: every listed result should depend only on
+`propext`, `Classical.choice` and `Quot.sound`. -/
+
+#print axioms OPAC001.card_fiber_eq_of_perm
+#print axioms OPAC001.exists_perm_of_card_fiber_eq
+#print axioms OPAC001.nonempty_rankCycle_iff
+#print axioms OPAC001.card_rankClass_mul
+#print axioms OPAC001.dysonRank5_iff
+#print axioms OPAC001.dysonRank7_iff
+#print axioms OPAC001.valid_of_mem_gen
+#print axioms OPAC001.mem_gen_of_valid
+#print axioms OPAC001.nodup_gen
+#print axioms OPAC001.card_rankClass_eq
+#print axioms OPAC001.card_partition_eq
+#print axioms OPAC001.card_partition_29
+#print axioms OPAC001.card_partition_26
+#print axioms OPAC001.rankClass5_29
+#print axioms OPAC001.rankClass7_26
+#print axioms OPAC001.dysonRank5_upTo
+#print axioms OPAC001.dysonRank7_upTo
+#print axioms OPAC001.rankCycle5_upTo
+#print axioms OPAC001.rankCycle7_upTo
+#print axioms OPAC001.lower_bound_ones
+#print axioms OPAC001.lower_bound_ones_five
+#print axioms OPAC001.lower_bound_ones_seven
+
+/-! The formal statements, for review. -/
+#check @OPAC001.rank
+#check @OPAC001.RankCycle
+#check @OPAC001.nonempty_rankCycle_iff
+#check @OPAC001.dysonRank5_iff
+#check @OPAC001.rankCycle5_upTo
+#check @OPAC001.rankCycle7_upTo
+#check @OPAC001.lower_bound_ones
+#check @OPAC001.lower_bound_ones_five
+#check @OPAC001.lower_bound_ones_seven
+
+/-! Sanity checks of the rank definition on the five partitions of 4
+(ranks 3, 1, 0, -1, -3, as in Dyson's example). -/
+example : OPAC001.rank (Nat.Partition.ofMultiset {4}) = 3 := by decide
+example : OPAC001.rank (Nat.Partition.ofMultiset {3, 1}) = 1 := by decide
+example : OPAC001.rank (Nat.Partition.ofMultiset {2, 2}) = 0 := by decide
+example : OPAC001.rank (Nat.Partition.ofMultiset {2, 1, 1}) = -1 := by decide
+example : OPAC001.rank (Nat.Partition.ofMultiset {1, 1, 1, 1}) = -3 := by decide

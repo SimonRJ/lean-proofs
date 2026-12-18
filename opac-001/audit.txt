@@ -1,0 +1,36 @@
+'OPAC001.card_fiber_eq_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.exists_perm_of_card_fiber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.nonempty_rankCycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_rankClass_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.dysonRank5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.dysonRank7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.valid_of_mem_gen' depends on axioms: [propext, Quot.sound]
+'OPAC001.mem_gen_of_valid' depends on axioms: [propext, Quot.sound]
+'OPAC001.nodup_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_rankClass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_partition_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_partition_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_partition_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rankClass5_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rankClass7_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.dysonRank5_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.dysonRank7_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rankCycle5_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rankCycle7_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lower_bound_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lower_bound_ones_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lower_bound_ones_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OPAC001.rank : {n : ℕ} → n.Partition → ℤ
+OPAC001.RankCycle : ℕ → ℕ → Type
+OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
+  Nonempty (OPAC001.RankCycle m n) ↔ ∀ (a b : ZMod m), (OPAC001.rankClass m n a).card = (OPAC001.rankClass m n b).card
+OPAC001.dysonRank5_iff : OPAC001.DysonRank5 ↔ ∀ (k : ℕ), Nonempty (OPAC001.RankCycle 5 (5 * k + 4))
+OPAC001.rankCycle5_upTo : ∀ k ≤ 5, Nonempty (OPAC001.RankCycle 5 (5 * k + 4))
+OPAC001.rankCycle7_upTo : ∀ k ≤ 3, Nonempty (OPAC001.RankCycle 7 (7 * k + 5))
+@OPAC001.lower_bound_ones : ∀ {m n : ℕ},
+  2 ≤ m →
+    ∀ (σ : n.Partition → n.Partition),
+      ↑(OPAC001.rank (σ (OPAC001.ones n))) = ↑(OPAC001.rank (OPAC001.ones n)) + 1 →
+        m + 1 ≤ 2 * (n - (σ (OPAC001.ones n)).parts.card)
+@OPAC001.lower_bound_ones_five : ∀ {n : ℕ} (c : OPAC001.RankCycle 5 n), 3 ≤ n - (c.σ (OPAC001.ones n)).parts.card
+@OPAC001.lower_bound_ones_seven : ∀ {n : ℕ} (c : OPAC001.RankCycle 7 n), 4 ≤ n - (c.σ (OPAC001.ones n)).parts.card
