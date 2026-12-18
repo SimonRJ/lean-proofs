@@ -89,6 +89,20 @@
 'OPAC001.star_seven_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.starPerm_five_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.starPerm_seven_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_topPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.topPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.not_star_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_fullPerm5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullPerm5_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullDomain5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.full_five_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_topPerm7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.topPerm7_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.not_sd7_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_fullPerm7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullPerm7_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullDomain7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.full_seven_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -154,4 +168,10 @@ OPAC001.starOrder : OPAC001.DOrder
 OPAC001.star_five_equidistributed : ∀ (n : ℕ) (x y : ZMod 5),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
 OPAC001.star_seven_equidistributed : ∀ (n : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.fullPerm5 : (k : ℕ) → Equiv.Perm (5 * k + 4).Partition
+OPAC001.full_five_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.fullPerm7 : (k : ℕ) → Equiv.Perm (7 * k + 5).Partition
+OPAC001.full_seven_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card

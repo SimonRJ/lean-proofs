@@ -94,6 +94,20 @@ import OPAC001
 #print axioms OPAC001.star_seven_equidistributed
 #print axioms OPAC001.starPerm_five_pow
 #print axioms OPAC001.starPerm_seven_pow
+#print axioms OPAC001.rank_topPerm
+#print axioms OPAC001.topPerm_pow
+#print axioms OPAC001.not_star_of_top
+#print axioms OPAC001.rank_fullPerm5
+#print axioms OPAC001.fullPerm5_pow
+#print axioms OPAC001.fullDomain5_iff
+#print axioms OPAC001.full_five_equidistributed
+#print axioms OPAC001.rank_topPerm7
+#print axioms OPAC001.topPerm7_pow
+#print axioms OPAC001.not_sd7_of_top
+#print axioms OPAC001.rank_fullPerm7
+#print axioms OPAC001.fullPerm7_pow
+#print axioms OPAC001.fullDomain7_iff
+#print axioms OPAC001.full_seven_equidistributed
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -135,6 +149,10 @@ import OPAC001
 #check @OPAC001.StarDomain
 #check @OPAC001.star_five_equidistributed
 #check @OPAC001.star_seven_equidistributed
+#check @OPAC001.fullPerm5
+#check @OPAC001.full_five_equidistributed
+#check @OPAC001.fullPerm7
+#check @OPAC001.full_seven_equidistributed
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/

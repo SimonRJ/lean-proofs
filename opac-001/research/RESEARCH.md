@@ -840,6 +840,57 @@ Share left fixed by the Lean-verified `starPerm` (equal to G* + crystal in secti
 The P* stage (Python only) lowers these further: to 0.15% at n = 44 (mod 5) and to 1.3% at
 n = 33 (mod 7).
 
+## 17. Matching inside buckets, and the first cycles between Durfee sizes (round 13)
+
+**Buckets (Python, `stage3c.py`, `bucket_pair.py`).** The partitions left by `starPerm` are
+grouped into buckets (d, complete blocks T, weight w). Inside a bucket the leftover pieces of the
+global string decomposition are paired by complementary length (P\*\*). This is checked to be a
+bijection of order m that raises the rank by 1. Fixed partitions after P\*\*:
+
+| | n = 24 | n = 34 | n = 44 | n = 54 |
+| --- | --- | --- | --- | --- |
+| mod 5 | 10 | 10 | 15 | 30 |
+
+| | n = 33 | n = 40 | n = 47 |
+| --- | --- | --- | --- |
+| mod 7 | 49 | 70 | 84 |
+
+`pp_floor.py` computes, for each Durfee size, the smallest number of partitions that *any*
+rank-raising matching inside that Durfee size must leave (the imbalance of the rank classes
+inside the Durfee size). For mod 5 the P\*\* leftovers equal this floor for every n = 4, …, 44.
+From n = 49 on they are larger (20 against 15 at n = 49, 30 against 20 at n = 54). Pairing whole
+pieces two at a time is not enough there; `pp_dclass.py` shows that pairing across a whole
+Durfee class does not reach the floor either. Reaching it needs pieces to be cut and recombined.
+
+**What is left at the floor is a carry between Durfee sizes.** For mod 5 the floor at Durfee
+size 1 is always four partitions: the top hooks (n), (n − 1, 1), (n − 2, 1, 1), (n − 3, 1, 1, 1),
+with ranks 3, 1, 4, 2 modulo 5. This is the carry S₂ = −x/(1 − x²) of section 15. The missing
+residue 0 is supplied by one partner, found by searching the fixed partitions of Durfee size 2
+and 3 (`final_residue.py`, `top7_odd.py`, `top7_check.py`):
+
+* mod 5, n = 5k + 4: (n/2, n/2) for n even, ((n − 3)/2, (n − 3)/2, 3) for n odd (rank ≡ 0);
+* mod 7, n = 7k + 5, k = 2q + e: the five hooks (n − j, 1ʲ), j ≤ 4, have ranks 4, 2, 0, 5, 3,
+  and the residues 1 and 6 come from
+  * e = 0: (7q + 3, 7q + 2) and (7q + 2, 7q + 2, 1),
+  * e = 1: (7q + 5, 7q + 5, 1, 1) and (7q + 4, 7q + 4, 2, 1, 1).
+
+All are fixed by `starPerm`; Python checks this for n < 260.
+
+**Lean (`TopCycleFive.lean`, `TopCycleSeven.lean`), for every k.** The partners are given by
+Durfee data, their ranks are computed, and fixedness by `starPerm` is proved symbolically:
+no chain lies in a complete block, the one doubling candidate (Durfee size 2) has a U-coordinate
+that the kernel-checked table does not cycle (two values of M for each modulus, by parity of k),
+and the leftover strings are too short for the crystal rule (`not_crystalAtO_of_small`,
+`not_sd7_of`). The five (seven) partitions are distinct (number of parts and largest part), and
+`List.formPerm` gives the cycle. `fullPerm5 k = starPerm.trans topPerm` is a permutation of the
+partitions of 5k + 4 of order 5 that raises the rank by 1 modulo 5 on everything it moves
+(`full_five_equidistributed`); `fullPerm7` does the same for 7k + 5. These are the first cycles in
+the project that cross Durfee sizes, and they hold for every n in the two residue classes.
+
+**Size of the step.** Five (seven) partitions per n. The aim is the general cross-Durfee rule:
+the carries S_d of section 15 for larger d (which for d ≥ 5 involve the extra term α), together
+with a within-Durfee matching that reaches the floor.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
