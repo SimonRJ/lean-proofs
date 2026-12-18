@@ -398,6 +398,54 @@ the complement types. They have to be matched across families of the same Durfee
 finally the handful of partitions counted in section 7 must change Durfee size. Neither the
 optimality of the crystal stage for all n nor its Lean formalisation is done yet.
 
+## 9. The explicit four-stage picture (round 7, continued)
+
+**Stage 2 as an explicit rule (`crystal_rule.py`).** The crystal stage is implemented as an
+actual map on partitions:
+
+- Kashiwara signature rule on the block rule's leftover boxes, with factors ordered by part
+  size;
+- moves along each string within complete blocks of m;
+- leftovers of complementary lengths paired, with strings ordered by their highest-weight
+  element.
+
+Combined with the block rule, the script checks on every partition that the map is a
+bijection of order m and that it raises rank by 1 mod m. It also checks that the map keeps
+size and Durfee size, and leaves exactly the family optimum.
+
+| n (mod 5) | 24 | 29 | 34 | 39 | 44 |
+| --- | --- | --- | --- | --- | --- |
+| block rule moves | 1,220 | 3,755 | 10,450 | 27,370 | 67,655 |
+| crystal stage moves | 195 | 485 | 1,255 | 2,720 | 5,570 |
+| still fixed | 160 | 325 | 605 | 1,095 | 1,950 (2.6%) |
+
+For mod 7: 518 still fixed at n = 26 and 1,449 at n = 33.
+
+**Stage 3: atoms across families (`atoms.py`).** The fixed partitions are unpaired string
+leftovers ("atoms") of length ρ, with residues {−(ρ−1), …, ρ−1}. For mod 5, pairing ρ with
+5 − ρ across families of the same Durfee size leaves exactly the cross-Durfee residual for
+every n ≤ 44. At n = 49 one extra merge is needed: a length-4 atom with a length-3 atom
+gives a full cycle plus {±2}. Mod 7 needs further combination types: simple pairing leaves
+21 instead of 14 at n = 19, and 56 instead of 42 at n = 40.
+
+**What stage 3 needs.** A family's leftover atoms are the minimal positive form of its
+weight Π cᵢ ∈ ℤ[α]. A family and its *negation* have complementary atoms, so a
+**sign-reversing involution on families** pairs atoms naturally. The handover's rules D, E
+and G are exactly such involutions, but they cover few families:
+
+- complementing one index i ≡ 0 (mod 5), compensated by t₁;
+- complementing three indices with total size change divisible by m.
+
+A systematic sign-reversing involution on families within each Durfee size, together with
+the golden-ratio merges forced by α² = 1 − α, is the precise remaining task for stage 3.
+
+**Stage 4** is the cross-Durfee residual of section 7: 15 partitions at n = 49 (mod 5), with
+explicit carries for d ≤ 4.
+
+**Honest caveat.** Stage 3 and stage 4 must balance *for a combinatorial reason*. Matching
+atoms greedily would only be correct because of the Atkin–Swinnerton-Dyer theorem, which
+the handover rightly rules out as a solution.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
