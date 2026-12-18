@@ -39,6 +39,8 @@ import OPAC001
 #print axioms OPAC001.card_fixedLarge_mul
 #print axioms OPAC001.card_fixed_le
 #print axioms OPAC001.fixed_density_zero
+#print axioms OPAC001.two_mul_sub_bijective
+#print axioms OPAC001.complement_bijective
 #print axioms OPAC001.stringCert_5_14
 #print axioms OPAC001.stringCert_7_12
 
@@ -62,6 +64,7 @@ import OPAC001
 #check @OPAC001.card_fixed_le
 #check @OPAC001.PartitionRatioLimit
 #check @OPAC001.fixed_density_zero
+#check @OPAC001.complement_bijective
 #check @OPAC001.stringCert_5_14
 
 /-! Sanity checks of the rank definition on the five partitions of 4

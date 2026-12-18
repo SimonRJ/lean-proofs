@@ -34,6 +34,8 @@
 'OPAC001.card_fixedLarge_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.card_fixed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.fixed_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.two_mul_sub_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.complement_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.stringCert_5_14' depends on axioms: [propext, Quot.sound]
 'OPAC001.stringCert_7_12' depends on axioms: [propext, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
@@ -70,4 +72,6 @@ OPAC001.PartitionRatioLimit : Prop
   0 < m →
     OPAC001.PartitionRatioLimit →
       Filter.Tendsto (fun n => ↑(OPAC001.fixedSet m n).card / ↑(OPAC001.pnum n)) Filter.atTop (nhds 0)
+@OPAC001.complement_bijective : ∀ {m : ℕ},
+  Odd m → ∀ (s : ℕ), Function.Bijective fun u => if ↑u ≤ s then 2 * ↑↑↑u - ↑s else 2 * (↑↑↑u - ↑s - 1) - (↑↑m - 2 - ↑s)
 OPAC001.stringCert_5_14 : OPAC001.IsStringCert 5 14 OPAC001.cert_5_14

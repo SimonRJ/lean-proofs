@@ -1,6 +1,6 @@
 # OPAC-001 research log
 
-18 December 2026 (five rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records a computer-verified conjecture. Section 5 gives an explicit natural rule that covers most partitions.
+18 December 2026 (six rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records a computer-verified conjecture. Section 5 gives an explicit natural rule that covers most partitions.
 
 Everything in this file is computer evidence, not proof. The one result here that is proved in Lean is marked as such. Scripts are in this folder. The C program and the Python scripts need only a C compiler, NumPy, SciPy, NetworkX and OR-Tools.
 
@@ -290,6 +290,74 @@ The most promising known tools are:
   via symmetries of a generalised Dyson rank on iterated Durfee squares;
 - Ramanujan's lost-notebook form of R(ζ₅, q), whose φ and ψ terms are Rogers–Ramanujan-type
   sums. The golden ratio that appears in w_d is the same golden ratio that appears there.
+
+## 7. Handover round: checks, the cross-Durfee residual and where the bulk lies
+
+This round continues from Simon's consolidated handover. That document records further
+constructions from a separate conversation, labelled A–G.
+
+**Handover results checked.**
+
+| item | status after this round |
+| --- | --- |
+| A (cyclotomic factorisation P_m) | consistent with `golden.py` (m = 5) |
+| B (complementary chains s ↔ m−2−s cover every residue once) | **proved in Lean** (`OPAC001/Complement.lean`) |
+| D (single-chain rule, i = m, compensated by t₁) | correct on actual partitions (`handover_rules.py`) |
+| E (three-chain rule, 1 + 2 = 3) | correct on actual partitions |
+| F, G (additive chains, arbitrary complements) | balance only; no global rule built |
+
+For D and E, the script checks that the combined map (block rule, then D, then E) is a
+bijection of order m, raises rank by 1 mod m, and preserves size and Durfee size.
+
+Exact extra coverage of D and E on top of the block rule:
+
+| n (mod 5) | 29 | 34 | 39 | 44 |
+| --- | --- | --- | --- | --- |
+| fixed by block rule | 810 | 1,860 | 3,815 | 7,520 |
+| moved by D | 0 | 0 | 75 | 770 |
+| moved by E | 40 | 60 | 140 | 160 |
+| still fixed | 770 (16.9%) | 1,800 (14.6%) | 3,600 (11.5%) | 6,590 (8.8%) |
+
+For mod 7, D and E move nothing up to n = 33.
+
+**The irreducible cross-Durfee residual is tiny (`durfee_residual.py`).** Let N_d(r) be the
+number of partitions of n with Durfee size d and rank ≡ r. A cycle that keeps d fixed can use
+at most m·min_r N_d(r) of them. The rest, Σ_d Σ_r (N_d(r) − min_r N_d(r)), *must* change Durfee
+size. Exactly:
+
+| n (mod 5) | 4 | 9 | 24 | 49 | 104 | 124 |
+| --- | --- | --- | --- | --- | --- | --- |
+| must change Durfee size | 5 | 5 | 10 | 15 | 60 | 90 |
+
+For mod 7: 7, 14, 21, 21, 42, … and 511 at n = 124, out of 2.8 × 10⁹. So inside each Durfee
+size the rank is equidistributed apart from a handful of partitions. **The bulk of the
+remaining work is therefore within a Durfee size, not in Durfee transitions.** At n = 44, for
+example, 6,590 partitions remain fixed after D and E, but only 15 must change Durfee size.
+
+**Per-Durfee defects have closed forms for d ≤ 4 (`durfee_defects.py`, `carry.py`).** Let
+Ê_d(x) = Σ_k E_d(5k+4) x^k, where E_d(n) = Σ_{Durfee d} ζ^rank. Then Ê_d = w_d(x)/(x;x)_d,
+and:
+
+- Ê₁ = −1/(1−x), the hooks: one missing rank-0 partner for every n;
+- Ê₂ = 1/(1−x²), a single surplus rank-0 partition when n ≡ 4 mod 10, namely (n/2, n/2);
+- Ê₃ = x/((1−x²)(1−x³));
+- Ê₄ = −x⁴/((1−x³)(1−x⁴)).
+
+The partial sums are single "carries":
+
+- S₂ = −x/(1−x²);
+- S₃ = x⁴/((1−x²)(1−x³));
+- S₄ = x⁶/((1−x³)(1−x⁴)).
+
+So the unbalanced material passed from Durfee size d to d + 1 is counted by partitions into
+parts {d−1, d}. This suggests explicit Durfee transitions for small d: for example, the four
+top hooks with (n/2, n/2) when n ≡ 4 mod 10, or with (3,3,3) at n = 9. From d = 5 on, the
+carry acquires α-terms with period-3 structure, for example
+(1−x⁴)(1−x⁵)S₅ = x⁸ + αx⁹(1−x)/(1−x³). So the clean carry pattern stops at the modulus.
+
+**Consequence for the plan.** Natural within-Durfee rules must reduce each Durfee size to its
+tiny residual. That is the main missing piece. Only then do the Durfee transitions matter,
+and for d ≤ 4 their structure is already explicit.
 
 ## Suggested next steps
 
