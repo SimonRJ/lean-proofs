@@ -30,6 +30,10 @@
 'OPAC001.blockPerm_of_not' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.blockDomain_blockPerm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.blockDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_few_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_fixedLarge_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_fixed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fixed_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.stringCert_5_14' depends on axioms: [propext, Quot.sound]
 'OPAC001.stringCert_7_12' depends on axioms: [propext, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
@@ -56,4 +60,14 @@ OPAC001.blockPerm_pow : ∀ (m n : ℕ) (hm : 0 < m), OPAC001.blockPerm m n hm ^
   ¬OPAC001.BlockDomain m p → (OPAC001.blockPerm m n hm) p = p
 @OPAC001.blockDomain_equidistributed : ∀ {m : ℕ},
   Odd m → ∀ (n : ℕ) (a b : ZMod m), {p | ↑(OPAC001.rank ↑p) = a}.card = {p | ↑(OPAC001.rank ↑p) = b}.card
+@OPAC001.card_fixed_le : ∀ {m n K : ℕ},
+  0 < m →
+    1 ≤ n →
+      m * K ≤ n →
+        (K + 1) * (OPAC001.fixedSet m n).card ≤ OPAC001.pnum n + (K + 1) * (OPAC001.pnum n - OPAC001.pnum (n - m * K))
+OPAC001.PartitionRatioLimit : Prop
+@OPAC001.fixed_density_zero : ∀ {m : ℕ},
+  0 < m →
+    OPAC001.PartitionRatioLimit →
+      Filter.Tendsto (fun n => ↑(OPAC001.fixedSet m n).card / ↑(OPAC001.pnum n)) Filter.atTop (nhds 0)
 OPAC001.stringCert_5_14 : OPAC001.IsStringCert 5 14 OPAC001.cert_5_14

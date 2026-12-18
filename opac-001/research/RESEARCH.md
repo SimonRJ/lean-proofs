@@ -210,7 +210,7 @@ enumeration for n ≤ 39.
 
 For mod 7: 0.71% at n = 306 and 0.29% at n = 404.
 
-*Theorem (density one; elementary proof, not yet in Lean).* The share of partitions of n
+*Theorem (density one; formalised in `OPAC001/Density.lean` as `card_fixed_le` and `fixed_density_zero`; the Hardy–Ramanujan limit enters as the explicit hypothesis `PartitionRatioLimit`).* The share of partitions of n
 left unmoved by the rule tends to 0.
 
 *Proof.* Use the chain for part size 1. Here s₁ = a₁ + b₁, and b₁ ≥ m₁(λ) − 1, where m₁ is

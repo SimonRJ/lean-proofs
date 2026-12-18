@@ -35,6 +35,10 @@ import OPAC001
 #print axioms OPAC001.blockPerm_of_not
 #print axioms OPAC001.blockDomain_blockPerm_iff
 #print axioms OPAC001.blockDomain_equidistributed
+#print axioms OPAC001.card_few_ones
+#print axioms OPAC001.card_fixedLarge_mul
+#print axioms OPAC001.card_fixed_le
+#print axioms OPAC001.fixed_density_zero
 #print axioms OPAC001.stringCert_5_14
 #print axioms OPAC001.stringCert_7_12
 
@@ -55,6 +59,9 @@ import OPAC001
 #check @OPAC001.rank_blockPerm
 #check @OPAC001.blockPerm_of_not
 #check @OPAC001.blockDomain_equidistributed
+#check @OPAC001.card_fixed_le
+#check @OPAC001.PartitionRatioLimit
+#check @OPAC001.fixed_density_zero
 #check @OPAC001.stringCert_5_14
 
 /-! Sanity checks of the rank definition on the five partitions of 4
