@@ -79,11 +79,11 @@ strings of seven for n = 7k + 5.
 | test | mod 5 | mod 7 |
 | --- | --- | --- |
 | single-cell strings exist (`local_strings.py`) | n = 4, 9, 14, 19, 24, 29 | n = 5, 12, 19, 26 |
-| … and closed under conjugation (`dihedral_strings.py`) | n = 4, 9, 14, 19, 24, 29 | n = 5, 12, 19, 26 |
+| … and closed under conjugation (`dihedral_strings.py`) | n = 4, 9, 14, 19, 24, 29, 34 | n = 5, 12, 19, 26 |
 | certificate checked by the Lean kernel (`OPAC001/Certificates.lean`) | n = 4, 9, 14 | n = 5, 12 |
 | certificate checked by Python (`verify_cycle.py`) | all of the above | all of the above |
 
-Runs for n = 34 (mod 5) and n = 33 (mod 7) had not finished when this log was written.
+The run for n = 33 (mod 7) had not finished when this log was written. The n = 34 certificate (12,310 partitions in 2,462 strings) took 4 minutes to find.
 
 `verify_cycle.py` turns each certificate into an actual OPAC-001 rank cycle. It cycles each
 string, then swaps (n) with (1ⁿ). The swap is needed because rank and modified rank differ
