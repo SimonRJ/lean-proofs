@@ -13,12 +13,11 @@ rev = "v4.37.0"
 
 # The shared Banff development lives in SimonRJ/opac-034 (it proves both
 # OPAC-034 and OPAC-035). This repository re-exports the OPAC-035 theorem.
-# Pinned to the opac-034 lean-verification branch commit (PR #1);
-# re-pin to the merged commit after that PR merges.
+# Pinned to the merged opac-034 main commit (PR #1 merge).
 [[require]]
 name = "opac-034"
 git = "https://github.com/SimonRJ/opac-034"
-rev = "4e6b4ace809fa4f3fe1c8453877f1e1a093c662e"
+rev = "75bacfc0d68f1016e3befe335caa3f93c60e9aec"
 
 [[lean_lib]]
 name = "OPAC035"
