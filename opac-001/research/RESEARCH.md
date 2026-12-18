@@ -684,6 +684,44 @@ exactly the partitions that Stanton's modified rank treats specially. Their part
 (n/2, n/2) when n is even (d = 2) and (n/3)³ when 3 ∣ n (d = 3, e.g. [3,3,3] at n = 9).
 This is the start of an explicit, natural cross-Durfee stage.
 
+## 14. Tripling layer in Lean; generic layers (round 11)
+
+**The Lean development is now generic in the multiplier c.**
+
+- *`GLayer m`:* bundles c ≥ 2, the admissible pairs, a table `GTable m c`, and a guard. The
+  layer axioms are bounds, disjointness of coordinates, and invariance of the guard under the
+  move. Every result is proved for any layer.
+- *Layers:* `layer2` (doubling, d/4 < i ≤ d/2) and `layer3` (tripling, d/6 < i ≤ d/4,
+  3i ≤ d, 3i not a doubling partner). `layer3` is guarded by "no doubling pair qualifies",
+  so the two domains are disjoint.
+- *`glaisherPerm`:* block rule, then doubling, then tripling, then the crystal rule (outside
+  both layers). It has order m, raises rank by 1 mod m on its domain, and gives
+  equidistribution there.
+- *Tables:* m = 5 uses doubling with M = 2 or M ≥ 5 (7 keys) and tripling with N ≥ 8 (6 keys).
+  m = 7 uses doubling with M = 4 or M ≥ 9 (9 keys) and tripling with N ≥ 14 (8 keys).
+- *Cost:* the m = 7 keys are in two files that are checked one after the other, each about
+  85 s and 4.5 GB.
+- *Cross-check:* `glaisher_crosscheck.py` compares by `#eval` with the Python rule on every
+  partition of 14, 19, 24 and 29 (mod 5) and 12, 19 and 26 (mod 7). There are 0 mismatches.
+
+Share left fixed by the Lean-verified `glaisherPerm`:
+
+| n (mod 5) | 24 | 34 | 44 | 54 | 64 |
+| --- | --- | --- | --- | --- | --- |
+| fixed | 3.17% | 0.85% | 0.65% | 0.32% | 0.24% |
+
+| n (mod 7) | 26 | 33 | 40 | 47 |
+| --- | --- | --- | --- | --- |
+| fixed | 16.1% | 10.9% | 7.4% | 4.1% |
+
+For comparison (`config_cov.py`), at n = 44 (mod 5):
+
+| configuration | fixed |
+| --- | --- |
+| doubling only | 1,205 |
+| + tripling | 490 |
+| + complementary pairing (Python only) | 305 |
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.

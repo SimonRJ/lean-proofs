@@ -62,14 +62,18 @@ import OPAC001
 #print axioms OPAC001.gPerm_pow
 #print axioms OPAC001.rank_gPerm
 #print axioms OPAC001.gDomain_equidistributed
-#print axioms OPAC001.tabOK5
-#print axioms OPAC001.tabOK7
-#print axioms OPAC001.stage3Perm_pow
-#print axioms OPAC001.rank_stage3Perm
-#print axioms OPAC001.stage3Domain_iff
-#print axioms OPAC001.stage3Domain_equidistributed
-#print axioms OPAC001.stage3_five_equidistributed
-#print axioms OPAC001.stage3_seven_equidistributed
+#print axioms OPAC001.tabOK5_2
+#print axioms OPAC001.tabOK5_3
+#print axioms OPAC001.tabOK7_2
+#print axioms OPAC001.tabOK7_3
+#print axioms OPAC001.glaisherPerm_pow
+#print axioms OPAC001.rank_glaisherPerm
+#print axioms OPAC001.glaisherDomain_iff
+#print axioms OPAC001.glaisherDomain_equidistributed
+#print axioms OPAC001.glaisher_five_equidistributed
+#print axioms OPAC001.glaisher_seven_equidistributed
+#print axioms OPAC001.glaisherPerm_five_pow
+#print axioms OPAC001.glaisherPerm_seven_pow
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -99,11 +103,12 @@ import OPAC001
 #check @OPAC001.Stage2Domain
 #check @OPAC001.stage2Domain_equidistributed
 #check @OPAC001.GTable
-#check @OPAC001.gTable5
-#check @OPAC001.stage3Perm
-#check @OPAC001.Stage3Domain
-#check @OPAC001.stage3_five_equidistributed
-#check @OPAC001.stage3_seven_equidistributed
+#check @OPAC001.gTable52
+#check @OPAC001.GLayer
+#check @OPAC001.glaisherPerm
+#check @OPAC001.GlaisherDomain
+#check @OPAC001.glaisher_five_equidistributed
+#check @OPAC001.glaisher_seven_equidistributed
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/

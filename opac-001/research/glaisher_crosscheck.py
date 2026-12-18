@@ -16,19 +16,21 @@ def py_stage3(l, m):
     return q, ('crystal' if q != l else 'fixed')
 
 if __name__ == '__main__':
-    GR.LAYERS[5] = [2]; GR.LAYERS[7] = [2]
+    GR.LAYERS[5] = [2, 3]; GR.LAYERS[7] = [2, 3]
     mode = sys.argv[1]
     if mode == 'check':
-        jobs = [(5, 14), (5, 19), (5, 24), (7, 12), (7, 19)]
-        lines = ['import OPAC001.Glaisher', 'open OPAC001',
-                 'def st (m : ℕ) (G : GTable m) (l : List ℕ) : List ℕ :=',
+        jobs = [(5, 14), (5, 19), (5, 24), (5, 29), (7, 12), (7, 19), (7, 26)]
+        lines = ['import OPAC001.GlaisherFive', 'import OPAC001.GlaisherSeven', 'open OPAC001', 'set_option maxHeartbeats 0',
+                 'def st (m : ℕ) (T2 : GTable m 2) (T3 : GTable m 3) (l : List ℕ) : List ℕ :=',
                  '  if ∃ i, BlockAt m (durf l) (armOf l) (legOf l) i then blockMove m l',
-                 '  else if GAt m G.Q (durf l) (armOf l) (legOf l) then gMove G l else crystalMove m l']
+                 '  else if GAt (layer2 T2) (durf l) (armOf l) (legOf l) then gMove (layer2 T2) l',
+                 '  else if GAt (layer3 T3 T2) (durf l) (armOf l) (legOf l) then gMove (layer3 T3 T2) l',
+                 '  else crystalMove m l']
         expect = []
         for m, n in jobs:
             P = [tuple(sorted(l, reverse=True)) for l in partitions(n)]
             lit = '[' + ','.join('[' + ','.join(map(str, l)) + ']' for l in P) + ']'
-            G = 'gTable5' if m == 5 else 'gTable7'
+            G = 'gTable52 gTable53' if m == 5 else 'gTable72 gTable73'
             lines.append(f'#eval do\n  IO.println "BEGIN"\n  for l in ({lit} : List (List ℕ)) do\n    IO.println (toString (st {m} {G} l))\n  IO.println "END"')
             expect.append([list(py_stage3(l, m)[0]) for l in P])
         open('/tmp/gc.lean', 'w').write('\n'.join(lines) + '\n')
