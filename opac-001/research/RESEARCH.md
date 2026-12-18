@@ -638,6 +638,52 @@ acting at the block-fixed level, where the chain of i absorbs all t_i.
   two-factor box each string length occurs once, so this pairing is essentially forced.
 - *Lean.* Formalise stage G. The U-tables are finite.
 
+## 13. Glaisher doubling layer proved in Lean (round 10, continued)
+
+**Lean (`OPAC001/Glaisher.lean`).**
+
+- *Generic part, every m:* `GTable m` is a rank-raising m-cycle table on the finite sets U(M).
+  For any such table, `gPerm` is a permutation of order m, raises Dyson's rank by 1 mod m on
+  its domain, and gives equidistribution there.
+- *Tables:* for m = 5 (M = 2 or M ≥ 5) and m = 7 (M = 4 or M ≥ 9), the tables are checked by
+  `decide +kernel` on canonical keys. U(M) depends only on M mod m once M ≥ 2(m−2).
+- *Combined:* `stage3Perm` is block, then Glaisher, then crystal, with the crystal rule
+  restricted to non-Glaisher families. It has order m and raises the rank by 1 on its domain
+  (`stage3_five_equidistributed`, `stage3_seven_equidistributed`).
+- *Checks:* standard axioms only. The m = 7 tables take about 100 s and 4.8 GB.
+- *Cross-check:* `glaisher_crosscheck.py` runs Lean's composite by `#eval` against the Python
+  rule (doubling layer, crystal along strings) on all partitions of 14, 19 and 24 (mod 5) and
+  12 and 19 (mod 7). There are 0 mismatches.
+
+Share left fixed by the Lean-verified `stage3Perm`:
+
+| n (mod 5) | 24 | 34 | 44 | 54 | 64 |
+| --- | --- | --- | --- | --- | --- |
+| fixed | 3.81% | 2.68% | 1.60% | 0.93% | 0.49% |
+
+| n (mod 7) | 26 | 33 | 40 | 47 |
+| --- | --- | --- | --- | --- |
+| fixed | 16.1% | 12.0% | 10.8% | 8.0% |
+
+The Python pipeline, which adds the tripling layer and complementary pairing, leaves 0.41%
+at n = 44 and 0.11% at n = 64 (mod 5).
+
+**What is left (`remain_analysis.py`, `excess_pattern.py`).** After the Python pipeline, the
+fixed partitions within each Durfee size are almost equidistributed. At n = 44 there are 305
+fixed, and the excess over full cycles summed over d is only 15, which is the cross-Durfee
+minimum.
+
+The excess comes in atoms, {0} (10000) or {±1,±2} (01111) for small d, and pairs across
+Durfee sizes:
+
+- n = 44: (d1, d2), (d3, d4), (d5, d6);
+- n = 59: d1 with d3 and d3 with d4.
+
+The d = 1 atom is always the four "top" hooks (n), (n−1,1), (n−2,1²), (n−3,1³). These are
+exactly the partitions that Stanton's modified rank treats specially. Their partner is
+(n/2, n/2) when n is even (d = 2) and (n/3)³ when 3 ∣ n (d = 3, e.g. [3,3,3] at n = 9).
+This is the start of an explicit, natural cross-Durfee stage.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.

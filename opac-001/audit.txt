@@ -52,6 +52,19 @@
 'OPAC001.rank_stage2Perm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.stage2Domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.stage2Domain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gMove_iterate_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lrank_gMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_gPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.tabOK5' depends on axioms: [propext, Quot.sound]
+'OPAC001.tabOK7' depends on axioms: [propext, Quot.sound]
+'OPAC001.stage3Perm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_stage3Perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage3Domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage3Domain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage3_five_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage3_seven_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -95,3 +108,11 @@ OPAC001.stage2Perm : (m n : ℕ) → 0 < m → Equiv.Perm n.Partition
 OPAC001.Stage2Domain : ℕ → {n : ℕ} → n.Partition → Prop
 @OPAC001.stage2Domain_equidistributed : ∀ {m : ℕ},
   Odd m → ∀ (n : ℕ) (a b : ZMod m), {p | ↑(OPAC001.rank ↑p) = a}.card = {p | ↑(OPAC001.rank ↑p) = b}.card
+OPAC001.GTable : ℕ → Type
+OPAC001.gTable5 : OPAC001.GTable 5
+@OPAC001.stage3Perm : {m : ℕ} → OPAC001.GTable m → 0 < m → (n : ℕ) → Equiv.Perm n.Partition
+@OPAC001.Stage3Domain : {m : ℕ} → OPAC001.GTable m → {n : ℕ} → n.Partition → Prop
+OPAC001.stage3_five_equidistributed : ∀ (n : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.stage3_seven_equidistributed : ∀ (n : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card

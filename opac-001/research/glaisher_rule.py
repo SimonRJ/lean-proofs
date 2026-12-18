@@ -56,7 +56,7 @@ LAYERS = {5: [2, 3], 7: [2, 3, 4, 5]}
 
 UCACHE = {}
 def uset(c, M, m):
-    key = (c, M) if M < c * (m - 2) else (c, 'L', M % m)
+    key = (m, c, M) if M < c * (m - 2) else (m, c, 'L', M % m)
     if key in UCACHE: return UCACHE[key]
     els = []
     for r in range(m - 1):

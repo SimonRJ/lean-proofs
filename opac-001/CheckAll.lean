@@ -57,6 +57,19 @@ import OPAC001
 #print axioms OPAC001.rank_stage2Perm
 #print axioms OPAC001.stage2Domain_iff
 #print axioms OPAC001.stage2Domain_equidistributed
+#print axioms OPAC001.gMove_iterate_self
+#print axioms OPAC001.lrank_gMove
+#print axioms OPAC001.gPerm_pow
+#print axioms OPAC001.rank_gPerm
+#print axioms OPAC001.gDomain_equidistributed
+#print axioms OPAC001.tabOK5
+#print axioms OPAC001.tabOK7
+#print axioms OPAC001.stage3Perm_pow
+#print axioms OPAC001.rank_stage3Perm
+#print axioms OPAC001.stage3Domain_iff
+#print axioms OPAC001.stage3Domain_equidistributed
+#print axioms OPAC001.stage3_five_equidistributed
+#print axioms OPAC001.stage3_seven_equidistributed
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -85,6 +98,12 @@ import OPAC001
 #check @OPAC001.stage2Perm
 #check @OPAC001.Stage2Domain
 #check @OPAC001.stage2Domain_equidistributed
+#check @OPAC001.GTable
+#check @OPAC001.gTable5
+#check @OPAC001.stage3Perm
+#check @OPAC001.Stage3Domain
+#check @OPAC001.stage3_five_equidistributed
+#check @OPAC001.stage3_seven_equidistributed
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/
