@@ -43,6 +43,20 @@ import OPAC001
 #print axioms OPAC001.complement_bijective
 #print axioms OPAC001.stringCert_5_14
 #print axioms OPAC001.stringCert_7_12
+#print axioms OPAC001.scan_cmove
+#print axioms OPAC001.cmove_cmove
+#print axioms OPAC001.cmove_self
+#print axioms OPAC001.sum_cmove
+#print axioms OPAC001.crystalMove_iterate_self
+#print axioms OPAC001.lrank_crystalMove
+#print axioms OPAC001.crystalPerm_pow
+#print axioms OPAC001.rank_crystalPerm
+#print axioms OPAC001.crystalDomain_crystalPerm_iff
+#print axioms OPAC001.crystalDomain_equidistributed
+#print axioms OPAC001.stage2Perm_pow
+#print axioms OPAC001.rank_stage2Perm
+#print axioms OPAC001.stage2Domain_iff
+#print axioms OPAC001.stage2Domain_equidistributed
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -66,6 +80,11 @@ import OPAC001
 #check @OPAC001.fixed_density_zero
 #check @OPAC001.complement_bijective
 #check @OPAC001.stringCert_5_14
+#check @OPAC001.crystalPerm
+#check @OPAC001.CrystalDomain
+#check @OPAC001.stage2Perm
+#check @OPAC001.Stage2Domain
+#check @OPAC001.stage2Domain_equidistributed
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/

@@ -7,6 +7,7 @@
 - one theorem, valid for all sizes, about how "local" a solution must be;
 - a computer-verified conjecture (single-cell strings), which I could not find in the literature, that would give a local, dihedral answer if a natural rule for it were found;
 - an explicit natural rule (Durfee blocks) that cycles most partitions, **proved in Lean for every n**, with the leftovers described exactly;
+- a second explicit rule (crystal strings) on the block rule's leftovers, also **proved in Lean for every n**;
 - a research log.
 
 ## The problem
@@ -31,6 +32,8 @@ The project builds with Lean 4.19.0 and Mathlib v4.19.0.
 | **Durfee block rule, for every n and every odd m:** an explicit permutation of the partitions of n whose m-th power is the identity, which raises Dyson's rank by 1 mod m on its domain and fixes everything else | `blockPerm`, `blockPerm_pow`, `rank_blockPerm`, `blockPerm_of_not` | [DurfeeBlocks.lean](OPAC001/DurfeeBlocks.lean) |
 | **Equidistribution on the domain, for every n:** the partitions moved by the rule are split equally among the m rank classes, so all of the difficulty of OPAC-001 lies in the partitions it fixes | `blockDomain_equidistributed` | [DurfeeBlocks.lean](OPAC001/DurfeeBlocks.lean) |
 | **Density, for every n:** (K+1)·(number fixed by the rule) ≤ p(n) + (K+1)·(p(n) − p(n−mK)); assuming the classical limit p(n−c)/p(n) → 1 (Hardy–Ramanujan, stated as the hypothesis `PartitionRatioLimit`), the fixed share tends to 0 | `card_fixed_le`, `fixed_density_zero` | [Density.lean](OPAC001/Density.lean) |
+| **Crystal-string rule, for every n and every odd m:** on the partitions the block rule fixes, read the leftover arm positions as a tensor product of sl₂ strings (signature rule), and rotate the position along the string inside complete blocks of m. An explicit permutation of order m that raises Dyson's rank by 1 mod m on its domain | `crystalPerm`, `crystalPerm_pow`, `rank_crystalPerm`, `scan_cmove`, `cmove_cmove` | [Crystal.lean](OPAC001/Crystal.lean) |
+| **Both rules together, for every n:** one explicit permutation of order m, rank +1 mod m on the union of the two domains, so the rank classes are equidistributed there. At n = 44 (mod 5) it leaves 5.3% of the partitions fixed; at n = 33 (mod 7), 22.3% | `stage2Perm`, `stage2Perm_pow`, `rank_stage2Perm`, `stage2Domain_equidistributed` | [Crystal.lean](OPAC001/Crystal.lean) |
 | **Locality bound, for every n:** any map raising the rank by 1 mod m sends 1ⁿ to a partition with at most n − ⌈(m+1)/2⌉ parts. So some partition must move at least 3 cells for mod 5, and 4 cells for mod 7 | `lower_bound_ones`, `lower_bound_ones_five`, `lower_bound_ones_seven` | [Locality.lean](OPAC001/Locality.lean) |
 
 The [axiom audit](audit.txt) shows that every result depends only on `propext`, `Classical.choice` and `Quot.sound`. The project uses no `sorry`, no `native_decide` and no new axioms. The small cases are evaluated by the Lean kernel with `decide +kernel`.

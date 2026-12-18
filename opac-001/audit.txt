@@ -38,6 +38,20 @@
 'OPAC001.complement_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.stringCert_5_14' depends on axioms: [propext, Quot.sound]
 'OPAC001.stringCert_7_12' depends on axioms: [propext, Quot.sound]
+'OPAC001.scan_cmove' depends on axioms: [propext, Quot.sound]
+'OPAC001.cmove_cmove' depends on axioms: [propext, Quot.sound]
+'OPAC001.cmove_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.sum_cmove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.crystalMove_iterate_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lrank_crystalMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.crystalPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_crystalPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.crystalDomain_crystalPerm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.crystalDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage2Perm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_stage2Perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage2Domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage2Domain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -75,3 +89,9 @@ OPAC001.PartitionRatioLimit : Prop
 @OPAC001.complement_bijective : ∀ {m : ℕ},
   Odd m → ∀ (s : ℕ), Function.Bijective fun u => if ↑u ≤ s then 2 * ↑↑↑u - ↑s else 2 * (↑↑↑u - ↑s - 1) - (↑↑m - 2 - ↑s)
 OPAC001.stringCert_5_14 : OPAC001.IsStringCert 5 14 OPAC001.cert_5_14
+OPAC001.crystalPerm : (m n : ℕ) → 0 < m → Equiv.Perm n.Partition
+OPAC001.CrystalDomain : ℕ → {n : ℕ} → n.Partition → Prop
+OPAC001.stage2Perm : (m n : ℕ) → 0 < m → Equiv.Perm n.Partition
+OPAC001.Stage2Domain : ℕ → {n : ℕ} → n.Partition → Prop
+@OPAC001.stage2Domain_equidistributed : ∀ {m : ℕ},
+  Odd m → ∀ (n : ℕ) (a b : ZMod m), {p | ↑(OPAC001.rank ↑p) = a}.card = {p | ↑(OPAC001.rank ↑p) = b}.card

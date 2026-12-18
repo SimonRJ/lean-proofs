@@ -446,6 +446,72 @@ explicit carries for d ≤ 4.
 atoms greedily would only be correct because of the Atkin–Swinnerton-Dyer theorem, which
 the handover rightly rules out as a solution.
 
+## 10. Crystal stage proved in Lean; family-level structure of stage 3 (round 8)
+
+**Lean.** `OPAC001/Crystal.lean` formalises the "along strings" part of the crystal stage for
+every n and every odd m. The signature rule is written factor by factor:
+
+- `scan` gives the uncancelled counts (E, F);
+- `cmove` refills the uncancelled letters with `-^(E+F-k) +^k`.
+
+Four lemmas carry everything: `scan_cmove`, `cmove_cmove`, `cmove_self` and `sum_cmove`. The
+rule `crystalPerm` combines with `blockPerm` into `stage2Perm`. Lean proves that it has order
+m, that it raises rank by 1 mod m on its domain, and that the rank classes are equidistributed
+there (`stage2Domain_equidistributed`).
+
+`crystal_crosscheck.py` runs Lean's `crystalMove` (by `#eval`) against the Python rule on every
+partition of 14, 19 and 24 (mod 5) and of 12 and 19 (mod 7). There are 0 mismatches.
+
+Coverage of the Lean-verified map (`stage2_coverage.py`):
+
+| n (mod 5) | 29 | 34 | 39 | 44 |
+| --- | --- | --- | --- | --- |
+| still fixed | 10.5% | 8.4% | 6.6% | 5.3% |
+
+For mod 7 it leaves 28.7% fixed at n = 26 and 22.3% at n = 33. The complementary-pairing part
+of stage 2 is not yet in Lean. With it, 2.6% would remain fixed at n = 44 (mod 5).
+
+**Stage 3 as a signed problem (`family_signs.py`).** A Durfee family is a partition μ of
+n − d² into parts ≤ d. Its value at ζ is Π [m_i(μ) + 1]. Since [m − j] = −[j], every family
+value is a signed monomial in [2], …, [(m−1)/2]:
+
+- mod 5, the values are ±αᵏ;
+- the only further relation is α² = 1 − α ("golden triples").
+
+Pairing equal monomials of opposite sign leaves, mod 5:
+
+| n | 24 | 34 | 44 | 54 |
+| --- | --- | --- | --- | --- |
+| families left | 23 of 39 | 50 of 128 | 87 of 365 | 169 of 949 |
+
+Two patterns hold for every n tested from 14 to 54 (mod 5):
+
+- d = 1 always nets −1;
+- d = 2 always nets (k+1) − k(α + α²) = +1.
+
+So d = 1 and d = 2 cancel each other exactly.
+
+**Complement moves are not enough (`family_moves.py`).** Flipping rᵢ → m−2−rᵢ on an odd set of
+indices, compensated through t₁ (generalising rules D and E), reaches only part of the optimal
+negation matching:
+
+| n (mod 5) | 34 | 44 | 54 |
+| --- | --- | --- | --- |
+| matched by complement moves | 12 of 39 | 58 of 139 | 209 of 390 |
+
+They match nothing for d = 3, and nothing mod 7 below n = 40. The missing pairs are
+*transfer* moves: replace a part of μ by smaller parts, e.g. 3 → 1 + 2, as in the n = 14,
+d = 3 pair (0,1,1) ↔ (1,2,0).
+
+**w_d splits (`wsplit.py`).** Write w_d(x) = A_d(x) + α B_d(x) in the core identity
+Σ_d w_d/(x;x)_d = 0. Then B_d = 0 for d ≤ 4, and both parts have large cyclotomic factors,
+e.g. A₅ = −x⁶(1−x)(1−x²)² and B₅ = x⁹(1−x)²(1−x²). They are not products for d ≥ 6.
+
+**Literature.** Garvan, "A new approach to the Dyson rank conjectures" (arXiv:2012.06676),
+proves mod 5 from Hecke–Rogers double sums. One of them is
+(zq)∞(z⁻¹q)∞(q)∞ R(z;q²) = Σ_{n≥0} Σ_{|j|≤n} (−1)ʲ zʲ q^{n(3n+1)/2 − j²} (1 − q^{2n+1}).
+Garvan reports that the same method falls one equation short for mod 7.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
