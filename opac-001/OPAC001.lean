@@ -11,3 +11,5 @@ import OPAC001.Complement
 import OPAC001.Crystal
 import OPAC001.GlaisherFive
 import OPAC001.GlaisherSeven
+import OPAC001.GlaisherStarFive
+import OPAC001.GlaisherStarSeven

@@ -789,6 +789,57 @@ S₃ = −x²(1+β)/(1−x³) (`carries7b.py`).
 Σ_{d≤N} q^{d²}/((zq)_d (q/z)_d (q)_{N−d}) are not equidistributed (N = 2 already fails at
 n = 4). So they give no refinement.
 
+## 16. String pairing proved in Lean (round 12, continued)
+
+`starPerm` is the composite block rule → G* (doubling, then tripling) → reordered crystal rule.
+It is proved in Lean for every n, for m = 5 and m = 7.
+
+**`CrystalBlock.lean`: adjacent factors keep their local cancellation.** For adjacent factors
+P, P+1, every move `cmove` keeps min(c_P, r_{P+1} − c_{P+1}). The proof has three parts:
+
+- *Prefix lemma:* below level i, a move at a higher level is a move at level i.
+- *Two-level computation:* closed by `omega`. It was first checked in Python: 2.7 million
+  cases with 0 violations, and also for arbitrary prefix data.
+- *Consequence:* the crystal rule never moves a pair (c_q, c_{q'}) out of its own two-factor
+  string.
+
+**`CrystalOrd.lean`: the crystal rule for any factor order.** The order is a bijection σ_d of
+{0, …, d−1}. All results of `Crystal.lean` carry over, with sums reindexed through σ.
+
+**`GlaisherStar.lean`.**
+
+- *Generic layers:* `STable` cycles a union C(M) of whole pair-box strings; membership depends
+  only on `strOf e = (r, μ)`. `SLayer` selects the first pair whose U-coordinate lies in C,
+  so the selection depends on positions as well as on the family. The layer theory is proved
+  for every layer, and the tripling layer is guarded by "no doubling pair selects".
+- *Reordered crystal:* `gsAny_crystalPermO_iff` shows the reordered crystal never moves a
+  partition into or out of the string layers, because every pair is adjacent in the order.
+- *Order:* `starOrder` lists the other coordinates first, then the doubling pairs, then the
+  tripling pairs. It is built from a duplicate-free list, with adjacency proofs.
+- *Tables:* `strGroup` pairs a string with the string of complementary length that has the same
+  index in its class. Strings are ordered by (r, μ). `STable.ofKeys` reduces all M to finitely
+  many keys.
+
+**Table cost.** For m = 5 the 25 keys take 23 s and 3.1 GB. For m = 7 the 39 keys are split
+three per file across 13 chained files, about 5 minutes in total.
+
+**Cross-check.** `star_crosscheck.py` runs Lean's composite by `#eval` against
+`glaisher_star.py` without P* on every partition of 14, 19, 24 and 29 (mod 5) and 12, 19 and
+26 (mod 7). There are 0 mismatches.
+
+Share left fixed by the Lean-verified `starPerm` (equal to G* + crystal in section 15):
+
+| | n = 44 | n = 54 | n = 64 |
+| --- | --- | --- | --- |
+| mod 5 | 0.23% | 0.12% | 0.08% |
+
+| | n = 33 | n = 40 | n = 47 | n = 54 |
+| --- | --- | --- | --- | --- |
+| mod 7 | 2.55% | 1.48% | 1.03% | 0.73% |
+
+The P* stage (Python only) lowers these further: to 0.15% at n = 44 (mod 5) and to 1.3% at
+n = 33 (mod 7).
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.

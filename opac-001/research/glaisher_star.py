@@ -31,34 +31,43 @@ def pair_strings(ri, r):
 
 UC = {}
 def ustructure(M, m, cm=2):
+    """Lean-aligned table: strings (r, mu) ordered by r then mu; a string of length = 0 (mod m)
+    is cycled alone; a string of length rho is paired with the string of length m - rho having
+    the same index in its class; group elements in lexicographic order."""
     key = (m, cm, M) if M < cm * (m - 2) else (m, cm, 'L', M % m)
     if key in UC: return UC[key]
-    strings = []           # (r, top, [elements (r, ci, cc)], L)
+    strs = []
     for r in range(m - 1):
         si = M - cm * r
         if si < 0 or si % m == m - 1: continue
         ri = si % m
-        for tp, els in sorted(pair_strings(ri, r).items()):
-            strings.append((r, tp, [(r, ci, cc) for ci, cc in els], len(els)))
+        for mu in range(min(ri, r) + 1): strs.append((r, mu, ri + r + 1 - 2 * mu))
+    cls = defaultdict(list)
+    for st in strs: cls[st[2] % m].append(st)
+    def group(st):
+        rho = st[2] % m
+        if rho == 0: return [st]
+        i = cls[rho].index(st); other = cls[m - rho]
+        if i < len(other): return [st, other[i]] if rho < m - rho else [other[i], st]
+        return None
     res = lambda e: ((2 * e[1] - ((M - cm * e[0]) % m)) + (2 * e[2] - e[0])) % m
-    groups = []
-    rest = []
-    by = defaultdict(list)
-    for st in strings:
-        if st[3] % m == 0: groups.append(st[2])
-        else: by[st[3] % m].append(st)
-    for rho in range(1, m):
-        if rho < m - rho:
-            A, B = by[rho], by[m - rho]
-            k = min(len(A), len(B))
-            for a, b in zip(A[:k], B[:k]): groups.append(a[2] + b[2])
-            rest += A[k:] + B[k:]
     nxt = {}
-    for g in groups:
+    for st in strs:
+        G = group(st)
+        if G is None: continue
+        Gs = {(g[0], g[1]) for g in G}
+        els = []
+        for r in range(m - 1):
+            si = M - cm * r
+            if si < 0 or si % m == m - 1: continue
+            ri = si % m
+            for ci in range(ri + 1):
+                for cc in range(r + 1):
+                    if (r, min(ci, r - cc)) in Gs: els.append((r, ci, cc))
+        els.sort()
         byres = defaultdict(list)
-        for e in sorted(g): byres[res(e)].append(e)
-        sizes = {len(byres[x]) for x in range(m)}
-        assert len(sizes) == 1, 'group not equidistributed'
+        for e in els: byres[res(e)].append(e)
+        assert len({len(byres[x]) for x in range(m)}) == 1, 'group not equidistributed'
         for rho in range(m):
             for idx, e in enumerate(byres[rho]): nxt[e] = byres[(rho + 1) % m][idx]
     UC[key] = nxt
@@ -75,7 +84,7 @@ def pairs_for(d, layers):
     return out
 
 LAYERS = [2, 3]
-USE_P = True
+USE_P = False
 
 def stage_star(l, m):
     d, r, c, t = encode(l, m)

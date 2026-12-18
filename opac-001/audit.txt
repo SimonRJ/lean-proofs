@@ -69,6 +69,26 @@
 'OPAC001.glaisher_seven_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.glaisherPerm_five_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.glaisherPerm_seven_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.cmove_block' depends on axioms: [propext, Quot.sound]
+'OPAC001.crystalPermO_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_crystalPermO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gPermS_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_gPermS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gsAny_crystalPermO_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starOrder_adj2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starOrder_adj3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stabOK5_2' depends on axioms: [propext, Quot.sound]
+'OPAC001.stabOK5_3' depends on axioms: [propext, Quot.sound]
+'OPAC001.stabOK7_2' depends on axioms: [propext, Quot.sound]
+'OPAC001.stabOK7_3' depends on axioms: [propext, Quot.sound]
+'OPAC001.starPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_starPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starDomain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.star_five_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.star_seven_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starPerm_five_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starPerm_seven_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -120,4 +140,18 @@ OPAC001.GLayer : ℕ → Type
 OPAC001.glaisher_five_equidistributed : ∀ (n : ℕ) (x y : ZMod 5),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
 OPAC001.glaisher_seven_equidistributed : ∀ (n : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.STable : ℕ → ℕ → Type
+OPAC001.starOrder : OPAC001.DOrder
+@OPAC001.starPerm : {m : ℕ} →
+  OPAC001.STable m 2 →
+    OPAC001.STable m 3 →
+      (O : OPAC001.DOrder) →
+        (∀ (d q : ℕ), OPAC001.cand2 d q → O.τ d (OPAC001.pq 2 q) = O.τ d q + 1) →
+          (∀ (d q : ℕ), OPAC001.cand3 d q → O.τ d (OPAC001.pq 3 q) = O.τ d q + 1) →
+            0 < m → (n : ℕ) → Equiv.Perm n.Partition
+@OPAC001.StarDomain : {m : ℕ} → OPAC001.STable m 2 → OPAC001.STable m 3 → OPAC001.DOrder → {n : ℕ} → n.Partition → Prop
+OPAC001.star_five_equidistributed : ∀ (n : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.star_seven_equidistributed : ∀ (n : ℕ) (x y : ZMod 7),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card

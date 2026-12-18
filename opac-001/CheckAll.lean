@@ -74,6 +74,26 @@ import OPAC001
 #print axioms OPAC001.glaisher_seven_equidistributed
 #print axioms OPAC001.glaisherPerm_five_pow
 #print axioms OPAC001.glaisherPerm_seven_pow
+#print axioms OPAC001.cmove_block
+#print axioms OPAC001.crystalPermO_pow
+#print axioms OPAC001.rank_crystalPermO
+#print axioms OPAC001.gPermS_pow
+#print axioms OPAC001.rank_gPermS
+#print axioms OPAC001.gsAny_crystalPermO_iff
+#print axioms OPAC001.starOrder_adj2
+#print axioms OPAC001.starOrder_adj3
+#print axioms OPAC001.stabOK5_2
+#print axioms OPAC001.stabOK5_3
+#print axioms OPAC001.stabOK7_2
+#print axioms OPAC001.stabOK7_3
+#print axioms OPAC001.starPerm_pow
+#print axioms OPAC001.rank_starPerm
+#print axioms OPAC001.starDomain_iff
+#print axioms OPAC001.starDomain_equidistributed
+#print axioms OPAC001.star_five_equidistributed
+#print axioms OPAC001.star_seven_equidistributed
+#print axioms OPAC001.starPerm_five_pow
+#print axioms OPAC001.starPerm_seven_pow
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -109,6 +129,12 @@ import OPAC001
 #check @OPAC001.GlaisherDomain
 #check @OPAC001.glaisher_five_equidistributed
 #check @OPAC001.glaisher_seven_equidistributed
+#check @OPAC001.STable
+#check @OPAC001.starOrder
+#check @OPAC001.starPerm
+#check @OPAC001.StarDomain
+#check @OPAC001.star_five_equidistributed
+#check @OPAC001.star_seven_equidistributed
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/
