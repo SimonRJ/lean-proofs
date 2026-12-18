@@ -21,6 +21,15 @@
 'OPAC001.lower_bound_ones_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.lower_bound_ones_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.isStringCert_of_checks' depends on axioms: [propext, Quot.sound]
+'OPAC001.dlist_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.durf_dlist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.armOf_dlist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.legOf_dlist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.blockPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_blockPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.blockPerm_of_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.blockDomain_blockPerm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.blockDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.stringCert_5_14' depends on axioms: [propext, Quot.sound]
 'OPAC001.stringCert_7_12' depends on axioms: [propext, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
@@ -38,4 +47,13 @@ OPAC001.rankCycle7_upTo : ∀ k ≤ 3, Nonempty (OPAC001.RankCycle 7 (7 * k + 5)
 @OPAC001.lower_bound_ones_five : ∀ {n : ℕ} (c : OPAC001.RankCycle 5 n), 3 ≤ n - (c.σ (OPAC001.ones n)).parts.card
 @OPAC001.lower_bound_ones_seven : ∀ {n : ℕ} (c : OPAC001.RankCycle 7 n), 4 ≤ n - (c.σ (OPAC001.ones n)).parts.card
 OPAC001.IsStringCert : ℕ → ℕ → List (List (List ℕ)) → Prop
+OPAC001.blockPerm : (m n : ℕ) → 0 < m → Equiv.Perm n.Partition
+OPAC001.BlockDomain : ℕ → {n : ℕ} → n.Partition → Prop
+OPAC001.blockPerm_pow : ∀ (m n : ℕ) (hm : 0 < m), OPAC001.blockPerm m n hm ^ m = 1
+@OPAC001.rank_blockPerm : ∀ {m n : ℕ} (hm : Odd m) {p : n.Partition},
+  OPAC001.BlockDomain m p → ↑(OPAC001.rank ((OPAC001.blockPerm m n ⋯) p)) = ↑(OPAC001.rank p) + 1
+@OPAC001.blockPerm_of_not : ∀ {m n : ℕ} (hm : 0 < m) {p : n.Partition},
+  ¬OPAC001.BlockDomain m p → (OPAC001.blockPerm m n hm) p = p
+@OPAC001.blockDomain_equidistributed : ∀ {m : ℕ},
+  Odd m → ∀ (n : ℕ) (a b : ZMod m), {p | ↑(OPAC001.rank ↑p) = a}.card = {p | ↑(OPAC001.rank ↑p) = b}.card
 OPAC001.stringCert_5_14 : OPAC001.IsStringCert 5 14 OPAC001.cert_5_14

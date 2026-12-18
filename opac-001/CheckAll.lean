@@ -26,6 +26,15 @@ import OPAC001
 #print axioms OPAC001.lower_bound_ones_five
 #print axioms OPAC001.lower_bound_ones_seven
 #print axioms OPAC001.isStringCert_of_checks
+#print axioms OPAC001.dlist_data
+#print axioms OPAC001.durf_dlist
+#print axioms OPAC001.armOf_dlist
+#print axioms OPAC001.legOf_dlist
+#print axioms OPAC001.blockPerm_pow
+#print axioms OPAC001.rank_blockPerm
+#print axioms OPAC001.blockPerm_of_not
+#print axioms OPAC001.blockDomain_blockPerm_iff
+#print axioms OPAC001.blockDomain_equidistributed
 #print axioms OPAC001.stringCert_5_14
 #print axioms OPAC001.stringCert_7_12
 
@@ -40,6 +49,12 @@ import OPAC001
 #check @OPAC001.lower_bound_ones_five
 #check @OPAC001.lower_bound_ones_seven
 #check @OPAC001.IsStringCert
+#check @OPAC001.blockPerm
+#check @OPAC001.BlockDomain
+#check @OPAC001.blockPerm_pow
+#check @OPAC001.rank_blockPerm
+#check @OPAC001.blockPerm_of_not
+#check @OPAC001.blockDomain_equidistributed
 #check @OPAC001.stringCert_5_14
 
 /-! Sanity checks of the rank definition on the five partitions of 4

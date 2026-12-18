@@ -143,7 +143,16 @@ back). Rank changes by +6 or −4, so it goes up by 1 mod 5. Applying the rule 5
 the identity, and d and every sᵢ are unchanged. For mod 7 the step is +4. This is explicit
 and uses no search. It is checked by computer up to n = 39 (mod 5) and n = 33 (mod 7). An
 elementary proof that it works for every n is short, because the rule keeps each family and
-only rotates one coordinate. That proof is **not yet formalised in Lean**.
+only rotates one coordinate. It is now **formalised in Lean** for every n and every odd modulus m
+(`OPAC001/DurfeeBlocks.lean`):
+
+- `blockPerm_pow`: the permutation's m-th power is the identity;
+- `rank_blockPerm`: on the domain it raises rank by 1 mod m;
+- `blockPerm_of_not`: it fixes everything else;
+- `blockDomain_equidistributed`: its domain is rank-equidistributed for every n.
+
+The Lean definition was cross-checked against `durfee_blocks.py` on 9,810 partitions
+(mod 5 for n ≤ 29, mod 7 for n ≤ 26) with no differences.
 
 | n (mod 5) | 9 | 14 | 19 | 24 | 29 | 34 | 39 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -171,6 +180,24 @@ by a small amount, but that pattern breaks from d = 5, n = 49 on. Leftover
 equidistribution is therefore a global identity over d and |τ|. That identity is the
 combinatorial content of the Atkin–Swinnerton-Dyer theorem that still needs a bijective
 proof.
+
+**Golden-ratio structure of the leftovers (`golden.py`, `leftover_families.py`).** At
+ζ = e^{2πi/5}, a leftover chain of length r = 1, 2, 3, 4 has weight 1, α, −α, −1, where
+α = ζ + ζ⁻¹ satisfies α² = 1 − α. So each leftover family has a weight in ℤ[α]. At n = 14
+the families fall into groups that cancel: X+O, Y+W and Y+Z+O, with
+
+- X = −1 (one 4-chain),
+- O = 1 (all chains of length 1),
+- Y = α − 1,
+- Z = −α,
+- W = 1 − α.
+
+Writing each leftover as a reduced partition plus an inert τ, the cancellation runs across
+different Durfee sizes *and* different sizes of τ. For example, at n = 14 the reduced
+partitions of 14 have total weight −1. This is balanced by the size-4 level, where (2,2)
+has two τ-lifts but the hook family has only one. This is the golden-ratio arithmetic of
+Ramanujan's lost-notebook rank identities. A bijective proof of this part would need
+machinery like the Garsia–Milne or Bressoud–Zeilberger constructions.
 
 **Chains instead of strings (`chains.py`).** Also tried: an injective single-cell raising
 operator whose maximal chains all have length divisible by 5. This works with A-moves from

@@ -6,7 +6,7 @@
 - kernel-checked small cases;
 - one theorem, valid for all sizes, about how "local" a solution must be;
 - a computer-verified conjecture (single-cell strings), which I could not find in the literature, that would give a local, dihedral answer if a natural rule for it were found;
-- an explicit natural rule (Durfee blocks) that cycles most partitions, with the leftovers described exactly;
+- an explicit natural rule (Durfee blocks) that cycles most partitions, **proved in Lean for every n**, with the leftovers described exactly;
 - a research log.
 
 ## The problem
@@ -27,6 +27,9 @@ The project builds with Lean 4.19.0 and Mathlib v4.19.0.
 | Equal rank classes for 4, 9, 14, 19, 24, 29 (mod 5) and 5, 12, 19, 26 (mod 7), so rank cycles exist there | `dysonRank5_upTo`, `rankCycle5_upTo`, `dysonRank7_upTo`, `rankCycle7_upTo` | [SmallCases.lean](OPAC001/SmallCases.lean) |
 | Definition of single-cell string certificates, with a sound Boolean checker | `IsStringCert`, `isStringCert_of_checks` | [Strings.lean](OPAC001/Strings.lean) |
 | Explicit dihedral single-cell string decompositions for n = 4, 9, 14 (mod 5) and 5, 12 (mod 7) | `stringCert_5_14`, `stringCert_7_12`, … | [Certificates.lean](OPAC001/Certificates.lean) |
+| Durfee decomposition of partitions, with both round trips (data → partition → data and partition → data → partition) | `dlist_data`, `durf_dlist`, `armOf_dlist`, `legOf_dlist` | [Durfee.lean](OPAC001/Durfee.lean) |
+| **Durfee block rule, for every n and every odd m:** an explicit permutation of the partitions of n whose m-th power is the identity, which raises Dyson's rank by 1 mod m on its domain and fixes everything else | `blockPerm`, `blockPerm_pow`, `rank_blockPerm`, `blockPerm_of_not` | [DurfeeBlocks.lean](OPAC001/DurfeeBlocks.lean) |
+| **Equidistribution on the domain, for every n:** the partitions moved by the rule are split equally among the m rank classes, so all of the difficulty of OPAC-001 lies in the partitions it fixes | `blockDomain_equidistributed` | [DurfeeBlocks.lean](OPAC001/DurfeeBlocks.lean) |
 | **Locality bound, for every n:** any map raising the rank by 1 mod m sends 1ⁿ to a partition with at most n − ⌈(m+1)/2⌉ parts. So some partition must move at least 3 cells for mod 5, and 4 cells for mod 7 | `lower_bound_ones`, `lower_bound_ones_five`, `lower_bound_ones_seven` | [Locality.lean](OPAC001/Locality.lean) |
 
 The [axiom audit](audit.txt) shows that every result depends only on `propext`, `Classical.choice` and `Quot.sound`. The project uses no `sorry`, no `native_decide` and no new axioms. The small cases are evaluated by the Lean kernel with `decide +kernel`.
@@ -44,7 +47,7 @@ Dyson's equidistribution theorem itself (`DysonRank5`, `DysonRank7`) is stated b
 - None of 16 natural statistics can be preserved by a rank cycle. These include Durfee square size, the 5-core, BG-rank and the Andrews–Garvan crank.
 - The hook decomposition gives a natural cycle on about two thirds of the partitions for mod 5, and about half for mod 7. The leftovers are where the difficulty sits.
 - Rank shifts with every move at most 3 cells (mod 5) or 4 cells (mod 7) exist for every size tested, up to n = 39 and 40. Genuine rank cycles with the same bound were found up to n = 19. This matches the Lean lower bound exactly.
-- **Durfee block rule:** an explicit, search-free rule that is a genuine rank 5-cycle (or 7-cycle) on a large and growing share of partitions: 88% at n = 39. It moves groups of equal parts between the arm and the leg of the Durfee square. A symmetric version gives a dihedral action on 79% at n = 44. The leftovers have an exact description, and matching them is where the difficulty of OPAC-001 now sits.
+- **Durfee block rule (now proved in Lean for every n):** an explicit, search-free rule that is a genuine rank 5-cycle (or 7-cycle) on a large and growing share of partitions: 88% at n = 39. It moves groups of equal parts between the arm and the leg of the Durfee square. A symmetric version gives a dihedral action on 79% at n = 44. The leftovers have an exact description, and matching them is where the difficulty of OPAC-001 now sits.
 - **String conjecture (not found in the literature):** Stanton's strings, five partitions with consecutive modified ranks, can be chosen so that every step moves a *single cell*, and so that the set of strings is closed under conjugation. Verified for 5k + 4 ≤ 34 and 7k + 5 ≤ 26. Each such decomposition gives an explicit dihedral rank cycle. The missing piece is a natural rule that produces the strings for every n.
 
 ## Replay
