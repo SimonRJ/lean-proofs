@@ -6,6 +6,7 @@
 - kernel-checked small cases;
 - one theorem, valid for all sizes, about how "local" a solution must be;
 - a computer-verified conjecture (single-cell strings), which I could not find in the literature, that would give a local, dihedral answer if a natural rule for it were found;
+- an explicit natural rule (Durfee blocks) that cycles most partitions, with the leftovers described exactly;
 - a research log.
 
 ## The problem
@@ -43,6 +44,7 @@ Dyson's equidistribution theorem itself (`DysonRank5`, `DysonRank7`) is stated b
 - None of 16 natural statistics can be preserved by a rank cycle. These include Durfee square size, the 5-core, BG-rank and the Andrews–Garvan crank.
 - The hook decomposition gives a natural cycle on about two thirds of the partitions for mod 5, and about half for mod 7. The leftovers are where the difficulty sits.
 - Rank shifts with every move at most 3 cells (mod 5) or 4 cells (mod 7) exist for every size tested, up to n = 39 and 40. Genuine rank cycles with the same bound were found up to n = 19. This matches the Lean lower bound exactly.
+- **Durfee block rule:** an explicit, search-free rule that is a genuine rank 5-cycle (or 7-cycle) on a large and growing share of partitions: 88% at n = 39. It moves groups of equal parts between the arm and the leg of the Durfee square. A symmetric version gives a dihedral action on 79% at n = 44. The leftovers have an exact description, and matching them is where the difficulty of OPAC-001 now sits.
 - **String conjecture (not found in the literature):** Stanton's strings, five partitions with consecutive modified ranks, can be chosen so that every step moves a *single cell*, and so that the set of strings is closed under conjugation. Verified for 5k + 4 ≤ 34 and 7k + 5 ≤ 26. Each such decomposition gives an explicit dihedral rank cycle. The missing piece is a natural rule that produces the strings for every n.
 
 ## Replay

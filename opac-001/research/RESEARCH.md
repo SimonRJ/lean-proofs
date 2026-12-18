@@ -1,6 +1,6 @@
 # OPAC-001 research log
 
-18 December 2026 (two rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records the strongest lead: a computer-verified conjecture.
+18 December 2026 (three rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records a computer-verified conjecture. Section 5 gives an explicit natural rule that covers most partitions.
 
 Everything in this file is computer evidence, not proof. The one result here that is proved in Lean is marked as such. Scripts are in this folder. The C program and the Python scripts need only a C compiler, NumPy, SciPy, NetworkX and OR-Tools.
 
@@ -122,8 +122,63 @@ dihedral 5-cycle and give a combinatorial proof of OPAC-002. Proving any such ru
 would also be a combinatorial proof of the Atkin–Swinnerton-Dyer theorem, so it will need a
 genuinely new idea.
 
+## 5. A natural rule on most partitions: Durfee blocks (round 3)
+
+Write λ by its Durfee square of side d. A is the conjugate of the part to the right of the
+square, and B is the part below it. Both have parts at most d, and rank(λ) = ℓ(A) − ℓ(B).
+For each i ≤ d, let aᵢ and bᵢ be the number of parts equal to i in A and in B. In terms of λ:
+
+- aᵢ = λᵢ − λᵢ₊₁ for i < d, and a_d = λ_d − d;
+- bᵢ = #{j > d : λⱼ = i};
+- sᵢ = aᵢ + bᵢ.
+
+Fix d and every sᵢ. Each aᵢ then ranges freely over [0, sᵢ], and rank = Σᵢ (2aᵢ − sᵢ).
+So rank is a sum of independent step-2 chains.
+
+**Rule (`durfee_blocks.py`).** Split each chain [0, sᵢ] into blocks of 5 consecutive values,
+plus a remainder. Take the smallest i whose aᵢ lies in a complete block, and move aᵢ by +3
+inside its block, wrapping round, so the change is +3 or −2. In the diagram, this moves 3
+parts of size i from below the Durfee square into the arm as columns of height i (or 2
+back). Rank changes by +6 or −4, so it goes up by 1 mod 5. Applying the rule 5 times gives
+the identity, and d and every sᵢ are unchanged. For mod 7 the step is +4. This is explicit
+and uses no search. It is checked by computer up to n = 39 (mod 5) and n = 33 (mod 7). An
+elementary proof that it works for every n is short, because the rule keeps each family and
+only rotates one coordinate. That proof is **not yet formalised in Lean**.
+
+| n (mod 5) | 9 | 14 | 19 | 24 | 29 | 34 | 39 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| partitions covered by the rule | 33% | 67% | 70% | 78% | 82% | 85% | 88% |
+
+| n (mod 7) | 12 | 19 | 26 | 33 |
+| --- | --- | --- | --- | --- |
+| partitions covered | 36% | 49% | 58% | 65% |
+
+**Symmetric version (`durfee_sym_test.py`).** Placing the blocks symmetrically in each
+chain (pairs of blocks from both ends, plus a central block when it fits) makes the rule
+commute with conjugation: c φ c = φ⁻¹, a dihedral action. Checked up to n = 44 and 40.
+The cost is lower coverage: 79% at n = 44 (mod 5) and 56% at n = 40 (mod 7).
+
+**The leftovers carry the whole difficulty.** A leftover has every aᵢ in the remainder of
+its chain. Its family contributes ∏ rᵢ elements with each rᵢ in {1, 2, 3, 4}. Because 5 is
+prime, that product is never divisible by 5, so no leftover family can be cycled on its own.
+Any complete answer must match leftovers across different (d, s) families. Equivalently,
+each leftover is a *reduced* partition (every sᵢ ≤ 3) together with an inert partition τ
+(groups of five equal parts) that does not affect rank mod 5.
+
+Reduced partitions of a fixed Durfee size d and size N ≡ 4 are only *almost*
+equidistributed (`reduced.py`, `reduced_gf.py`). For small d only residue class 0 deviates,
+by a small amount, but that pattern breaks from d = 5, n = 49 on. Leftover
+equidistribution is therefore a global identity over d and |τ|. That identity is the
+combinatorial content of the Atkin–Swinnerton-Dyer theorem that still needs a bijective
+proof.
+
+**Chains instead of strings (`chains.py`).** Also tried: an injective single-cell raising
+operator whose maximal chains all have length divisible by 5. This works with A-moves from
+the highest row (up to n = 19). Adding conjugation symmetry makes it infeasible at n = 14.
+
 ## Suggested next steps
 
-1. Find a canonical rule for single-cell strings (section 4). Promising handles: A-moves from the highest removable row, the near-canonical choice of B-moves, conjugation symmetry, and agreement with the hook-block rule of section 2. Then look for a pattern that is stable across n.
-2. Study the leftover set from section 2 recursively. Check whether it is in bijection with a known family, such as one defined by a smaller instance.
-3. If a candidate rule appears, test it far beyond n = 40 before attempting any Lean proof. A Lean proof for all n would then need its own combinatorial argument, since nothing in this project proves Dyson's theorem.
+1. Combine the Durfee block rule (section 5) with a natural matching of its leftovers. The leftovers are a vanishing fraction, and section 5 describes their structure exactly.
+2. Find a canonical rule for single-cell strings (section 4). Promising handles: A-moves from the highest removable row, the near-canonical choice of B-moves, conjugation symmetry, and agreement with the hook-block rule of section 2. Then look for a pattern that is stable across n.
+3. Study the leftover set from section 2 recursively. Check whether it is in bijection with a known family, such as one defined by a smaller instance.
+4. If a candidate rule appears, test it far beyond n = 40 before attempting any Lean proof. A Lean proof for all n would then need its own combinatorial argument, since nothing in this project proves Dyson's theorem.
