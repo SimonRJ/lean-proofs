@@ -577,6 +577,67 @@ cover:
 So a natural rule for stage 2b still needs a principled choice. For that reason it is not yet
 formalised in Lean.
 
+## 12. Glaisher groups: the natural cross-family move (round 10)
+
+**Where the divisibility comes from.** Write F(y) = Σ_s [s+1] y^s, the value of one full
+chain, and P(y) = Σ_{r≤m−2} [r+1] y^r, the value of one leftover piece. Then
+1 − ζ^{±1} y divides 1 − ζ^{±2} y² (and 1 − ζ^{∓2} y³), so
+
+F(y) · P(y²) = 1 + α y − α y³ − y⁴   (mod 5)
+
+is a polynomial. In words, take a chain of parts of size i (any multiplicity s_i) together with
+the leftover piece r_{2i} of parts of size 2i, and fix M = s_i + 2 r_{2i}. For M ≥ 5, and also
+for M = 2, the families (s_i, r_{2i}) = (M − 2r, r) have total value 0. The move between them
+is **Glaisher's: two parts i ↔ one part 2i.** This is what the "golden triples" are: at
+M = 5 they are 1 − α − α² = 0. The same holds with three parts i ↔ one part 3i (degree 7,
+so N ≥ 8). For mod 7, c = 2, 3, 4, 5 all work, because ζᶜ must avoid ζ^{±1}.
+
+**The explicit rule (`glaisher_rule.py`).** The stages, in order:
+
+1. The block rule.
+2. Stage G, if the family lies in a Glaisher group:
+   - *Layer 1:* the least i ∈ (j/2, j] with 2i ≤ d whose M is in the zero set; j = ⌊d/2⌋.
+   - *Layer 2:* tripling pairs (i, 3i) with i ∈ (j/3, j/2], avoiding layer-1 coordinates.
+   - Further layers for mod 7.
+   - The pairs of one layer use disjoint coordinates, so the choice is the same for every
+     member of a group.
+   - A group's block-fixed partitions form S′ × U. Here S′ is the leftover box of the other
+     coordinates, and U = ⊔_r B((M − c r) mod m) × B(r) is a finite set that depends only on
+     M mod m. U is equidistributed, so the rule rotates the U-coordinate by a fixed
+     rank-raising m-cycle structure and keeps S′.
+3. The crystal stage on everything else.
+
+On every partition of each n tested, the script checks that the map is a bijection of order m
+that raises the rank by 1 mod m wherever it moves something. Share left fixed:
+
+| n (mod 5) | 24 | 34 | 44 | 54 | 64 |
+| --- | --- | --- | --- | --- | --- |
+| block + crystal | 10.2% | 4.9% | 2.6% | – | – |
+| block + **Glaisher** + crystal | 2.5% | 0.73% | 0.41% | 0.18% | 0.11% |
+
+At n = 64 the rule leaves 1,850 of 1,741,630 fixed.
+
+| n (mod 7) | 26 | 33 | 40 | 47 |
+| --- | --- | --- | --- | --- |
+| block + crystal | 21.3% | 14.3% | – | – |
+| block + **Glaisher** + crystal | 12.6% | 8.0% | 4.8% | 2.7% |
+
+At n = 9 and n = 14 (mod 5) exactly 5 partitions remain, which is the cross-Durfee minimum.
+
+**Matching quality.** Single Glaisher moves on whole families give only part of the optimal
+negation matching (`glaisher_moves.py`, e.g. 216 of 390 pairs at n = 54). The gain comes from
+acting at the block-fixed level, where the chain of i absorbs all t_i.
+
+**Still to do in this stage.**
+
+- *Partial merges.* For mod 5, the doubling groups with M = 3 and M = 4 still contain one full
+  cycle each. Pairing the CG strings of the members' pair-boxes by complementary length gives
+  it, e.g. B(3) with the singlet of B(1)⊗B(1).
+- *Naturalness inside U.* The cycles on U could be made natural in the same way, by strings of
+  each member's two-factor box paired by complementary length across members. In a
+  two-factor box each string length occurs once, so this pairing is essentially forced.
+- *Lean.* Formalise stage G. The U-tables are finite.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
