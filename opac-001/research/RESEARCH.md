@@ -1,6 +1,6 @@
 # OPAC-001 research log
 
-18 December 2026 (three rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records a computer-verified conjecture. Section 5 gives an explicit natural rule that covers most partitions.
+18 December 2026 (four rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records a computer-verified conjecture. Section 5 gives an explicit natural rule that covers most partitions.
 
 Everything in this file is computer evidence, not proof. The one result here that is proved in Lean is marked as such. Scripts are in this folder. The C program and the Python scripts need only a C compiler, NumPy, SciPy, NetworkX and OR-Tools.
 
@@ -198,6 +198,55 @@ partitions of 14 have total weight −1. This is balanced by the size-4 level, w
 has two τ-lifts but the hook family has only one. This is the golden-ratio arithmetic of
 Ramanujan's lost-notebook rank identities. A bijective proof of this part would need
 machinery like the Garsia–Milne or Bressoud–Zeilberger constructions.
+
+**The rule works on asymptotically all partitions (round 4).** `leftover_density.py`
+counts the partitions left unmoved exactly, with a generating function. A family (d, s)
+leaves ∏ rᵢ partitions unmoved, where rᵢ = (sᵢ + 1) mod 5. The count agrees with direct
+enumeration for n ≤ 39.
+
+| n (mod 5) | 54 | 104 | 154 | 204 | 254 | 304 | 404 | 504 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| share left unmoved | 7.3% | 1.8% | 0.60% | 0.23% | 0.10% | 0.05% | 0.01% | < 0.005% |
+
+For mod 7: 0.71% at n = 306 and 0.29% at n = 404.
+
+*Theorem (density one; elementary proof, not yet in Lean).* The share of partitions of n
+left unmoved by the rule tends to 0.
+
+*Proof.* Use the chain for part size 1. Here s₁ = a₁ + b₁, and b₁ ≥ m₁(λ) − 1, where m₁ is
+the number of parts equal to 1. Fix K ≥ 1. Suppose λ is unmoved and ⌊(s₁+1)/5⌋ ≥ K. Then
+lowering a₁ by 5j, for j = 1, …, K, moves 5j parts of size 1 from the arm to the leg. That
+gives K further partitions of n, and all of them are moved by the rule. λ can be recovered
+from each of them, so these groups of K + 1 are disjoint. Hence such λ number at most
+p(n)/(K + 1). Every other unmoved λ has fewer than 5K parts equal to 1, and there are
+p(n) − p(n − 5K) partitions like that. So
+
+  unmoved(n) ≤ p(n)/(K + 1) + p(n) − p(n − 5K).
+
+By Hardy–Ramanujan, p(n − 5K)/p(n) → 1, so the limsup of the share is at most 1/(K + 1)
+for every K. ∎
+
+So the Durfee block rule is a natural, explicit rank 5-cycle (and 7-cycle) on a set of
+partitions of density 1. Its cycle properties are proved in Lean for every n. The
+exceptional set has density 0, and for n = 5k + 4 it is still rank-equidistributed (by
+Atkin–Swinnerton-Dyer and `blockDomain_equidistributed`). That set is exactly where a
+bijective proof is missing.
+
+**Two further attempts on the leftovers (round 4), both negative.**
+
+- *Telescoping (`telescope.py`, `telescope2.py`).* The leftover identity becomes:
+  Σ_d W_d⁽⁴⁾(q) ∏_{j>d}(1 − q^{5j}) has no terms. Here W_d⁽⁴⁾ is the exponent-≡4 part
+  of the reduced weight polynomial, and the identity follows if the lowest exponent of
+  the partial sums T_d tends to infinity. For d ≤ 4 the partial sums are clean products:
+  − T₁ = −q⁴;
+  − T₂ = −q⁹(1 − q⁵);
+  − T₃ = q²⁴(1 − q⁵);
+  − T₄ = q³⁴(1 − q⁵)(1 − q¹⁰).
+  From d = 5 on they carry golden-ratio coefficients with no product form, so there is no
+  uniform step-by-step cancellation of this kind.
+- *Transport from Garvan–Kim–Stanton (`corecrank.py`).* There are 20 linear 5-core cranks
+  that are equidistributed on 5k + 4. None is jointly uniform with Dyson's rank, so their
+  explicit cycle cannot simply be carried over to the rank.
 
 **Chains instead of strings (`chains.py`).** Also tried: an injective single-cell raising
 operator whose maximal chains all have length divisible by 5. This works with A-moves from
