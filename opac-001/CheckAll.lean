@@ -25,6 +25,9 @@ import OPAC001
 #print axioms OPAC001.lower_bound_ones
 #print axioms OPAC001.lower_bound_ones_five
 #print axioms OPAC001.lower_bound_ones_seven
+#print axioms OPAC001.isStringCert_of_checks
+#print axioms OPAC001.stringCert_5_14
+#print axioms OPAC001.stringCert_7_12
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -36,6 +39,8 @@ import OPAC001
 #check @OPAC001.lower_bound_ones
 #check @OPAC001.lower_bound_ones_five
 #check @OPAC001.lower_bound_ones_seven
+#check @OPAC001.IsStringCert
+#check @OPAC001.stringCert_5_14
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/

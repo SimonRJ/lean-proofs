@@ -1,6 +1,6 @@
 # OPAC-001 research log
 
-18 December 2026. **Result: no natural bijection found. OPAC-001 remains open.**
+18 December 2026 (two rounds). **Result: no natural bijection found. OPAC-001 remains open.** Section 4 records the strongest lead: a computer-verified conjecture.
 
 Everything in this file is computer evidence, not proof. The one result here that is proved in Lean is marked as such. Scripts are in this folder. The C program and the Python scripts need only a C compiler, NumPy, SciPy, NetworkX and OR-Tools.
 
@@ -61,8 +61,69 @@ The pattern is stable up to p(39) = 31,185 and p(40) = 37,338 partitions. `hall.
 
 **Reading.** In every case decided, the Lean lower bound is attained. Rank shifts exist up to n = 39 and 40, and genuine rank cycles up to n = 19, in which no partition moves more than 3 cells (mod 5) or 4 cells (mod 7). This suggests a natural rule could be local, built from moves of at most 3 cells. The hook-block rule in section 2 already has this property on most partitions. I did not find a rule for the leftovers.
 
+## 4. Single-cell Stanton strings (round 2)
+
+Stanton changed the rank of (n) to n − 2 and of (1ⁿ) to 2 − n, and conjectured that the
+modified-rank polynomial of 5k + 4 is 1 + z + z² + z³ + z⁴ times a polynomial with
+non-negative coefficients. That was OPAC-002, proved analytically by Bringmann, Man and Rolen
+in 2022, who noted that the combinatorial structure behind it was still to be found. In
+partition terms, the positive coefficients count *strings*: groups of five partitions with
+modified ranks r, r + 1, …, r + 4. `strings.py` recomputes the cofactor and finds no
+negative coefficient for 5k + 4 ≤ 59.
+
+**String conjecture (computational; not found in the literature).** For n = 5k + 4, the partitions of n can be
+split into such strings so that **each step moves exactly one cell** of the Young diagram.
+The strings can also be chosen **closed under conjugation**. The analogue holds with
+strings of seven for n = 7k + 5.
+
+| test | mod 5 | mod 7 |
+| --- | --- | --- |
+| single-cell strings exist (`local_strings.py`) | n = 4, 9, 14, 19, 24, 29 | n = 5, 12, 19, 26 |
+| … and closed under conjugation (`dihedral_strings.py`) | n = 4, 9, 14, 19, 24, 29 | n = 5, 12, 19, 26 |
+| certificate checked by the Lean kernel (`OPAC001/Certificates.lean`) | n = 4, 9, 14 | n = 5, 12 |
+| certificate checked by Python (`verify_cycle.py`) | all of the above | all of the above |
+
+Runs for n = 34 (mod 5) and n = 33 (mod 7) had not finished when this log was written.
+
+`verify_cycle.py` turns each certificate into an actual OPAC-001 rank cycle. It cycles each
+string, then swaps (n) with (1ⁿ). The swap is needed because rank and modified rank differ
+only there, and 2n ≡ 3 makes the swap exact. It then checks:
+
+- rank goes up by 1 mod m;
+- σ^m = id;
+- c σ c = σ⁻¹ for conjugation c.
+
+So these are explicit **dihedral** rank cycles, like the Garvan–Kim–Stanton D₅ action for
+the 5-core crank, and all but two steps per cycle move a single cell.
+
+Each single-cell step that raises the rank by one is one of two kinds:
+- **A**: lengthen the first row, taking a cell from a lower row;
+- **B**: delete a one-cell last row, putting the cell into a higher row.
+
+**Looking for the rule.** The decompositions above were found by a solver, so they are not
+yet "natural". Attempts to pin down a canonical rule:
+
+- **Restrictions that stay feasible up to n = 19** (`restricted_strings.py`): A-moves only
+  from the highest removable row.
+- **Restrictions that fail by n = 9:**
+  - always prefer A, or always prefer B;
+  - A-moves from the lowest removable row;
+  - B-moves into the highest or into the lowest acceptable row;
+  - all B-moves before all A-moves, or the reverse (`pattern_strings.py`).
+- **Nearly canonical:** "A from the highest row, B into the highest row" needs just 1
+  exception at n = 9 and 14, and 3 at n = 19 (`canon_strings.py`).
+- **Solution space:** at n = 9, 16 of 48 possible edges are forced. At n = 14 almost all
+  edges are free (`forced.py`). The space is large, so a rule has to be imposed, not read off.
+- **Greedy:** level-by-level greedy constructions with canonical tie-breaks succeed up to
+  n = 14 and fail at n = 19 (`greedy_strings.py`).
+
+Why this matters: a natural rule for single-cell strings would answer OPAC-001 with a local
+dihedral 5-cycle and give a combinatorial proof of OPAC-002. Proving any such rule for all n
+would also be a combinatorial proof of the Atkin–Swinnerton-Dyer theorem, so it will need a
+genuinely new idea.
+
 ## Suggested next steps
 
-1. Ask the solver for local cycles that also commute with conjugation in the dihedral sense (c σ c = σ⁻¹), and that agree with the hook-block rule wherever it applies. Then look for a pattern that is stable across n.
+1. Find a canonical rule for single-cell strings (section 4). Promising handles: A-moves from the highest removable row, the near-canonical choice of B-moves, conjugation symmetry, and agreement with the hook-block rule of section 2. Then look for a pattern that is stable across n.
 2. Study the leftover set from section 2 recursively. Check whether it is in bijection with a known family, such as one defined by a smaller instance.
 3. If a candidate rule appears, test it far beyond n = 40 before attempting any Lean proof. A Lean proof for all n would then need its own combinatorial argument, since nothing in this project proves Dyson's theorem.

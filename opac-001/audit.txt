@@ -20,6 +20,9 @@
 'OPAC001.lower_bound_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.lower_bound_ones_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.lower_bound_ones_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.isStringCert_of_checks' depends on axioms: [propext, Quot.sound]
+'OPAC001.stringCert_5_14' depends on axioms: [propext, Quot.sound]
+'OPAC001.stringCert_7_12' depends on axioms: [propext, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -34,3 +37,5 @@ OPAC001.rankCycle7_upTo : ∀ k ≤ 3, Nonempty (OPAC001.RankCycle 7 (7 * k + 5)
         m + 1 ≤ 2 * (n - (σ (OPAC001.ones n)).parts.card)
 @OPAC001.lower_bound_ones_five : ∀ {n : ℕ} (c : OPAC001.RankCycle 5 n), 3 ≤ n - (c.σ (OPAC001.ones n)).parts.card
 @OPAC001.lower_bound_ones_seven : ∀ {n : ℕ} (c : OPAC001.RankCycle 7 n), 4 ≤ n - (c.σ (OPAC001.ones n)).parts.card
+OPAC001.IsStringCert : ℕ → ℕ → List (List (List ℕ)) → Prop
+OPAC001.stringCert_5_14 : OPAC001.IsStringCert 5 14 OPAC001.cert_5_14

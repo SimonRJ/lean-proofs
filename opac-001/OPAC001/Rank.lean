@@ -18,7 +18,17 @@ no more information than Dyson's equidistribution statement (the theorem of Atki
 Swinnerton-Dyer, 1954). The open content of OPAC-001 is the word "natural". That word
 cannot be written as a Lean proposition, so this project does not claim to settle it.
 -/
-import Mathlib
+import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Multiset.Sort
+import Mathlib.Data.Multiset.Lattice
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Logic.Equiv.Fintype
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
 
 namespace OPAC001
 

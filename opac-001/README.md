@@ -1,6 +1,12 @@
 # OPAC-001 · Ranks and cranks: the missing bijections
 
-**Status: open.** This repository does **not** solve OPAC-001. It contains a Lean 4 formal statement of the problem, kernel-checked small cases, one theorem valid for all sizes about how "local" a solution must be, and a research log.
+**Status: open.** This repository does **not** solve OPAC-001. It contains:
+
+- a Lean 4 formal statement of the problem;
+- kernel-checked small cases;
+- one theorem, valid for all sizes, about how "local" a solution must be;
+- a computer-verified conjecture (single-cell strings), which I could not find in the literature, that would give a local, dihedral answer if a natural rule for it were found;
+- a research log.
 
 ## The problem
 
@@ -18,6 +24,8 @@ The project builds with Lean 4.19.0 and Mathlib v4.19.0.
 | A rank cycle on every 5k + 4 (or 7k + 5) exists exactly when Dyson's equidistribution holds | `dysonRank5_iff`, `dysonRank7_iff` | [Rank.lean](OPAC001/Rank.lean) |
 | A verified enumeration of partitions: sound, complete and duplicate-free | `valid_of_mem_gen`, `mem_gen_of_valid`, `nodup_gen` | [Enumerate.lean](OPAC001/Enumerate.lean) |
 | Equal rank classes for 4, 9, 14, 19, 24, 29 (mod 5) and 5, 12, 19, 26 (mod 7), so rank cycles exist there | `dysonRank5_upTo`, `rankCycle5_upTo`, `dysonRank7_upTo`, `rankCycle7_upTo` | [SmallCases.lean](OPAC001/SmallCases.lean) |
+| Definition of single-cell string certificates, with a sound Boolean checker | `IsStringCert`, `isStringCert_of_checks` | [Strings.lean](OPAC001/Strings.lean) |
+| Explicit dihedral single-cell string decompositions for n = 4, 9, 14 (mod 5) and 5, 12 (mod 7) | `stringCert_5_14`, `stringCert_7_12`, … | [Certificates.lean](OPAC001/Certificates.lean) |
 | **Locality bound, for every n:** any map raising the rank by 1 mod m sends 1ⁿ to a partition with at most n − ⌈(m+1)/2⌉ parts. So some partition must move at least 3 cells for mod 5, and 4 cells for mod 7 | `lower_bound_ones`, `lower_bound_ones_five`, `lower_bound_ones_seven` | [Locality.lean](OPAC001/Locality.lean) |
 
 The [axiom audit](audit.txt) shows that every result depends only on `propext`, `Classical.choice` and `Quot.sound`. The project uses no `sorry`, no `native_decide` and no new axioms. The small cases are evaluated by the Lean kernel with `decide +kernel`.
@@ -35,6 +43,7 @@ Dyson's equidistribution theorem itself (`DysonRank5`, `DysonRank7`) is stated b
 - None of 16 natural statistics can be preserved by a rank cycle. These include Durfee square size, the 5-core, BG-rank and the Andrews–Garvan crank.
 - The hook decomposition gives a natural cycle on about two thirds of the partitions for mod 5, and about half for mod 7. The leftovers are where the difficulty sits.
 - Rank shifts with every move at most 3 cells (mod 5) or 4 cells (mod 7) exist for every size tested, up to n = 39 and 40. Genuine rank cycles with the same bound were found up to n = 19. This matches the Lean lower bound exactly.
+- **String conjecture (not found in the literature):** Stanton's strings, five partitions with consecutive modified ranks, can be chosen so that every step moves a *single cell*, and so that the set of strings is closed under conjugation. Verified for 5k + 4 ≤ 29 and 7k + 5 ≤ 26. Each such decomposition gives an explicit dihedral rank cycle. The missing piece is a natural rule that produces the strings for every n.
 
 ## Replay
 
@@ -44,7 +53,7 @@ lake build
 lake env lean CheckAll.lean
 ```
 
-The kernel checks of the larger cases need about 5 GB of memory and a few minutes.
+The kernel checks of the larger small cases need about 5 GB of memory and a few minutes. The project imports only the parts of Mathlib it uses.
 
 ## Provenance
 

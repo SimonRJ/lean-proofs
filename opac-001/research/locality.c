@@ -2,7 +2,7 @@
    For partitions of n, classes C_r = {rank = r mod m}. For each r, the least D such that a
    bijection C_r -> C_{r+1} exists moving every partition at most D cells
    (D = sum |lambda_i - mu_i| / 2). Hopcroft-Karp on the threshold graph.
-   usage: ./bottleneck m n */
+   usage: ./locality m n [a b]  (with a b: bottleneck for a bijection class a <-> class b) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -40,9 +40,10 @@ int main(int argc, char **argv) {
   unsigned char *D = malloc((size_t)sz * sz);
   adjS = malloc((sz + 1) * sizeof(int)); adj = malloc((size_t)sz * sz * sizeof(int));
   mL = malloc(sz * sizeof(int)); mR = malloc(sz * sizeof(int)); lev = malloc(sz * sizeof(int)); q = malloc(sz * sizeof(int));
-  printf("min max-move per transition r->r+1:");
-  for (int r = 0; r < m; r++) {
-    int *A = cls[r], *B = cls[(r + 1) % m]; NL = NR = sz;
+  int pa = argc > 3 ? atoi(argv[3]) : -1, pb = argc > 4 ? atoi(argv[4]) : -1;
+  printf(pa >= 0 ? "min max-move for class pair:" : "min max-move per transition r->r+1:");
+  for (int r = 0; r < (pa >= 0 ? 1 : m); r++) {
+    int *A = pa >= 0 ? cls[pa] : cls[r], *B = pa >= 0 ? cls[pb] : cls[(r + 1) % m]; NL = NR = sz;
     for (int i = 0; i < sz; i++) for (int j = 0; j < sz; j++) { int d = dist(A[i], B[j]); D[(size_t)i * sz + j] = d > 255 ? 255 : d; }
     int best = -1;
     for (int T = 1; T < 255 && best < 0; T++) {
