@@ -1,0 +1,15 @@
+name = "opac-005"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Opac005"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Opac005"
