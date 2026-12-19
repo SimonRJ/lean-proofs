@@ -10,4 +10,7 @@ Generators for the Lean files that prove the rules are complete for small n
 - `gen_cover5.py 39`: writes `OPAC001/CoverFiveA.lean`, `OPAC001/CoverFiveB*.lean` and
   `OPAC001/CoverFive.lean` (all partitions of 4, 9, …, 39).
 
+- `gen_cover7S.py`: writes `OPAC001/CoverSevenS*.lean` for the extended rule `casc7S` at n = 40
+  and 47 (needs the key lists from `research/same7/d6/`).
+
 The kernel checks run at about 35 partitions per second and need up to 4.8 GB per file.

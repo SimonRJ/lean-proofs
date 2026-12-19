@@ -1263,6 +1263,63 @@ proof up to 79 needs the structural route: reduce a fixed partition to its regio
 free quotients t (the lemmas `frozen72`/`frozen73`, `res7_region` and their mod 5 versions
 already give this), then check the finitely many corners with C ≤ 79 instead of all partitions.
 
+## 28. Mod 7: the Durfee-6 stage (complete for n ≤ 47)
+
+Scripts: `research/same7/d6/` (`sim7.py` region-level simulator, `gen6.py`, `design.py`,
+`check_ext.py`), `research/same7/gen_lean7_six.py`, `research/same7/gen_cascS.py`.
+
+* **Durfee-6 same-size table.** Only corners with C ≡ 5 (mod 7) are needed: 4,906 cycles
+  (`SixTable*`, namespace `InertSeven.Six`, 491 chunks checked by the kernel), with the proof of
+  `SevenCycles.lean` reused in `SixCycles.lean`. `SixDig.lean` checks that the old keys have
+  Durfee size ≤ 5 and the new ones Durfee size 6, so the two tables are disjoint.
+* **The leftovers are rays along part size 4.** At Durfee size 4–7 the index j = 3 (part size 4)
+  is never a lower Glaisher index, so every leftover region contains the direction
+  "one more block of four" (t₃ + 1, size +28). Hence the leftover set is a union of rays along
+  t₃ through "base points" (points whose t₃-predecessor is not left over), and since everything
+  matched so far is balanced, the base points of each size are themselves balanced (equally
+  many in each rank class), by induction on n.
+* **Eight ray families.** After the table, 28 points are left at n = 40 and 28 at n = 47 (all
+  base points). `famS0` … `famS7` are the rays along t₃ through them, the seven points of each
+  family taken in table order (`fibfams_d6.json`). `casc7S` = `casc7` + `Six.sameRP` + these
+  families is proved in Lean to be a permutation of order 7 with rank +1 on its domain, for every k
+  (`CascSevenB.lean`).
+* **Coverage (proved in Lean).** `casc7S_total`: `casc7S` matches every partition of every
+  n = 7k + 5 ≤ 47 (`CoverSevenS*.lean`: kernel checks over all 37,338 partitions of 40 and
+  124,754 of 47, in 58 files, `research/coverage/gen_cover7S.py`; the needed table keys are
+  checked chunk by chunk of the table so the kernel never walks the whole key list). By the
+  simulator, left at n = 54: 84 (Durfee 5: 7, Durfee 6: 41, Durfee 7: 36); n = 61: 525 (mostly
+  Durfee 7). The next stage needs a Durfee-7 table; note that from Durfee size 8 on, part size 4
+  is a lower Glaisher index, so the ray structure along t₃ stops there.
+
+The choice of the seven points of each family is by table order, not by a natural rule; the ray
+structure along t₃ is the only uniform ingredient.
+
+## 29. An equivalent form: complementary string lengths (observation)
+
+For Durfee data (d, s) with s = a + b, the states a (0 ≤ a_i ≤ s_i) form the sl₂ crystal
+B(s₀) ⊗ … ⊗ B(s_{d−1}) and Dyson's rank is the weight Σ(a_i − b_i). A string of length L has
+weights L − 1, L − 3, …, 1 − L; cycling each string in blocks of m leaves its top L mod m
+states, which form the symmetric arc A_ℓ of rank classes {ℓ − 1, ℓ − 3, …, 1 − ℓ} (ℓ = L mod m).
+Write n_ℓ for the number of strings of length ≡ ℓ (mod m) over all partitions of n, that is, the
+number of highest-weight partitions with rank ≡ ℓ − 1. Then
+
+  (number with rank ≡ c) − (number with rank ≡ c′) = combination of n_ℓ − n_{m−ℓ},
+
+and since the values [ℓ]_ζ = (ζ^ℓ − ζ^{−ℓ})/(ζ − ζ^{−1}), 1 ≤ ℓ ≤ (m−1)/2, are linearly independent,
+**the rank is equidistributed mod m exactly when n_ℓ = n_{m−ℓ} for every ℓ.** Equivalently, with
+h(r) = N(r, n) − N(r + 2, n) (the number of highest-weight partitions of rank r ≥ 0):
+
+  Σ_{r+1 ≡ ℓ} h(r) = Σ_{r+1 ≡ −ℓ} h(r)   (mod 5: classes 0 ↔ 3 and 1 ↔ 2; mod 7: 0 ↔ 5, 1 ↔ 4, 2 ↔ 3).
+
+Checked for n = 4, 9, …, 34 (for example n = 34: 280, 285, 285, 280 for r ≡ 0, 1, 2, 3, and 263 for
+r ≡ 4, the strings of length ≡ 0). So a natural rank bijection is the same thing as a natural
+bijection between highest-weight partitions whose string lengths are complementary mod m: cycle
+each string in blocks of m and glue each leftover tail A_ℓ to a tail A_{m−ℓ}. This is only a
+reformulation (it is equivalent to the theorem of Atkin and Swinnerton-Dyer), but it isolates
+exactly what a natural rule must do, uniformly in n and in the Durfee size. §26 shows the same
+structure inside the existing rule: after starPerm the leftovers are whole tails, and same-size
+matching is complementary-tail pairing.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.

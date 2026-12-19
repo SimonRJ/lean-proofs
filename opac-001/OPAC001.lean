@@ -42,3 +42,5 @@ import OPAC001.CascSeven
 import OPAC001.Conjugate
 import OPAC001.CoverSeven
 import OPAC001.CoverFive
+import OPAC001.CascSevenB
+import OPAC001.CoverSevenS

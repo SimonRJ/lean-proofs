@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  lean:
+  # Everything except the small-n coverage checks (OPAC001/Cover*.lean).
+  core:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -34,19 +35,19 @@ jobs:
           exit 1
 
       - name: Build the heaviest modules one or two at a time
-        # SmallCases needs about 5 GB, so it is built alone; so are the small-n coverage
-        # checks CoverSeven* and CoverFive* (up to about 4.8 GB each), after the tables. The
-        # SameTable7F* and SameTable8F* table files need about 4 GB each, so they are built two at a time. Everything else
-        # (the CrossFams* files and the m = 7 tables SevenTableF*) needs at most about 2.7 GB and
-        # is left to the main build.
+        # SmallCases needs about 5 GB, so it is built alone, as are the table bases and the key
+        # checks in SixDig. The table files SameTable7F*, SameTable8F* and SixTableF* need about
+        # 4 GB each, so they are built two at a time. Everything else needs at most about 2.7 GB.
         run: |
           set -o pipefail
-          for m in OPAC001.SmallCases OPAC001.SameTable7Base OPAC001.SameTable8Base; do
+          for m in OPAC001.SmallCases OPAC001.SameTable7Base OPAC001.SameTable8Base \
+              OPAC001.SixTableBase; do
             echo "::group::lake build $m"
             lake build "$m" 2>&1 | tee -a build.log
             echo "::endgroup::"
           done
-          tables=$(ls OPAC001/SameTable7F*.lean OPAC001/SameTable8F*.lean | sed 's|/|.|; s|\.lean$||')
+          tables=$(ls OPAC001/SameTable7F*.lean OPAC001/SameTable8F*.lean OPAC001/SixTableF*.lean \
+            | sed 's|/|.|; s|\.lean$||')
           set -- $tables
           while [ $# -gt 0 ]; do
             a=$1; shift
@@ -55,10 +56,78 @@ jobs:
             lake build $a $b 2>&1 | tee -a build.log
             echo "::endgroup::"
           done
-          # The small-n coverage checks, one at a time, after the tables they import.
-          for m in OPAC001.CoverSevenA OPAC001.CoverSevenB OPAC001.CoverSevenC0 \
+          echo "::group::lake build OPAC001.SixDig"
+          lake build OPAC001.SixDig 2>&1 | tee -a build.log
+          echo "::endgroup::"
+
+      - name: Build the rest (except the coverage checks)
+        run: |
+          set -o pipefail
+          mods=$(ls OPAC001/*.lean | grep -v '/Cover' | sed 's|/|.|; s|\.lean$||')
+          lake build $mods 2>&1 | tee -a build.log
+
+      - name: Check no sorry
+        # A text search would match comments saying that native_decide is not used, so check
+        # Lean's own sorry warning instead. native_decide and any other extra axiom are caught
+        # by the axiom check.
+        run: |
+          if grep -n "declaration uses 'sorry'" build.log; then
+            echo "Found a declaration that uses sorry" >&2
+            exit 1
+          fi
+
+      - name: Save the build for the coverage job
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-build
+          path: .lake/build
+          retention-days: 2
+
+  # The small-n coverage checks (kernel checks over all partitions of small n), on top of the
+  # core build, then the whole library and the axiom audit.
+  coverage:
+    needs: core
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Lean toolchain manager
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download prebuilt Mathlib
+        # GitHub-hosted runners sometimes time out fetching dependencies, so
+        # retry up to 3 times, clearing half-finished package clones between tries.
+        run: |
+          for attempt in 1 2 3; do
+            if lake exe cache get; then
+              exit 0
+            fi
+            echo "Download attempt $attempt failed; retrying in 30s" >&2
+            rm -rf .lake/packages
+            sleep 30
+          done
+          echo "Download failed after 3 attempts" >&2
+          exit 1
+
+      - name: Restore the core build
+        uses: actions/download-artifact@v4
+        with:
+          name: core-build
+          path: .lake/build
+
+      - name: Build the coverage checks one at a time
+        # Each needs up to about 4.8 GB.
+        run: |
+          set -o pipefail
+          for m in OPAC001.GenSplit OPAC001.CoverSevenA OPAC001.CoverSevenB OPAC001.CoverSevenC0 \
               OPAC001.CoverSevenC1 OPAC001.CoverSevenC2 OPAC001.CoverFiveA \
-              $(ls OPAC001/CoverFiveB*.lean | sed 's|/|.|; s|\.lean$||'); do
+              $(ls OPAC001/CoverFiveB*.lean | sed 's|/|.|; s|\.lean$||') OPAC001.CoverSevenS6K \
+              OPAC001.CoverSevenS7K OPAC001.CoverSevenSA \
+              $(ls OPAC001/CoverSevenS40_*.lean OPAC001/CoverSevenS47_*.lean | sed 's|/|.|; s|\.lean$||'); do
             echo "::group::lake build $m"
             lake build "$m" 2>&1 | tee -a build.log
             echo "::endgroup::"
@@ -70,9 +139,9 @@ jobs:
           lake build 2>&1 | tee -a build.log
 
       - name: Check no sorry
-        # A text search would match the comment in SmallCases.lean saying that
-        # native_decide is not used, so check Lean's own sorry warning instead.
-        # native_decide and any other extra axiom are caught by the axiom check.
+        # A text search would match comments saying that native_decide is not used, so check
+        # Lean's own sorry warning instead. native_decide and any other extra axiom are caught
+        # by the axiom check.
         run: |
           if grep -n "declaration uses 'sorry'" build.log; then
             echo "Found a declaration that uses sorry" >&2

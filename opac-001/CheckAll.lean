@@ -164,6 +164,11 @@ import OPAC001
 #print axioms OPAC001.RankPermM.viaConj_total
 #print axioms OPAC001.InertSeven.casc7_total
 #print axioms OPAC001.InertFive.casAll8_total
+#print axioms OPAC001.InertSeven.Six.cycFact
+#print axioms OPAC001.InertSeven.Six.not_sd7_of_sameDom
+#print axioms OPAC001.InertSeven.casc7S_equidistributed
+#print axioms OPAC001.InertSeven.casc7S_pow
+#print axioms OPAC001.InertSeven.casc7S_total
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
