@@ -238,3 +238,17 @@ match S_8 term by term.
 Lean: the 32 new families (`famH*`, `famK*`, `famFz*`, `famFp*`) prove `Good` (checked in a
 scratch file); the Durfee 8 table (`SameTable8C0..7`, `SameTable8Base`, `SameTable8F0..23`,
 `SameTable8`, `SameCycles8`) is being built.
+
+## 11. Durfee 8 stage completed (2026-12-19 afternoon)
+
+The draft of §10 is finished. The Durfee 8 design was regenerated from the repository scripts
+(`lo8.py`, `d8design.py`, `gen_d8fams.py`; the 32 families and the S₈ remainder came out the
+same). All 14,824 Durfee 8 same-size cycles are kernel-checked (75 files, about 3 minutes and
+4 GB each, built one at a time). `gen_fams.py` writes all 61 families and the union chain; the
+output is split into four files (`CrossFamsA`–`C`, `CrossFams`) so that each compiles within
+8 GB. The final rule is `casAll8 k` (starPerm, same-size cycles at Durfee sizes 3–8, 61
+families); `cascade_equidistributed` and `cascade_pow` are now stated for `casAll8`.
+
+Coverage (`d8check.py 104`, `d8cover.py 104`, with `cyc7g.py`): every partition of every
+n = 5k + 4 ≤ 79 is moved. The first partitions left are at n = 84 (one full set of five Durfee 7
+points, and Durfee 9 partitions start at n = 81). OPAC-001 remains OPEN.

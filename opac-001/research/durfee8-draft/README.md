@@ -1,4 +1,4 @@
-# Durfee 8 stage: draft, not yet fully compiled
+# Durfee 8 stage: completed (these are the original draft files)
 
 These files are the Durfee 8 step of the boundary-splitting cascade. They live outside
 `OPAC001/` on purpose, so `lake build` does not try to build them.
@@ -23,3 +23,10 @@ To finish: move these files back into `OPAC001/`, build the `SameTable8F*` files
 `SameTable8`, `SameCycles8`, and regenerate `OPAC001/CrossFams.lean` with `gen_fams.py`.
 
 OPAC-001 remains OPEN.
+
+**Completed (2026-12-19, afternoon).** The design data were regenerated from the scripts in
+`research/boundary_splitting` (`lo8.py` → `d8design.py` → `gen_d8fams.py` → `d8fams.json`;
+identical 32 families, remainder equal to the predicted S₈). All 75 `SameTable8F*` files,
+`SameTable8` and `SameCycles8` compile; `gen_fams.py` output is split into
+`OPAC001/CrossFamsA.lean`, `CrossFamsB.lean`, `CrossFamsC.lean` and `CrossFams.lean` (final rule
+`casAll8`). The copies in this folder are kept only as the record of the draft.

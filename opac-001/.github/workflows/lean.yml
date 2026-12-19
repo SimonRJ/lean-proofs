@@ -8,7 +8,7 @@ on:
 jobs:
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
 
@@ -33,15 +33,25 @@ jobs:
           echo "Download failed after 3 attempts" >&2
           exit 1
 
-      - name: Build the heaviest modules one at a time
-        # The README notes that SmallCases needs about 5 GB, each SameTable7F*
-        # file is heavy, and CrossFams needs about 6.5 GB, so these are built
-        # one at a time before the rest to avoid running out of memory.
+      - name: Build the heaviest modules one or two at a time
+        # SmallCases needs about 5 GB, so it is built alone. The SameTable7F* and SameTable8F*
+        # table files need about 4 GB each, so they are built two at a time. Everything else
+        # (the CrossFams* files and the m = 7 tables SevenTableF*) needs at most about 2.7 GB and
+        # is left to the main build.
         run: |
           set -o pipefail
-          for m in OPAC001.SmallCases OPAC001.CrossFams $(ls OPAC001/SameTable7F*.lean | sed 's|/|.|; s|\.lean$||'); do
+          for m in OPAC001.SmallCases OPAC001.SameTable7Base OPAC001.SameTable8Base; do
             echo "::group::lake build $m"
             lake build "$m" 2>&1 | tee -a build.log
+            echo "::endgroup::"
+          done
+          tables=$(ls OPAC001/SameTable7F*.lean OPAC001/SameTable8F*.lean | sed 's|/|.|; s|\.lean$||')
+          set -- $tables
+          while [ $# -gt 0 ]; do
+            a=$1; shift
+            b=${1:-}; [ $# -gt 0 ] && shift
+            echo "::group::lake build $a $b"
+            lake build $a $b 2>&1 | tee -a build.log
             echo "::endgroup::"
           done
 

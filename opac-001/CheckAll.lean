@@ -129,6 +129,8 @@ import OPAC001
 #print axioms OPAC001.InertFive.res5_region
 #print axioms OPAC001.InertFive.cascade_equidistributed
 #print axioms OPAC001.InertFive.cascade_pow
+#print axioms OPAC001.InertFive.Eight.cycFact
+#print axioms OPAC001.InertFive.Eight.not_sd5_of_sameDom
 #print axioms OPAC001.RankPermM.equidistributed
 #print axioms OPAC001.RankPermM.addCycle
 #print axioms OPAC001.m1_fixed

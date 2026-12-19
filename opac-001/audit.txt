@@ -124,6 +124,8 @@
 'OPAC001.InertFive.res5_region' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.InertFive.cascade_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.InertFive.cascade_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.Eight.cycFact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.Eight.not_sd5_of_sameDom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.RankPermM.equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.RankPermM.addCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.m1_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
