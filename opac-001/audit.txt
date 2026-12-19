@@ -166,6 +166,9 @@
 'OPAC001.InertSeven.casc7S_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.stackRP_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.equidistributed_of_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.hw_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.equidistributed_iff_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.nonempty_partner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],

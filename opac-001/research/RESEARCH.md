@@ -1434,6 +1434,55 @@ arms of height 1, remove a leg of length 2" (rank + 3). This suggests that a nat
 built from a few local moves, with a rule for the cases where they do not apply (some pairs must
 move the rank down by m − 1 or change the Durfee square); no such rule has been found yet.
 
+## 32. The stack reduction is exact (Lean); runs of consecutive ranks
+
+**Lean (`StackCount.lean`).** For odd m, every n and every class x (mod m),
+
+  N(x + 1, m, n) + h(x) = N(x − 1, m, n) + h(−x)   (`hw_balance`),
+
+where h(c) is the number of highest-weight partitions of n whose type is ≡ c (mod m). Proof: the
+block and crystal rules move what they move in rank-raising m-cycles, so they add equally to
+every class (`notLeft_shift`); the leftover partitions are exactly the tails `tailP h s`,
+s < ty h (`left_count`); and one tail of type ℓ adds [x ≡ −ℓ] − [x ≡ ℓ] to N(x + 1) − N(x − 1)
+(`tail_shift`). Consequences:
+
+* `equidistributed_iff_hw`: the rank classes of n are equal ⇔ h(c) = h(−c) for every c.
+* `nonempty_partner_iff`: partner data for n exists ⇔ the rank classes of n are equal. (The
+  backward direction chooses τ with `Fintype.equivOfCardEq`; it is an existence statement, not a
+  solution.)
+
+So the stack reduction of §31 loses nothing: an explicit τ is exactly an explicit form of the
+Atkin–Swinnerton-Dyer equalities at the level of highest-weight partitions, and
+h(ℓ) − h(m − ℓ) = N(ℓ − 1, m, n) − N(ℓ + 1, m, n) for every n. Generating function (from Dyson's
+formula for N(r, n) and h_L = N(L − 1) − N(L + 1)): the highest-weight partitions with string
+length L ≥ 1 have generating function (1/(q)∞) Σ_{k≥1} (−1)^{k−1} q^{k(3k−1)/2 + k(L−1)} (1 − q^k)(1 − q^{2k})
+(no block rule).
+
+**Runs of consecutive ranks (`runs/psi.py`, `ext.py`, `top.py`).** In the sl₂ character ring the
+characters vanishing at a primitive m-th root of unity are the multiples of
+D = [(m − 1)/2] + [(m + 1)/2] = z^{−(m−1)/2}(1 + z + … + z^{m−1}). So for n ≡ 4 (mod 5) and
+n ≡ 5 (mod 7) the rank character Σ_r N(r, n) z^r equals D·ψ(n), i.e.
+N(r, n) = Σ_{|t| ≤ (m−1)/2} ψ_{r−t}(n): the partitions of n would split into *runs of m consecutive
+ranks* if every ψ_k were ≥ 0. Computed for m = 5, n ≤ 104 and m = 7, n ≤ 103:
+
+* ψ_k(n) ≥ 0 for every k except ψ_{±(n−2−(m−1)/2)} = −1 (the top: rank n − 2 has no
+  partition but rank n − 1 has one). As an sl₂ character ψ(n) is effective except for
+  [n − 2] − [n − 3] (m = 5) or [n − 3] − [n − 4] (m = 7), and except a −[1] at n = 4, 9, 19
+  (m = 5) and n = 5, 12 (m = 7). The stable top of ψ is q^{(m−1)/2} (1 − q)/(1 − q^m) ·
+  1/Π_{k≥3}(1 − q^k).
+* So, apart from one special cycle at the top — ranks n − 1, n − 3, n − 4, n − 5, n − 7 for
+  m = 5 — the count is consistent with a decomposition into runs of consecutive ranks.
+* This positivity is not the hard part. Read from the top, ψ_{r−(m−1)/2} = Σ_{j≥0} (N(r + mj) −
+  N(r + 1 + mj)), a tail inequality that holds for *every* n ≤ 60 (not only the special
+  residues), r ≥ (m − 1)/2, r ≠ n − 2 (`tail.py`). It follows from step-one unimodality
+  N(s, n) ≥ N(s + 1, n) for 0 ≤ s ≤ n − 3, which holds here for all n ≥ 39 (`mono.py`; it
+  fails only at s = 0 for even n ≤ 38). (Chan and Mao proved the step-two inequality
+  N(s, n) ≥ N(s + 2, n); our crystal gives it combinatorially, since N(s) − N(s + 2) counts
+  highest-weight strings of length s + 1. Step-one unimodality was posed by them as an open
+  question.) The content of the equidistribution is again the *consistency in the middle*
+  (the runs centred near rank 0 must close up symmetrically), which is the same obstruction as
+  h(c) = h(−c).
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.

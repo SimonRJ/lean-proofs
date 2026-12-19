@@ -171,6 +171,9 @@ import OPAC001
 #print axioms OPAC001.InertSeven.casc7S_total
 #print axioms OPAC001.stackRP_total
 #print axioms OPAC001.equidistributed_of_partner
+#print axioms OPAC001.hw_balance
+#print axioms OPAC001.equidistributed_iff_hw
+#print axioms OPAC001.nonempty_partner_iff
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
