@@ -174,6 +174,7 @@ import OPAC001
 #print axioms OPAC001.hw_balance
 #print axioms OPAC001.equidistributed_iff_hw
 #print axioms OPAC001.nonempty_partner_iff
+#print axioms OPAC001.HeckeOrbit.hecke_orbit_cancel
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank

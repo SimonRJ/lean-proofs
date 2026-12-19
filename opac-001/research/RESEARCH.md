@@ -1520,25 +1520,59 @@ cancel. Both identities (2.18) and (2.20) were checked numerically to q¹¹⁹ (
 
 So Dyson's mod 5 conjecture follows from (2.18), (2.20), the triple product and two explicit
 lattice involutions. I have not found this route in the literature (Garvan uses (2.19) and
-theta-quotient identities as well). For OPAC-001 it isolates the combinatorial gap exactly:
-**bijective proofs of (2.18) and (2.20)** (Garvan's Problem 2). The triple product has
-Sylvester's bijective proof and the involutions are already explicit, so with those two
-identities the involution principle would assemble an explicit (though not yet natural) rank
-bijection for 5k + 4. Note also, from the Durfee form of R,
-(zq)∞(z⁻¹q)∞ R(z; q) = Σ_d q^{d²} (zq^{d+1})∞ (z⁻¹q^{d+1})∞, so (2.18) says
-Σ_d q^{d²}(zq^{d+1})∞(z⁻¹q^{d+1})∞(q)∞ = H₁₈ — an identity between signed families of distinct-part
-partitions that is a natural target for a sign-reversing involution.
+theta-quotient identities as well). **The cancellation is proved in Lean** for every exponent
+e ≡ 0 (mod 5): `OPAC001/HeckeOrbit.lean`, `hecke_orbit_cancel`, states that the coefficient of qᵉ
+in (1 + z)·2H₁₈ − 2H₂₀ is zero in ℤ[z]/(z⁵ − 1), with H₁₈, H₂₀ written exactly as Garvan's double
+sums; the proof is `Finset.sum_involution` for ψ and φ plus a kernel check of the residues mod 10
+(standard axioms only). The identities (2.18) and (2.20) themselves are not formalised.
 
-**Towards mod 7 (`runs/k3.py`, `runs/k3t.py`).** The same elimination for mod 7 needs three
-identities, for k = 1, 2, 3, with prefactors (1 + z + … + z^{k−1})(z^k q)∞(z^{−k} q)∞(q)∞: the 7-dissection of
-(ζ^k q)∞(ζ^{−k}q)∞(q)∞ (from the triple product) has only three residue classes, 0, 1 and 3, so three
-identities eliminate two of them. Numerically, F_k := (1 + … + z^{k−1})(z^k q)∞(z^{−k}q)∞(q)∞ R(z; q) has
-all coefficients in {0, ±1} and few terms for k = 1, 2, 3 (k = 1, 2 are (2.18), (2.20)) but not
-for k = 4 (coefficients up to 5, dense). So a third Hecke-type identity for k = 3 is expected; I
-have not found it in the literature. Its terms with z-exponent 1 ± 3s are
-(−1)^s q^{⌈3s²/4⌉} Σ_{j∈ℤ} q^{3j² + j} (s even) or q^{3j² − 2j} (s odd); the other terms have a cone
-structure (first exponents s(s + 1)/2 + i(s − i)). Finding its closed form, proving it, and
-checking whether the needed residue class then cancels term by term is the next step.
+For OPAC-001 this isolates the combinatorial gap exactly: **bijective proofs of (2.18) and
+(2.20)** (Garvan's Problem 2). The triple product has Sylvester's bijective proof and the
+involutions are already explicit, so with those two identities the involution principle would
+assemble an explicit (though not yet natural) rank bijection for 5k + 4. Two remarks towards that:
+
+* From the Durfee form of R, (zq)∞(z⁻¹q)∞ R(z; q) = Σ_d q^{d²} (zq^{d+1})∞ (z⁻¹q^{d+1})∞, so (2.18)
+  says Σ_d q^{d²}(zq^{d+1})∞(z⁻¹q^{d+1})∞(q)∞ = H₁₈ — an identity between signed families of
+  distinct-part partitions, a natural target for a sign-reversing involution.
+* (2.18) has a short elementary proof (`runs/closed.py` checks the formula). With
+  A(z) = Σ_n (−1)^n q^{n(3n+1)/2}/(1 − zq^n), the Lambert form of the rank gives
+  F_k := (1 + … + z^{k−1})(z^k q)∞(z^{−k}q)∞(q)∞ R(z; q) = j(z^k; q) A(z)/(q)∞. For k = 1, writing
+  z^m/(1 − zq^n) = q^{−mn}(1/(1 − zq^n) − (1 + zq^n + … + (zq^n)^{m−1})), the 1/(1 − zq^n) parts die
+  because j(q^{−n}; q) = 0, and summing over n with the triple product
+  (Σ_n (−1)^n q^{3n(n−1)/2} x^n = j(x; q³), j(q^a; q³) = ±q^c (q)∞ or 0) gives
+  [z^i] F₁ = −Σ_{m > i} (−1)^m q^{m(m−1)/2} J(2 + i − m) for i ≥ 0, where J(3l + r) =
+  (−1)^l q^{−rl − 3l(l−1)/2} for r = 1, 2 and J(3l) = 0. Every step is the Lambert form of R
+  (Dyson's formula for N(m, n), which has a bijective proof via Dyson's map), the triple product,
+  a geometric sum or a sign-reversing involution (j(q^N; q) = 0 is m ↦ 2N + 1 − m). So (2.18) is
+  within reach of the involution principle. For k ≥ 2 the same rearrangement is not valid (the
+  quadratic form m²/2 − kmn + 3n²/2 is indefinite), and (2.20) needs a different argument.
+
+## 34. Towards mod 7: a third Hecke-type identity and the elimination
+
+**A conjectured identity for k = 3 (`runs/k3t.py`, `runs/h3.py`).** Numerically F₃ =
+(1 + z + z²)(z³q)∞(z⁻³q)∞(q)∞ R(z; q) has all coefficients in {0, ±1} (F₄ does not: coefficients up
+to 5). Its closed form, checked for every coefficient up to q⁷⁵, is symmetric about z¹: the
+coefficient of z^{1+t} and of z^{1−t} (t ≥ 0; for t = 0 only z¹) is (−1)^{⌊t/3⌋} q^{(t²−1)/12} times
+
+* t = 3s: Σ_{v ∈ ℤ + 1/6 + s/2} q^{3v²} (a full theta series);
+* t = 3s + 1: Σ_{0 < w ≤ s/2, w ≡ s/2 (mod 1)} q^{−w²} + Σ_{y ≥ 0, y ≡ s/2 (mod 1)} q^{3y²};
+* t = 3s + 2: Σ_{0 < w ≤ (s−1)/2, w ≡ (s−1)/2 (mod 1)} q^{−w²} − Σ_{x > 0, x ≡ (s−1)/2 (mod 1)} q^{3x²}.
+
+So H₃ is an indefinite (cone) sum with form (t² − 1)/12 − w² plus positive-definite pieces. I have
+not found it in the literature and have not proved it.
+
+**The elimination.** With ζ = e^{2πi/7}, the triple product gives
+j(ζ^k; q) = S₀(1 − ζ^k) + S₂(ζ^{2k} − ζ^{−k}) + S₃(ζ^{3k} − ζ^{−2k}), where S_a = Σ_{n ≡ a (7)} (−1)^n q^{n(n−1)/2}
+(S₁ = −S₀, S₆ = −S₂, S₅ = −S₃, S₄ = 0), with exponents ≡ 0, 1, 3 (mod 7). Since F_k(ζ)(1 − ζ) =
+j(ζ^k; q) R(ζ; q), the combination with α₁ = −ζ⁴ − ζ⁵, α₂ = ζ³ + ζ⁴ + ζ⁵, α₃ = 1 gives
+Σ α_k (1 − ζ) H_k(ζ) = (const) · S₃ · R(ζ; q), so **Dyson's mod 7 conjecture is equivalent to the
+vanishing of the exponent-≡ 1 (mod 7) part of (ζ⁴ + ζ⁵)H₁₈ − (ζ³ + ζ⁴ + ζ⁵)H₂₀ − H₃** (given the
+conjectured H₃). Checked to q⁹⁰ (`runs/mod7.py`; the other two choices of kept class work too).
+This supplies the extra equation that Garvan's method lacked for mod 7 (his Problem 1). Unlike
+mod 5, the cancellation is **not** term by term within one lattice: the three residue parts are
+not proportional, they span a two-dimensional space and satisfy exactly this one relation. A
+proof would need closed forms for each residue part (theta-function work), or a correspondence
+between the lattice points of H₃ and those of H₁₈, H₂₀.
 
 ## Suggested next steps
 
