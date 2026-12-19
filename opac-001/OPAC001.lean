@@ -31,3 +31,9 @@ import OPAC001.CrossFam
 import OPAC001.CrossFams
 import OPAC001.CombineM
 import OPAC001.FamSeven
+import OPAC001.InertSeven
+import OPAC001.SevenEnc
+import OPAC001.SevenTableBase
+import OPAC001.SevenTable
+import OPAC001.SevenCycles
+import OPAC001.FullSeven

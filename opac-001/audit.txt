@@ -131,6 +131,17 @@
 'OPAC001.m2b_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.full7M_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.full7M_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.cycled72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.cycled73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.res7_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.not_sd7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.cycFact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.rank_samePerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.not_sd7_of_sameDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPermM.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.same_disj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.full7S_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.full7S_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -215,4 +226,6 @@ OPAC001.fullB5_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
 OPAC001.InertFive.cascade_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
 OPAC001.full7M_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.InertSeven.full7S_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card

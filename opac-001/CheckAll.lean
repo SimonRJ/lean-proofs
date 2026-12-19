@@ -136,6 +136,17 @@ import OPAC001
 #print axioms OPAC001.m2b_fixed
 #print axioms OPAC001.full7M_equidistributed
 #print axioms OPAC001.full7M_pow
+#print axioms OPAC001.InertSeven.cycled72
+#print axioms OPAC001.InertSeven.cycled73
+#print axioms OPAC001.InertSeven.res7_region
+#print axioms OPAC001.InertSeven.not_sd7_iff
+#print axioms OPAC001.InertSeven.cycFact
+#print axioms OPAC001.InertSeven.rank_samePerm
+#print axioms OPAC001.InertSeven.not_sd7_of_sameDom
+#print axioms OPAC001.RankPermM.union
+#print axioms OPAC001.InertSeven.same_disj
+#print axioms OPAC001.InertSeven.full7S_equidistributed
+#print axioms OPAC001.InertSeven.full7S_pow
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -189,6 +200,7 @@ import OPAC001
 #check @OPAC001.fullB5_equidistributed
 #check @OPAC001.InertFive.cascade_equidistributed
 #check @OPAC001.full7M_equidistributed
+#check @OPAC001.InertSeven.full7S_equidistributed
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/

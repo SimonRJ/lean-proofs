@@ -1048,6 +1048,34 @@ mod 5 ones (2.6% of the partitions of 33 after `starPerm`), and the same-size cy
 decomposition of pull request #1 have not been done for mod 7. That is the natural next step:
 the region decomposition is already checked in Python for mod 7 (n ≤ 36, `BOUNDARY_SPLITTING.md`).
 
+## 22. Same-size cycles for mod 7 (round 15, continued)
+
+The region method of pull request #1, ported from m = 5 to m = 7.
+
+* `InertSeven.lean`: the bump lemmas of `InertFive.lean` hold for every m and are reused. New for
+  m = 7: the canonical-key thresholds 10 (doubling) and 15 (tripling); kernel checks that every
+  local state of a lower Glaisher index with block quotient 1 or 2 (3 for tripling) is cycled,
+  so by induction every lower index of a residual partition has s_p < 7 (`frozen72`,
+  `frozen73`); the residual predicate `Res7`; `res7_region`; and the exact criterion
+  `not_sd7_iff` (both directions).
+* `SevenEnc.lean`, `SevenTable*.lean`, `SevenCycles.lean`: regions are coded in base 100
+  (a local state (r, c) with r ≤ 5 has 21 values). The residual regions with Durfee size ≤ 4
+  (21 + 35 + 469 + 2233 of them) are grouped by (d, Σ(j+1)r_j); inside each group the regions
+  with ranks 0, …, 6 are matched in canonical (sorted) order, giving 355 cycles. The kernel checks
+  each cycle (about 3.5 minutes in total); `sameRP` is the resulting permutation, and
+  `not_sd7_of_sameDom` shows it moves nothing `starPerm7` moves.
+* `FullSeven.lean`: `RankPermM.union` joins rank-raising permutations with disjoint domains. The
+  top cycle and family M1 lie outside the table regions (their region codes are not keys, checked
+  by the kernel), so `full7S k = starPerm7 + top cycle + M1 + same-size cycles`. Families M2a and
+  M2b use 9 table regions (for example the length-6 piece of M2a lies in the group
+  (d, Σ(j+1)r_j) = (3, 10)), so they are not part of `full7S`.
+
+What `full7S` leaves (`cover7.py`): n = 12: nothing; n = 19: 7 (Durfee 3 and 4); n = 26: 7
+(Durfee 4 and 5); n = 33: 105, of which 92 have Durfee size 5; n = 40: 406, of which 373 have
+Durfee size 5 and 20 Durfee size 6. Up to Durfee size 4 the same-size cycles leave about 20
+partitions per n (`same7.py`). Next: the same-size table at Durfee size 5 (about 4 million local
+boxes to sift), then cross-size cycles for the small remainders, as in pull request #1 for m = 5.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
