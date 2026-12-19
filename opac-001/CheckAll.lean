@@ -147,6 +147,13 @@ import OPAC001
 #print axioms OPAC001.InertSeven.same_disj
 #print axioms OPAC001.InertSeven.full7S_equidistributed
 #print axioms OPAC001.InertSeven.full7S_pow
+#print axioms OPAC001.InertSeven.famRP
+#print axioms OPAC001.InertSeven.famDom_disj
+#print axioms OPAC001.InertSeven.famF1_good
+#print axioms OPAC001.InertSeven.famF4b_good
+#print axioms OPAC001.InertSeven.top7_code
+#print axioms OPAC001.InertSeven.casc7_equidistributed
+#print axioms OPAC001.InertSeven.casc7_pow
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -201,6 +208,7 @@ import OPAC001
 #check @OPAC001.InertFive.cascade_equidistributed
 #check @OPAC001.full7M_equidistributed
 #check @OPAC001.InertSeven.full7S_equidistributed
+#check @OPAC001.InertSeven.casc7_equidistributed
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/

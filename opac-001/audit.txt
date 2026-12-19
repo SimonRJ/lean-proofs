@@ -142,6 +142,13 @@
 'OPAC001.InertSeven.same_disj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.InertSeven.full7S_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.InertSeven.full7S_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.famRP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.famDom_disj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.famF1_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.famF4b_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.top7_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.casc7_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.casc7_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -228,4 +235,6 @@ OPAC001.InertFive.cascade_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
 OPAC001.full7M_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
 OPAC001.InertSeven.full7S_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.InertSeven.casc7_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card

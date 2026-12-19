@@ -1088,6 +1088,36 @@ n = 33 is G(1, 0) with T₃(0, 1)); G(0, t₂) joins T₄ (n = 19 is G(0, 0) wit
 points with t₂ = 0 are exactly the trio of family M1, which joins the Durfee-2 piece. Porting the
 cross-size family framework of pull request #1 (`CrossFam.lean`) to m = 7 is the next step.
 
+## 23. The first cross-size families for mod 7 (round 15, continued)
+
+**Defects.** After the same-size cycles (Durfee size ≤ 5), each group (d, corner size C) leaves a
+small defect (`defects7.py`), always a union of centred residue sets ({0}, {1, 6}, {2, 5},
+{3, 4}, …), for example (3, 19): ranks 2, 3, 4, 5; (3, 12): ranks 0, 1, 6; (4, 26): ranks
+0, 2, 3, 4, 5; (5, 26): ranks 1, 6.
+
+**Families** (`casc7.py`, `casc7b.py`; Lean `CrossFamSeven.lean`, `CascSeven.lean`). With G, T₃, T₄
+as in section 22:
+
+* `famM1`: T₃(u, 0) with the Durfee-2 piece (family M1, rewritten as a `Fam`, so `casc7` no longer
+  uses the list version);
+* `famF1`: G(t₁ + 1, t₂) with T₃(t₁, t₂ + 1);
+* `famF2`: G(0, t₂) with T₄(t₂);
+* `famF3`: corner size 26, the Durfee-4 defect at t = (0, 0, p₀, p₁) with the Durfee-5 defect at
+  t = (0, 0, p₀, p₁, 0);
+* `famF4a`, `famF4b`: the same at corner size 33, where the two defects make exactly two cycles.
+
+`casc7 k` = `starPerm7` + top cycle + same-size cycles + these six families. Lean proves, for every
+k, that it is a permutation of order 7 raising the rank by 1 on its domain; each family is checked
+to be well formed, to lie in the `starPerm7` residual, outside the table and the top cycle, and to be
+disjoint from the others (shared keys differ in a quotient coordinate).
+
+**Coverage (computer check).** `casc7` matches every partition of n = 5, 12, 19, 26 and 33: for
+these sizes it is a complete explicit rank bijection for Dyson's mod 7 rank. At n = 40 it leaves 42
+(6 at Durfee size 4, 16 at Durfee size 5, 20 at Durfee size 6); at n = 47, 287 (270 at Durfee
+size 6); at n = 54, 1,190 (1,147 at Durfee size 6). The next obstruction is Durfee size 6, where
+the free part sizes change from {3, 4, 5} to {1, 4, 5, 6} (the odd-to-even step of the cascade) and
+a same-size table would be about 16 times larger.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
