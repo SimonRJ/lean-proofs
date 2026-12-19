@@ -1320,6 +1320,84 @@ exactly what a natural rule must do, uniformly in n and in the Durfee size. §26
 structure inside the existing rule: after starPerm the leftovers are whole tails, and same-size
 matching is complementary-tail pairing.
 
+## 30. Complementary stacks: tableau Durfee symbols and the obstruction (round 53)
+
+Prompted by the round-53 recommendation to look for a structural map between complementary
+stacks (mod 7, lengths 1 ↔ 6) rather than another Durfee table. Scripts: `research/stacks/`.
+
+**Circularity.** Agreed: §29 is an equivalence, so it cannot be used to *prove* that
+complementary stacks are equinumerous. A solution must construct the partner map directly; the
+counts then follow from it. Nothing below assumes the theorem of Atkin and Swinnerton-Dyer; the
+balance checks are computer checks, used only as tests.
+
+**1. The highest-weight stacks are tableau Durfee symbols (observation, checked).** Write the
+Durfee symbol of a partition as two rows, the arm column heights (top) and the leg lengths
+(bottom), each increasing. With the increasing tensor order, the signature rule says a state is
+highest weight iff Σ_{i≤k} b_i ≤ Σ_{i<k} a_i for every k, which is exactly the condition that the
+i-th bottom entry is larger than the i-th top entry: **the two rows form a semistandard tableau**.
+So the stacks of length L at size n are in bijection with
+
+  partitions of n of rank L − 1 whose Durfee symbol is a tableau
+
+(equivalently: two-row SSYT of shape (b + L − 1, b), entries ≤ d, entry sum n − d², summed over
+d). Checked against N_d(r, n) − N_d(r + 2, n) for n ≤ 23 (`tab.py`), and the balance
+n_ℓ = n_{m−ℓ} for the tableau symbols for n ≤ 44 (mod 5) and n ≤ 40 (mod 7) (`classcheck.py`;
+for example n = 40, mod 7: 542/542, 567/567, 582/582). Example, n = 12, ranks 0 and 7 against 5:
+
+| rank 0 or 7 (type 1) | rank 5 (type 6) |
+|---|---|
+| (4,3,3,2): d = 3, top [1], bottom [2] | (8,2,2): d = 2, top [1,1,1,1,1,1], bottom [2] |
+| (9,3): d = 2, top [1,1,1,1,1,1,2] | (7,5): d = 2, top [1,1,2,2,2] |
+
+So the stack-partner problem is a concrete question about these tableau symbols: a size-preserving
+bijection between those of rank ≡ ℓ − 1 and those of rank ≡ −ℓ − 1 (mod m). A partner map must
+change the rank by Δ ≡ −2ℓ (mod m): for mod 7, Δ ≡ 5 for ℓ = 1, Δ ≡ 3 for ℓ = 2, Δ ≡ 1 for ℓ = 3.
+
+**2. The per-Durfee imbalance is intrinsic and moves both ways.** For each Durfee size d, the
+imbalance D_d = n_ℓ^{(d)} − n_{m−ℓ}^{(d)} is determined by Σ ζ^rank over the partitions of Durfee
+size d, so every construction must transport exactly this much between Durfee sizes. For
+mod 7, ℓ = 1, by k (n = 7k + 5):
+
+| d | D_d for k = 0, 1, 2, … |
+|---|---|
+| 1 | 0, 0, 0, … (the hooks are balanced) |
+| 2 | 0, −1, 0, −1, 0, −1, … |
+| 3 | 0, 1, −1, 1, 0, 0 (period 6) |
+| 4 | 0, 0, 1, 0, −1, 2, 1, −1, 1, 2, 0, 1, 1, 1, 2, 1 |
+| 5 | 0, 0, 0, 0, 1, −2, −3, 3, 2, −4, −3, 1, 2, −1, −4, −2 |
+| 6 | 0, 0, 0, 0, 0, 1, 2, −3, −6, 2, 9, 2, −9, −8, 4, 10 |
+| 7 | 0, 0, 0, 0, 0, 0, 0, 1, 4, −1, −10, −9, 9, 20, 5, −18 |
+
+The partial sums S_d (the imbalance carried from Durfee sizes ≤ d to larger ones) are
+−x/(1−x²) for d = 2 and −x²/(1−x³) for d = 3 (single atoms, like the mod 5 carries of §11), but
+from d = 4 on their numerators over (x^{⌊d/2⌋+1}; x)_{⌈d/2⌉} have mixed signs and growing
+coefficients (d = 7: 13 terms, coefficients up to 13). So a natural partner map cannot send
+stacks between Durfee sizes in one direction only, and cannot preserve Durfee size.
+
+**3. Simple candidate maps fail early (smallest counterexamples).**
+
+* Keep the Durfee size: fails at n = 5 (mod 7) and n = 4 (mod 5).
+* Fixed rank shift r ↦ r + (m − 2ℓ) or r ↦ r − 2ℓ, level by level: fails at n = 12 (mod 7):
+  one tableau symbol of rank 7 but none of rank 12; none of rank −2.
+* Keep the number of legs, the leg sum, the largest top entry, or d minus the largest entry:
+  none of these refines the balance (`refine.py`; first failures at n = 12 or earlier for mod 7,
+  n = 14 or earlier for mod 5).
+* Local size-preserving moves with the right rank change (Δ = +1 for ℓ = 3): splitting an even arm
+  column 2h into two columns h fails for (6,2,2,2) (no even arm); merging two leg rows h into one
+  row 2h fails there too (2h exceeds the Durfee size), so the Durfee square must change.
+
+**4. On the ray-lifting lemma.** It is correct as stated (injective lift, common size increment,
+ranks preserved mod m) and is what `famS0`–`famS7` use. In the tableau picture the lift "t₃ + 1"
+adds seven top entries equal to 4 (rank + 7), which keeps a tableau symbol a tableau symbol. Part
+size 4 stops being a free direction at Durfee size 8 in the starPerm residual, but in the tableau
+picture adding seven equal top entries h ≤ d is always possible; whether a partner map can be
+chosen to commute with all such lifts is open.
+
+**Where this leaves the target.** The problem is now: a natural, size-preserving bijection on
+tableau Durfee symbols changing the rank by Δ ≡ −2ℓ (mod m), necessarily changing the Durfee
+square, with no assumption of equidistribution. The data above (per-Durfee imbalances, failing
+statistics) are the constraints any candidate has to meet.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
