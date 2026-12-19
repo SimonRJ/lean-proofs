@@ -5,7 +5,7 @@ Copyright (c) 2026 Simon Watts. Released under the MIT licence.
 
 `RankPermM.union` joins two rank-raising permutations with disjoint domains. The top cycle and
 family M1 lie outside the regions of the same-size table (their region codes are not table keys),
-so `starPerm7`, the top cycle, M1 (for odd `k`) and the same-size cycles of Durfee size at most 4
+so `starPerm7`, the top cycle, M1 (for odd `k`) and the same-size cycles of Durfee size at most 5
 combine into one explicit permutation `full7S k` of order 7 that raises the rank by 1 modulo 7 on
 every partition it moves. (Families M2a and M2b of `FamSeven.lean` use regions of the table, so
 they are not part of this rule.)
@@ -73,6 +73,15 @@ namespace InertSeven
 
 /-! ### The top cycle and M1 lie outside the table regions -/
 
+/-- Every key is found in its hash bucket. -/
+theorem look_of_key {x : ℕ} (hx : x ∈ keys) : look (pairs.getD (x % 97) []) x = some (nxt x) := by
+  obtain ⟨c, hc, h⟩ := pair_zip hx
+  exact ((cycFact c hc).2.2 _ h).2
+
+/-- So a code missing from its bucket is not a key (a check of one bucket only). -/
+theorem not_key_of_look {x : ℕ} (h : look (pairs.getD (x % 97) []) x = none) : x ∉ keys :=
+  fun hx => by rw [look_of_key hx] at h; cases h
+
 theorem not_sameDom_of {n d : ℕ} {a b : ℕ → ℕ} (p : Nat.Partition n)
     (hp : sortedParts p = dlist d a b) (ha : Supp d a) (hb : Supp d b)
     (hc : codeOf d a b ∉ keys) : ¬ SameDom p := by
@@ -87,7 +96,7 @@ theorem hook7_not_same (k j : ℕ) (hj : j ≤ 4) : ¬ SameDom (hook7 k j hj) :=
   rw [codeOf_congr (a' := fl [4 - j]) (b' := fl [j]) (fun i hi => by
     obtain rfl : i = 0 := by omega
     simp only [hookA_zero, hookB_zero, fl, List.getD_cons_zero]; omega)]
-  interval_cases j <;> decide +kernel
+  interval_cases j <;> exact not_key_of_look (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem part1_not_same (k : ℕ) : ¬ SameDom (part1 k) := by
@@ -95,10 +104,10 @@ theorem part1_not_same (k : ℕ) : ¬ SameDom (part1 k) := by
   rcases Nat.mod_two_eq_zero_or_one k with h | h
   · rw [codeOf_congr (a' := fl [1, 0]) (b' := fl [0, 0]) (fun i hi => by
       interval_cases i <;> simp [p1A, p1B, fl, h] <;> omega)]
-    decide +kernel
+    exact not_key_of_look (by decide +kernel)
   · rw [codeOf_congr (a' := fl [0, 3]) (b' := fl [2, 0]) (fun i hi => by
       interval_cases i <;> simp [p1A, p1B, fl, h] <;> omega)]
-    decide +kernel
+    exact not_key_of_look (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem part6_not_same (k : ℕ) : ¬ SameDom (part6 k) := by
@@ -106,10 +115,10 @@ theorem part6_not_same (k : ℕ) : ¬ SameDom (part6 k) := by
   rcases Nat.mod_two_eq_zero_or_one k with h | h
   · rw [codeOf_congr (a' := fl [0, 0]) (b' := fl [1, 0]) (fun i hi => by
       interval_cases i <;> simp [p6A, p6B, fl, h] <;> omega)]
-    decide +kernel
+    exact not_key_of_look (by decide +kernel)
   · rw [codeOf_congr (a' := fl [0, 2]) (b' := fl [2, 1]) (fun i hi => by
       interval_cases i <;> simp [p6A, p6B, fl, h] <;> omega)]
-    decide +kernel
+    exact not_key_of_look (by decide +kernel)
 
 theorem top7_not_same {k : ℕ} {p : Nat.Partition (7 * k + 5)} (hp : p ∈ topCycle7 k) :
     ¬ SameDom p := by
@@ -137,19 +146,19 @@ theorem m1_not_same {k : ℕ} (hk : k % 2 = 1) : ∀ p ∈ m1L hk, ¬ SameDom p 
   simp only [m1L, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact mk7_not_same _ _ [1, 0, 0] [0, 1, 0] _ rfl rfl
-      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (by decide +kernel)
+      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (not_key_of_look (by decide +kernel))
   · exact mk7_not_same _ _ [0, 0, 1] [0, 0, 0] _ rfl rfl
-      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (by decide +kernel)
+      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (not_key_of_look (by decide +kernel))
   · exact mk7_not_same _ _ [0, 0] [2, 3] _ rfl rfl
-      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (by decide +kernel)
+      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (not_key_of_look (by decide +kernel))
   · exact mk7_not_same _ _ [1, 3] [1, 0] _ rfl rfl
-      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (by decide +kernel)
+      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (not_key_of_look (by decide +kernel))
   · exact mk7_not_same _ _ [0, 1] [2, 2] _ rfl rfl
-      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (by decide +kernel)
+      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (not_key_of_look (by decide +kernel))
   · exact mk7_not_same _ _ [2, 3] [0, 0] _ rfl rfl
-      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (by decide +kernel)
+      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (not_key_of_look (by decide +kernel))
   · exact mk7_not_same _ _ [0, 0, 0] [0, 0, 1] _ rfl rfl
-      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (by decide +kernel)
+      (fun j hj => by interval_cases j <;> simp [fl] <;> omega) (not_key_of_look (by decide +kernel))
 
 /-! ### The combined rule -/
 
@@ -177,7 +186,7 @@ theorem same_disj (k : ℕ) : ∀ p, (sameRP (7 * k + 5)).dom p → ¬ (low7 k).
   · exact m1_not_same h1 p h hs
 
 /-- **The combined `m = 7` rule** on the partitions of `7k + 5`: `starPerm7`, the top cycle,
-family M1 (odd `k`) and the same-size cycles of Durfee size at most 4. -/
+family M1 (odd `k`) and the same-size cycles of Durfee size at most 5. -/
 def full7S (k : ℕ) : RankPermM 7 (7 * k + 5) :=
   (low7 k).union (sameRP (7 * k + 5)) (same_disj k)
 

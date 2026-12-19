@@ -1061,8 +1061,8 @@ The region method of pull request #1, ported from m = 5 to m = 7.
 * `SevenEnc.lean`, `SevenTable*.lean`, `SevenCycles.lean`: regions are coded in base 100
   (a local state (r, c) with r ≤ 5 has 21 values). The residual regions with Durfee size ≤ 4
   (21 + 35 + 469 + 2233 of them) are grouped by (d, Σ(j+1)r_j); inside each group the regions
-  with ranks 0, …, 6 are matched in canonical (sorted) order, giving 355 cycles. The kernel checks
-  each cycle (about 3.5 minutes in total); `sameRP` is the resulting permutation, and
+  with ranks 0, …, 6 are matched in canonical (sorted) order, giving 355 cycles (5,761 with
+  Durfee size 5, see below). The kernel checks each cycle; `sameRP` is the resulting permutation, and
   `not_sd7_of_sameDom` shows it moves nothing `starPerm7` moves.
 * `FullSeven.lean`: `RankPermM.union` joins rank-raising permutations with disjoint domains. The
   top cycle and family M1 lie outside the table regions (their region codes are not keys, checked
@@ -1070,11 +1070,23 @@ The region method of pull request #1, ported from m = 5 to m = 7.
   M2b use 9 table regions (for example the length-6 piece of M2a lies in the group
   (d, Σ(j+1)r_j) = (3, 10)), so they are not part of `full7S`.
 
-What `full7S` leaves (`cover7.py`): n = 12: nothing; n = 19: 7 (Durfee 3 and 4); n = 26: 7
-(Durfee 4 and 5); n = 33: 105, of which 92 have Durfee size 5; n = 40: 406, of which 373 have
-Durfee size 5 and 20 Durfee size 6. Up to Durfee size 4 the same-size cycles leave about 20
-partitions per n (`same7.py`). Next: the same-size table at Durfee size 5 (about 4 million local
-boxes to sift), then cross-size cycles for the small remainders, as in pull request #1 for m = 5.
+**Extended to Durfee size 5.** The 38,360 residual regions with Durfee size 5 (from about 4 million
+local boxes, 38 s in Python) add 5,406 cycles: 5,761 in all, kernel-checked in 24 files (about an
+hour). The literal lists are split into one definition per hash bucket, since a single
+40,000-entry literal exceeds the elaboration limit.
+
+What `full7S` leaves (`cover7.py`, `CYC7=cycles7_d5.json`): n = 12: nothing; n = 19: 7; n = 26: 7;
+n = 33: 21; n = 40: 49 (20 of them Durfee 6); n = 47: 301 (270 of them Durfee 6). A Durfee-6 table
+would be about 16 times larger again, beyond what the kernel can check here in reasonable time.
+
+**The remainder is a boundary-splitting cascade, as for m = 5** (`left7.py`). Write G for the
+four Durfee-3 regions with remainders r = (1, 0, 3) and ranks 2, 3, 4, 5 (free part sizes 2 and 3,
+quotients t₁, t₂), T₃ for the three Durfee-3 regions r = (1, 1, 0), (0, 0, 1), (0, 0, 1) with
+ranks 0, 1, 6, and T₄ for the analogous Durfee-4 trio r = (1, 1, 0, 0), (0, 0, 1, 0), (0, 0, 1, 0).
+Then G(t₁, t₂) with t₁ ≥ 1 joins T₃(t₁ − 1, t₂ + 1) (one block of 2s traded for one block of 3s:
+n = 33 is G(1, 0) with T₃(0, 1)); G(0, t₂) joins T₄ (n = 19 is G(0, 0) with T₄(0)); and the T₃
+points with t₂ = 0 are exactly the trio of family M1, which joins the Durfee-2 piece. Porting the
+cross-size family framework of pull request #1 (`CrossFam.lean`) to m = 7 is the next step.
 
 ## Suggested next steps
 

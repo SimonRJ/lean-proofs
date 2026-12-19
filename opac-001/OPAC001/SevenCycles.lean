@@ -1,9 +1,9 @@
 /-
 Copyright (c) 2026 Simon Watts. Released under the MIT licence.
 
-# Same-size cycles for the `m = 7` starPerm residual (Durfee size at most 4)
+# Same-size cycles for the `m = 7` starPerm residual (Durfee size at most 5)
 
-The `m = 7` version of `SameCycles.lean`. For each of the 355 table cycles, the seven regions
+The `m = 7` version of `SameCycles.lean`. For each of the 5,761 table cycles, the seven regions
 share the Durfee size `d` and the remainder size `Σ (j + 1) r_j`, and have corner ranks
 `0, 1, …, 6`. Keeping the quotients `t_j` and replacing the corner moves every residual
 partition of one region to the same point of the next. This is an explicit permutation of order
