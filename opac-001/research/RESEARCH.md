@@ -1574,6 +1574,67 @@ not proportional, they span a two-dimensional space and satisfy exactly this one
 proof would need closed forms for each residue part (theta-function work), or a correspondence
 between the lattice points of H₃ and those of H₁₈, H₂₀.
 
+## 35. An elementary proof of Dyson's mod 5 conjecture (functional equations)
+
+Garvan's Problem 2 asks for simple proofs of his Hecke–Rogers identities, which "would lead to a
+truly elementary proof" of the rank conjectures. For mod 5 this can now be done: (2.18) and (2.20)
+follow from one functional equation, by term-by-term lattice checks, and §33 does the rest.
+Checks: `runs/feq12.py`, `runs/fe_maps.py` (and `runs/hr.py` for the identities themselves).
+
+**Step 1 (classical).** R(z; q) = (1 − z) A(z)/(q)∞ with A(z) = Σ_{n∈ℤ} (−1)^n q^{n(3n+1)/2}/(1 − zq^n)
+(the Lambert form of the rank generating function; Dyson gave a combinatorial argument for the
+equivalent formula for N(m, n)).
+
+**Step 2. A(zq) = −q z³ A(z) + (q)∞ (1 − q z²).** Shift n ↦ n − 1 in A(zq) to get
+−q Σ (−1)^n q^{n(3n+1)/2} q^{−3n}/(1 − zq^n), and write q^{−3n} = z³ (zq^n)^{−3} with
+x^{−3}/(1 − x) = 1/(1 − x) + x^{−3} + x^{−2} + x^{−1}. The three extra sums are
+Σ (−1)^n q^{n(3n+1)/2 − an}: (q)∞ for a = 1 (Euler), 0 for a = 2 (n ↦ 1 − n) and −q^{−1}(q)∞ for a = 3
+(triple product).
+
+**Step 3. Functional equations.** F_k := (1 + z + … + z^{k−1})(z^k q)∞(z^{−k} q)∞(q)∞ R(z; q) = j(z^k; q) A(z)/(q)∞
+is holomorphic on ℂ* (the zeros of j(z^k; q) cancel the poles of A), and with
+j(xq^k; q) = (−1)^k x^{−k} q^{−k(k−1)/2} j(x; q):
+
+  F_k(zq) = (−1)^{k+1} z^{3−k²} q^{1−k(k−1)/2} F_k(z) + (−1)^k z^{−k²} q^{−k(k−1)/2} (1 − q z²) j(z^k; q).
+
+**Step 4. (2.18).** For k = 1 the homogeneous equation Y(zq) = q z² Y(z) says y_i = q^{1−i} y_{i−2} for
+the z-coefficients, so y_{2s+ε} = q^{−s²−εs} y_ε; since the coefficients are power series in q this
+forces Y = 0. So F₁ is the unique solution, and it suffices that H₁₈ satisfies FE₁. It does, term by
+term: in 2H₁₈ the monomials z^{n−3j} and z^{n−3j+1} at (n, j) match those at (n + 1, j + 1), and
+z^{3j−n}, z^{3j−n−1} those at (n − 1, j − 1) (signs and exponents agree identically). What is left
+lies on the edges j = 0, j = n/2 (A) and j = 1, j = n/2 (B); summing them gives
+2 Σ_{u≥0} (−1)^u z^{−u} q^{u(u−1)/2} − 2 Σ_{u≥0} (−1)^u z^{u+2} q^{u(u+1)/2+1}
++ 2 Σ_{u≥1} (−1)^u z^{1−u} q^{u(u+1)/2+1} + 2 Σ_{n≥2} (−1)^n z^n q^{n(n+1)/2}, which is exactly
+−2 z^{−1}(1 − q z²) j(z; q).
+
+**Step 5. (2.20).** For k = 2 the homogeneous equation Y(zq) = −z^{−1} Y(z) gives y_{i+1} = −q^i y_i,
+so Y = c · j(z; q). H₂₀ satisfies FE₂ term by term: z^{n+1} at (n, j) matches z^{n+2} at (n + 1, j),
+and z^{−n} at (n, j) matches z^{1−n} at (n − 1, j); the unmatched terms on the edges |j| = n/2 sum to
+Σ_{w∈ℤ} (−1)^w z^{2w} (q^{w(w+3)/2} + q^{w(w+1)/2}) = z^{−4} q^{−1} (1 − q z²) j(z²; q). So
+F₂ − H₂₀ = c · j(z; q). At z = −1: F₂(−1) = 0 (factor 1 + z), H₂₀(−1) = 0 term by term
+((−1)^{n+1} + (−1)^{−n} = 0), and j(−1; q) = Σ q^{i(i−1)/2} ≠ 0, so c = 0. (H₂₀ also vanishes at ±q^{1/2},
+by pairing (n, j) with (n + 1, j).) This is purely formal.
+
+**Step 6.** Lemma 3.1 (triple product) and §33: (1 + ζ)H₁₈ − H₂₀ = (1 + ζ)(ζ² + ζ³ − ζ − ζ⁴) q J₂₅,₅ R(ζ; q),
+and the exponent-≡ 0 (mod 5) part of the left side vanishes term by term (`hecke_orbit_cancel`,
+proved in Lean). Hence R₄ = 0, i.e. N(0, 5, 5n + 4) = … = N(4, 5, 5n + 4).
+
+So the whole mod 5 proof is: the Lambert form of R, the triple product, Euler's pentagonal theorem,
+partial fractions, and explicit lattice matchings (translations, two involutions, boundary sums).
+Garvan's proofs of (2.18) and (2.20) use Bailey pairs and Hickerson–Mortenson's Appell–Lerch
+machinery; I have not seen this functional-equation route in the literature. It is still not a
+bijection (it divides by J₂₅,₅ and works in ℤ[ζ]), but every step is an explicit identity between
+signed sets, so it is the natural skeleton for an involution-principle bijection.
+
+**Mod 7 status in the same language.** The conjectured H₃ (§34) satisfies FE₃ (checked for |i| ≤ 30
+to q⁵⁰; for t ≥ 6 the three families shift s ↦ s − 2 and the one boundary term is exactly the
+inhomogeneous term, q^{s(s+1)/2} resp. q^{s(s+3)/2}). The homogeneous space for k = 3 is 6-dimensional
+(y_i = q^{i−4} y_{i−6}); a nonzero element has 6 zeros in a fundamental annulus, while F₃ vanishes at
+ω, ω², ω^a q^{1/3}, ω^a q^{2/3} (8 points). So H₃ = F₃ follows from H₃(ω) = 0 and H₃(ω^a q^{1/3}) = 0
+(the others follow by the symmetry H₃(z) = z² H₃(1/z) and FE₃). These four hold numerically to q⁵⁰
+(`runs/feq.py`) but are **not** term by term: at each point the cone part is minus the definite
+part (`runs/zeros2.py`). Proving them, and the mod 7 residue vanishing of §34, remain open.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
