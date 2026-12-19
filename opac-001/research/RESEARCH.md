@@ -1398,6 +1398,42 @@ tableau Durfee symbols changing the rank by Δ ≡ −2ℓ (mod m), necessarily 
 square, with no assumption of equidistribution. The data above (per-Durfee imbalances, failing
 statistics) are the constraints any candidate has to meet.
 
+## 31. The stack reduction, proved in Lean; refinement and matching experiments
+
+**Theorem (`OPAC001/StackReduction.lean`, `stackRP_total`).** For odd m and every n: let a
+*highest-weight* partition be one with no complete block whose leftover-box string position is
+at the top (`IsHW`: E = 0), with *type* `ty` = string length mod m. Suppose `τ` is an involution
+on the highest-weight partitions of nonzero type sending type ℓ to type m − ℓ (`Partner m n`).
+Then the block rule, the crystal rule, and one m-cycle through each pair of tails h, τ h form a
+rank-raising permutation of order m that moves **every** partition of n
+(`equidistributed_of_partner`: so the rank classes are equal). The m-cycle through a pair is
+explicit: index the m points by s = 0, …, m − 1 (the first ty(h) points down the tail of h, then
+the tail of τ h), so that the rank class of point s is ty(h) − 1 − 2s; the rule sends s to
+s + (m − 1)/2 mod m. Only the standard axioms are used.
+
+So OPAC-001 for a given n is now exactly the construction of `τ`: an explicit pairing of
+highest-weight partitions of complementary types. The theorem does not assume the theorem of
+Atkin and Swinnerton-Dyer (τ is a hypothesis), which addresses the circularity concern of
+round 53. (The box version is used here: after the block rule the strings are those of the
+leftover box, with remainders r_j ≤ m − 2 and free block counts t_j; §30's tableau picture is the
+same with no block rule.)
+
+**No standard statistic refines the balance (`refine_stats*.py`).** Within the fibres of the
+crank, crank mod m, the m-core, its size, the m-quotient sizes, the number of parts or the largest
+part mod m, the number of distinct parts, the BG-rank, the Andrews–Stanley statistic
+O(λ) − O(λ′) mod 4, 2-, 3-, 4-cores, Durfee size parity, …, the rank classes are already
+unequal at n = 4 or 9 (mod 5) and n = 5 or 12 (mod 7). (Parity of the number of odd parts is
+constant on each n, so it is no refinement.)
+
+**Minimum-cost matchings are local (`mincost.py`, `movetypes.py`).** Matching complementary
+tableau symbols of the same n so as to move as few cells as possible: for mod 5 types 2 ↔ 3 at
+n = 29, 75 of 115 pairs differ by moving one cell and 20 by two; for types 1 ↔ 4, 98 of 112 pairs
+by two cells. The commonest moves are "split an arm column of height 2 into two of height 1"
+(rank + 1), "shorten a leg of length 3 by one and add an arm of height 1" (rank + 1), and "add two
+arms of height 1, remove a leg of length 2" (rank + 3). This suggests that a natural τ may be
+built from a few local moves, with a rule for the cases where they do not apply (some pairs must
+move the rank down by m − 1 or change the Durfee square); no such rule has been found yet.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
