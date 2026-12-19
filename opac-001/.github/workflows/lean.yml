@@ -34,13 +34,16 @@ jobs:
           exit 1
 
       - name: Build the heaviest modules one or two at a time
-        # SmallCases needs about 5 GB, so it is built alone. The SameTable7F* and SameTable8F*
+        # SmallCases needs about 5 GB, so it is built alone; so are the small-n coverage
+        # checks CoverSeven* (up to about 4.8 GB each). The SameTable7F* and SameTable8F*
         # table files need about 4 GB each, so they are built two at a time. Everything else
         # (the CrossFams* files and the m = 7 tables SevenTableF*) needs at most about 2.7 GB and
         # is left to the main build.
         run: |
           set -o pipefail
-          for m in OPAC001.SmallCases OPAC001.SameTable7Base OPAC001.SameTable8Base; do
+          for m in OPAC001.SmallCases OPAC001.SameTable7Base OPAC001.SameTable8Base \
+              OPAC001.CoverSevenA OPAC001.CoverSevenB OPAC001.CoverSevenC0 OPAC001.CoverSevenC1 \
+              OPAC001.CoverSevenC2; do
             echo "::group::lake build $m"
             lake build "$m" 2>&1 | tee -a build.log
             echo "::endgroup::"

@@ -1,5 +1,7 @@
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
-sys.path.insert(0, '/home/claude/opac-001/research/boundary_splitting')
+sys.path.insert(0, os.path.join(HERE, '..', 'boundary_splitting'))
 from star import star_fixed, partitions, rank
 def conj(l):
     return [sum(1 for x in l if x > i) for i in range(l[0])] if l else []

@@ -1187,6 +1187,77 @@ So `viaConj` applied to starPerm is a genuinely different rule, but its fixed se
 size (both are equidistributed). The useful point is structural: a future natural rule needs to
 be found only on classes 0–2 (mod 5) or 0–3 (mod 7).
 
+## 26. The leftovers are whole crystal-string tails (computer experiment)
+
+Scripts: `research/crystal_tails/` (`tails2.py`, `surplus.py`, `samers.py`). Only the regions
+that matter are counted: corner size C ≡ 4 (mod 5), C ≡ 5 (mod 7).
+
+For a fixed pattern of remainders r = (r_0, …, r_{d−1}), the corner states c (0 ≤ c_j ≤ r_j) form
+the sl₂ crystal B(r_0) ⊗ … ⊗ B(r_{d−1}) in the reordered tensor order `starOrd`, and the rank
+class of a state is Σ(2c_j − r_j), its weight. The crystal step of starPerm cycles each string of
+length L in blocks of m and leaves its top L mod m states (the "tail"). The Glaisher step then
+removes further states. Findings:
+
+1. **Glaisher never cuts a tail.** Every tail is either kept whole or removed whole. Checked for
+   every tail: mod 5 for d ≤ 8 (29,668 kept, 2,571,286 removed at d = 8), mod 7 for d ≤ 6
+   (9,862 kept, 1,309,702 removed at d = 6). So the regions left by starPerm are exactly a
+   disjoint union of whole string tails.
+2. **Each tail is a symmetric arc of rank classes.** A tail of a string of length L ≡ ℓ (mod m)
+   has ℓ states, with classes {ℓ−1, ℓ−3, …, 1−ℓ} mod m. Mod 5 these are {0}, {±1}, {0, ±2},
+   {±1, ±2}; mod 7 {0}, {±1}, {0, ±2}, {±1, ±3}, {0, ±2, ±3}, {±1, ±2, ±3}. So a tail of type ℓ
+   and a tail of type m − ℓ together contain each rank class exactly once.
+3. **Same-size cycles = pairs of complementary tails (mod 5).** Pairing tails of types 1↔4 and
+   2↔3 inside each same-size group gives the maximum number of same-size cycles in every group
+   with d ≤ 6, and in all but one group at d = 7 (C = 84) and at d = 8 (C = 104), where it is one
+   short (two leftover tails of types 3 and 4 still make one more cycle if one tail is split):
+
+   | Durfee size d (mod 5) | 3 | 4 | 5 | 6 | 7 | 8 |
+   |---|---|---|---|---|---|---|
+   | most same-size cycles | 2 | 6 | 56 | 195 | 1,599 | 14,824 |
+   | by complementary tail pairs | 2 | 6 | 56 | 195 | 1,598 | 14,823 |
+   | pairs possible inside one remainder pattern r | – | – | 31 | 146 | 1,323 | 13,342 |
+
+   The first row is exactly the number of same-size cycles in the Lean tables. Mod 7 the
+   pairing is a little short (d = 3: 7 of 8, d = 4: 40 of 42, d = 5: 767 of 774, d = 6: 4,885
+   of 4,906); there a few tails must be split.
+4. **Which tails pair with which is the remaining choice.** A growing share of the pairs can be
+   made inside one remainder pattern (55% at d = 5, 90% at d = 8, mod 5); the rest must join
+   different patterns with the same Σ(j+1)r_j, for example r = (2,1,0) with r = (1,0,1). No
+   fixed local rule was found that makes this choice uniformly; the direction of the surplus
+   (more type-1 tails than type-4, or the reverse) changes from group to group.
+
+So the same-size part of the problem is now a matching of whole crystal-string tails, of
+complementary types, inside each same-size group. A natural rule would be a canonical bijection
+between tails of length ≡ ℓ and tails of length ≡ m − ℓ (mod m).
+
+**A side result for mod 7.** Only corners with C ≡ 5 (mod 7) matter for n = 7k + 5. The earlier
+estimate of 34,657 same-size cycles at Durfee 6 counted all residues; only **4,906** are needed
+(the Lean tables for d ≤ 5 likewise contain all residues, while only 8 + 42 + 774 cycles are
+needed). Extending the mod 7 rule to Durfee 6 is therefore about seven times cheaper than
+estimated.
+
+## 27. Lean: the mod 7 rule is complete for n ≤ 33
+
+`OPAC001/CoverSeven.lean` proves `casc7_total`: for n = 7k + 5 with k ≤ 4 (n = 5, 12, 19, 26,
+33), `casc7` moves every partition of n. Method:
+
+* the verified enumeration `gen` lists all partitions (`sortedParts_mem_gen`);
+* `CovL` is a list-level condition: not fixed by starPerm (`¬ Res7`, via `not_sd7_iff`), or a
+  same-size key, or one of the seven top-cycle partitions, or in one of the six families;
+* `decide +kernel` checks `CovL` for all partitions (10,143 for n = 33), split by largest parts
+  into chunks of at most 350 partitions (`gen_split`), so each file needs at most 4.8 GB;
+* same-size keys are checked through `codes7`, a list of 364 keys in table order, which is
+  checked once to be a sublist of the 40,327 keys (`codes7_isSub`).
+
+It uses only the standard axioms (audit.txt, 160 results). It turns the earlier Python check for
+n ≤ 33 into a Lean theorem. It is about finitely many n only.
+
+**Mod 5 by the same method is not feasible to n = 79.** The kernel check runs at roughly 35
+partitions per second; n = 79 has 4,697,205 partitions (more than a day of kernel time). A Lean
+proof up to 79 needs the structural route: reduce a fixed partition to its region corner and its
+free quotients t (the lemmas `frozen72`/`frozen73`, `res7_region` and their mod 5 versions
+already give this), then check the finitely many corners with C ≤ 79 instead of all partitions.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
