@@ -175,6 +175,11 @@ import OPAC001
 #print axioms OPAC001.equidistributed_iff_hw
 #print axioms OPAC001.nonempty_partner_iff
 #print axioms OPAC001.HeckeOrbit.hecke_orbit_cancel
+#print axioms OPAC001.HeckeFE.fe1_K
+#print axioms OPAC001.HeckeFE.fe2_L
+#print axioms OPAC001.HeckeFE.alt_L
+#print axioms OPAC001.HeckeFE.eq_H18_of_fe1
+#print axioms OPAC001.HeckeFE.eq_H20_of_fe2
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank

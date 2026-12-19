@@ -1619,6 +1619,20 @@ by pairing (n, j) with (n + 1, j).) This is purely formal.
 and the exponent-≡ 0 (mod 5) part of the left side vanishes term by term (`hecke_orbit_cancel`,
 proved in Lean). Hence R₄ = 0, i.e. N(0, 5, 5n + 4) = … = N(4, 5, 5n + 4).
 
+**Formalised (`OPAC001/HeckeFE.lean`, standard axioms only).** With Garvan's double sums written
+exactly as in his paper (coefficients `K` of 2H₁₈ and `L` of H₂₀):
+
+* `fe1_K`: K satisfies (FE₁) coefficientwise, K i (E − i) = K (i − 2) (E − 1) − 2·inh1 i E, where
+  inh1 is the coefficient of z^i q^E in z⁻¹(1 − qz²) j(z; q) (four monomial types, translations
+  (n, j) ↦ (n ± 1, j ± 1), explicit boundary points);
+* `fe2_L`: L satisfies (FE₂), L i (E − i) = −L (i + 1) E + inh2 i E; `alt_L`: H₂₀(−1) = 0;
+* `eq_H18_of_fe1`: every family of power series in q satisfying (FE₁) equals H₁₈ (uniqueness);
+* `eq_H20_of_fe2`: every family of power series satisfying (FE₂) and vanishing at z = −1 equals H₂₀.
+
+So (2.18) and (2.20) are proved in Lean *from* (FE₁), (FE₂) and F₂(−1) = 0. Not formalised: the
+Lambert form of R (Step 1), the derivation of (FE_k) for F_k (Steps 2–3), Lemma 3.1, and the
+algebra of Step 6 linking `hecke_orbit_cancel` to the rank counts.
+
 So the whole mod 5 proof is: the Lambert form of R, the triple product, Euler's pentagonal theorem,
 partial fractions, and explicit lattice matchings (translations, two involutions, boundary sums).
 Garvan's proofs of (2.18) and (2.20) use Bailey pairs and Hickerson–Mortenson's Appell–Lerch

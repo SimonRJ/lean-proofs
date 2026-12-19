@@ -47,3 +47,4 @@ import OPAC001.CoverSevenS
 import OPAC001.StackReduction
 import OPAC001.StackCount
 import OPAC001.HeckeOrbit
+import OPAC001.HeckeFE
