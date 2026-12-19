@@ -156,6 +156,12 @@ import OPAC001
 #print axioms OPAC001.InertSeven.top7_code
 #print axioms OPAC001.InertSeven.casc7_equidistributed
 #print axioms OPAC001.InertSeven.casc7_pow
+#print axioms OPAC001.conjP_conjP
+#print axioms OPAC001.rank_conjP
+#print axioms OPAC001.RankPerm5.viaConj
+#print axioms OPAC001.RankPerm5.viaConj_total
+#print axioms OPAC001.RankPermM.viaConj
+#print axioms OPAC001.RankPermM.viaConj_total
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank

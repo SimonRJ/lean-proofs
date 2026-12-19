@@ -39,3 +39,4 @@ import OPAC001.SevenCycles
 import OPAC001.FullSeven
 import OPAC001.CrossFamSeven
 import OPAC001.CascSeven
+import OPAC001.Conjugate

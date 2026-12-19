@@ -1118,6 +1118,75 @@ size 6); at n = 54, 1,190 (1,147 at Durfee size 6). The next obstruction is Durf
 the free part sizes change from {3, 4, 5} to {1, 4, 5, 6} (the odd-to-even step of the cascade) and
 a same-size table would be about 16 times larger.
 
+## 24. Literature check (19 December 2026)
+
+Searched for explicit, bijective or crystal proofs of Dyson's rank conjectures (mod 5 and mod 7).
+
+* **No explicit rank bijection was found.** The known proofs are analytic: Atkin and
+  Swinnerton-Dyer (1954, Lambert series and elliptic functions), Garvan (2016, harmonic Maass
+  forms), Garvan, "A new approach to the Dyson rank conjectures" (arXiv:2012.06676, Ramanujan J.
+  61 (2023)), using Hecke–Rogers series, and Q. Sun (arXiv:2406.06294, 2406.07469; 2024–25),
+  using exact formulae and vanishing of Kloosterman sums.
+* **Garvan's Hecke–Rogers route is the most elementary.** It proves the mod 5 conjecture from
+  two z-analogues of Hecke–Rogers identities by 5-dissection; the mod 7 case by this route is
+  left open. Garvan asks for simple and combinatorial proofs of these identities, which would give
+  a truly elementary proof.
+* **Cranks, not ranks, have explicit bijections.** Garvan, Kim and Stanton (Invent. Math. 1990)
+  give cranks for mod 5, 7, 11, 25 through t-cores and explicit bijections (the Littlewood
+  decomposition into a t-core and a t-quotient); Garvan extended this to 49n + 47. These are
+  statistics other than Dyson's rank.
+* **Bijective work on rank symmetries.** Boulet and Pak (JCTA, 2006) and Boulet (2006) prove
+  symmetries of generalised ranks with successive Durfee squares by direct bijections, as part
+  of combinatorial proofs of Rogers–Ramanujan-type identities.
+
+**What this means for this project.** The rank generating function used throughout is the
+Durfee-square series R(z; q) = Σ_d q^{d²} / ((zq; q)_d (z⁻¹q; q)_d), and our Durfee data (d, a, b)
+are exactly its terms (arms carry z, legs z⁻¹). Garvan's identities multiply R(z; q) by
+(zq)_∞ (z⁻¹q)_∞ (q)_∞, which turns each Durfee term into
+q^{d²} (zq^{d+1})_∞ (z⁻¹q^{d+1})_∞ (q)_∞, a product whose tail factors begin at q^{d+1}, just as
+our carries S_d have denominators (x^{⌊d/2⌋+1}; x)_{⌈d/2⌉}. A combinatorial proof of Garvan's
+identities at z = ζ₅ (a sign-reversing involution, Durfee size by Durfee size) is therefore the
+most promising source of a uniform cross-size rule. No such proof exists in the literature.
+
+## 25. Conjugation: two bijections suffice mod 5, three mod 7 (proved in Lean)
+
+`OPAC001/Conjugate.lean` defines conjugation `conjP` on partitions by swapping the arm and leg
+data of the Durfee decomposition, and proves `conjP_conjP` (an involution) and `rank_conjP`
+(rank λ′ = −rank λ). So conjugation swaps rank classes 1 ↔ 4 and 2 ↔ 3 mod 5
+(1 ↔ 6, 2 ↔ 5, 3 ↔ 4 mod 7) and fixes class 0.
+
+**The reduction.** From any rank-cycling rule σ (`RankPerm5` or `RankPermM 7`) the file builds a
+new rule `viaConj` that uses σ only on the first half of the classes:
+
+* mod 5: 0 →σ 1 →σ 2 →conj 3 →(conj σ⁻¹ conj) 4 →(σ⁻¹ conj) 0;
+* mod 7: 0 →σ 1 →σ 2 →σ 3 →conj 4 →(conj σ⁻¹ conj) 5 →(conj σ⁻¹ conj) 6 →(σ⁻¹ conj) 0.
+
+Lean proves that `viaConj` is again a permutation of order m raising the rank by 1, and
+`viaConj_total`: if σ moves every partition of n, so does `viaConj`. So the open problem is
+equivalent to finding **two** natural bijections mod 5 (class 0 → 1 and class 1 → 2) and
+**three** mod 7 (0 → 1, 1 → 2, 2 → 3); conjugation supplies the rest. All six new results use only
+the standard axioms (audit.txt, 159 results).
+
+**Caution.** The new rule is not "dihedral": conj ∘ viaConj ∘ conj is not viaConj⁻¹ in general,
+because the conjugate of a class-0 point lies in a different orbit unless it is self-conjugate.
+
+**Experiment.** The set of partitions fixed by starPerm is *not* closed under conjugation
+(`research/conjugation/conjres.py`):
+
+| m | n | fixed by starPerm | fixed, with conjugate not fixed |
+|---|---|---|---|
+| 5 | 24 | 20 | 12 |
+| 5 | 29 | 35 | 25 |
+| 5 | 34 | 60 | 44 |
+| 5 | 39 | 115 | 87 |
+| 7 | 19 | 35 | 13 |
+| 7 | 26 | 147 | 62 |
+| 7 | 33 | 259 | 155 |
+
+So `viaConj` applied to starPerm is a genuinely different rule, but its fixed set has the same
+size (both are equidistributed). The useful point is structural: a future natural rule needs to
+be found only on classes 0–2 (mod 5) or 0–3 (mod 7).
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
