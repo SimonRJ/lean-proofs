@@ -120,6 +120,17 @@
 'OPAC001.cycB_disj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.fullB5_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.fullB5_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.not_sd5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.res5_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.cascade_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.cascade_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPermM.equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPermM.addCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.m1_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.m2a_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.m2b_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.full7M_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.full7M_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
@@ -200,4 +211,8 @@ OPAC001.fullC_five_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
   (R : OPAC001.RankPerm5 n) → (C : OPAC001.RankPerm5.Cyc5 n) → (∀ p ∈ C.L, ¬R.dom p) → OPAC001.RankPerm5 n
 OPAC001.fullB5 : (k : ℕ) → OPAC001.RankPerm5 (5 * k + 4)
 OPAC001.fullB5_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.InertFive.cascade_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.full7M_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
   {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card

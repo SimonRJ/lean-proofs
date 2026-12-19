@@ -125,6 +125,17 @@ import OPAC001
 #print axioms OPAC001.cycB_disj
 #print axioms OPAC001.fullB5_equidistributed
 #print axioms OPAC001.fullB5_pow
+#print axioms OPAC001.InertFive.not_sd5_iff
+#print axioms OPAC001.InertFive.res5_region
+#print axioms OPAC001.InertFive.cascade_equidistributed
+#print axioms OPAC001.InertFive.cascade_pow
+#print axioms OPAC001.RankPermM.equidistributed
+#print axioms OPAC001.RankPermM.addCycle
+#print axioms OPAC001.m1_fixed
+#print axioms OPAC001.m2a_fixed
+#print axioms OPAC001.m2b_fixed
+#print axioms OPAC001.full7M_equidistributed
+#print axioms OPAC001.full7M_pow
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank
@@ -176,6 +187,8 @@ import OPAC001
 #check @OPAC001.RankPerm5.addCycle
 #check @OPAC001.fullB5
 #check @OPAC001.fullB5_equidistributed
+#check @OPAC001.InertFive.cascade_equidistributed
+#check @OPAC001.full7M_equidistributed
 
 /-! Sanity checks of the rank definition on the five partitions of 4
 (ranks 3, 1, 0, -1, -3, as in Dyson's example). -/

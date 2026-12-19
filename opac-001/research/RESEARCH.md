@@ -1012,6 +1012,42 @@ nor M and e, nor the crystal data. A general Lean lemma of this form would turn 
 cycle found at small n into an infinite family, provided the sizes of the five members grow
 together. This is the next structural target.
 
+## 21. Pull request #1 (boundary splitting) and carry cycles for mod 7 (round 15)
+
+**Review of pull request #1.** A separate session added the boundary-splitting work (notes in
+`BOUNDARY_SPLITTING.md`). Checked here: every new file in `OPAC001/` builds with Lean 4.19.0 and
+Mathlib v4.19.0 when the large tables are built one at a time (each table file takes about 2–4
+minutes); there is no `sorry`, `native_decide` or new axiom; the axiom audit of `not_sd5_iff`,
+`res5_region`, `casAll`, `cascade_equidistributed` and `cascade_pow` shows only `propext`,
+`Classical.choice` and `Quot.sound`. Its rule `casAll` contains the top cycle and the carry cycles
+of sections 17 and 19 as special cases. As its notes say, the claim that `casAll` moves every
+partition with Durfee size at most 6 is checked by computer only, and the Durfee-8 step is a
+draft. The modules are now imported by the root file, so `lake build` checks them.
+
+**Carry cycles for mod 7 (Python `fam7_check.py`, Lean `FamSeven.lean`).** After `starPerm` and the
+top cycle, the mod 7 leftovers at n = 12, 26 (k odd) and n = 33 (k even) contain complete 7-cycles
+that extend by adding 7 arm columns at the inert index 1 (part size 2):
+
+* **M1, k = 2u + 1, n = 12 + 14u**, ranks 0, …, 6: d = 3, a = (1, 7u, 0), b = (0, 1, 0);
+  d = 3, a = (0, 7u, 1), b = 0; d = 2, a = (0, 7u), b = (2, 3); d = 2, a = (1, 3 + 7u), b = (1, 0);
+  d = 2, a = (0, 1 + 7u), b = (2, 2); d = 2, a = (2, 3 + 7u), b = 0; d = 3, a = (0, 7u, 0),
+  b = (0, 0, 1). Together with the two top partners, the four Durfee-2 members are the whole
+  length-6 leftover piece at Durfee size 2.
+* **M2a, M2b, k = 2u + 4, n = 33 + 14u**, all at Durfee size 3: a length-1 piece with a length-6
+  piece, and a length-2 piece with a length-5 piece (data in `FamSeven.lean`).
+
+Exact check: M1 for u = 0, …, 59 (n = 12, …, 838) and M2 for u = 0, …, 59 (n = 33, …, 859), all
+members fixed by `starPerm`, ranks in order, disjoint from the top cycle and from each other;
+0 failures. Lean, for every k: fixedness through `not_sd7_of3` (no complete block, the doubling
+pair (1, 2) has U-coordinates that the kernel-checked table does not cycle, leftover strings
+short), distinctness and disjointness through (number of parts, largest part), combined by the
+general combinator `RankPermM.addCycle` into `full7M k`.
+
+**Size of the step for mod 7.** One or two cycles per n. The mod 7 leftovers are much larger than
+mod 5 ones (2.6% of the partitions of 33 after `starPerm`), and the same-size cycling and region
+decomposition of pull request #1 have not been done for mod 7. That is the natural next step:
+the region decomposition is already checked in Python for mod 7 (n ≤ 36, `BOUNDARY_SPLITTING.md`).
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.

@@ -18,3 +18,16 @@ import OPAC001.TopCycleSeven
 import OPAC001.CarryFive
 import OPAC001.Combine
 import OPAC001.CarryFiveB
+import OPAC001.InertFive
+import OPAC001.InertFiveSD
+import OPAC001.SameEnc
+import OPAC001.SameTable
+import OPAC001.SameCycles
+import OPAC001.SameStar
+import OPAC001.SameTable7Base
+import OPAC001.SameTable7
+import OPAC001.SameCycles7
+import OPAC001.CrossFam
+import OPAC001.CrossFams
+import OPAC001.CombineM
+import OPAC001.FamSeven
