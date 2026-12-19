@@ -1458,30 +1458,87 @@ formula for N(r, n) and h_L = N(L − 1) − N(L + 1)): the highest-weight parti
 length L ≥ 1 have generating function (1/(q)∞) Σ_{k≥1} (−1)^{k−1} q^{k(3k−1)/2 + k(L−1)} (1 − q^k)(1 − q^{2k})
 (no block rule).
 
-**Runs of consecutive ranks (`runs/psi.py`, `ext.py`, `top.py`).** In the sl₂ character ring the
-characters vanishing at a primitive m-th root of unity are the multiples of
-D = [(m − 1)/2] + [(m + 1)/2] = z^{−(m−1)/2}(1 + z + … + z^{m−1}). So for n ≡ 4 (mod 5) and
-n ≡ 5 (mod 7) the rank character Σ_r N(r, n) z^r equals D·ψ(n), i.e.
-N(r, n) = Σ_{|t| ≤ (m−1)/2} ψ_{r−t}(n): the partitions of n would split into *runs of m consecutive
-ranks* if every ψ_k were ≥ 0. Computed for m = 5, n ≤ 104 and m = 7, n ≤ 103:
+**Runs of consecutive ranks — a rediscovery of Stanton's conjecture (`runs/psi.py`, `ext.py`,
+`top.py`, `tail.py`, `mono.py`).** For n ≡ 4 (mod 5) and n ≡ 5 (mod 7) the rank character
+Σ_r N(r, n) z^r is divisible by z^{−(m−1)/2}(1 + z + … + z^{m−1}); I computed the quotient for
+m = 5, n ≤ 104 and m = 7, n ≤ 103 and found all coefficients ≥ 0 except −1 at the two extreme
+places (rank n − 1 has a partition but rank n − 2 has none). **This is known.** It is Stanton's
+Conjecture 3.2 (D. Stanton, *Some problems*, 2019, §3): with the modified rank (the partition
+(n) moved to rank n − 2 and (1ⁿ) to rank 2 − n) the quotients by 1 + z + … + z^4 and
+1 + z + … + z^6 are Laurent polynomials with non-negative coefficients. It was proved
+analytically by K. Bringmann, S. H. Man and L. Rolen (*Unimodality of ranks and a proof of
+Stanton's conjecture*, arXiv:2209.12239), via the unimodality N(m, n) ≥ N(m + 1, n) for n ≥ 39 and
+0 ≤ m ≤ n − 3 (our `mono.py` sees exactly this). The project already uses Stanton's modified
+rank and strings (§4). Their Question 1 — what the positive coefficients mean combinatorially,
+and what they suggest about bijections — is open, and a natural model for them would solve
+OPAC-001. As before, the positivity is not the hard part: the content of the equidistribution is
+that the runs close up symmetrically in the middle, the same obstruction as h(c) = h(−c).
 
-* ψ_k(n) ≥ 0 for every k except ψ_{±(n−2−(m−1)/2)} = −1 (the top: rank n − 2 has no
-  partition but rank n − 1 has one). As an sl₂ character ψ(n) is effective except for
-  [n − 2] − [n − 3] (m = 5) or [n − 3] − [n − 4] (m = 7), and except a −[1] at n = 4, 9, 19
-  (m = 5) and n = 5, 12 (m = 7). The stable top of ψ is q^{(m−1)/2} (1 − q)/(1 − q^m) ·
-  1/Π_{k≥3}(1 − q^k).
-* So, apart from one special cycle at the top — ranks n − 1, n − 3, n − 4, n − 5, n − 7 for
-  m = 5 — the count is consistent with a decomposition into runs of consecutive ranks.
-* This positivity is not the hard part. Read from the top, ψ_{r−(m−1)/2} = Σ_{j≥0} (N(r + mj) −
-  N(r + 1 + mj)), a tail inequality that holds for *every* n ≤ 60 (not only the special
-  residues), r ≥ (m − 1)/2, r ≠ n − 2 (`tail.py`). It follows from step-one unimodality
-  N(s, n) ≥ N(s + 1, n) for 0 ≤ s ≤ n − 3, which holds here for all n ≥ 39 (`mono.py`; it
-  fails only at s = 0 for even n ≤ 38). (Chan and Mao proved the step-two inequality
-  N(s, n) ≥ N(s + 2, n); our crystal gives it combinatorially, since N(s) − N(s + 2) counts
-  highest-weight strings of length s + 1. Step-one unimodality was posed by them as an open
-  question.) The content of the equidistribution is again the *consistency in the middle*
-  (the runs centred near rank 0 must close up symmetrically), which is the same obstruction as
-  h(c) = h(−c).
+## 33. A short route to Dyson's mod 5 conjecture from two Hecke–Rogers identities
+
+Garvan (*A new approach to the Dyson rank conjectures*, arXiv:2012.06676) proves four
+two-variable Hecke–Rogers identities and derives the mod 5 conjecture from three of them by
+solving three linear equations with theta-quotient identities; his method does not reach mod 7.
+His Problem 2 asks for simple and combinatorial proofs of the identities. Here is a shorter
+derivation that uses only two of them and no theta-quotient algebra.
+
+Notation: j(x; q) = (x)∞(q/x)∞(q)∞, J_{b,a} = j(q^a; q^b), ζ = e^{2πi/5}, R(z; q) = Σ N(m, n) z^m q^n.
+
+* (2.18) (zq)∞(z⁻¹q)∞(q)∞ R(z; q) = H₁₈(z; q) = ½ Σ_{n≥0} [ Σ_{j=0}^{⌊n/2⌋} (−1)^{n+j}(z^{n−3j} + z^{3j−n}) q^{E_A(n,j)}
+  + Σ_{j=1}^{⌊n/2⌋} (−1)^{n+j}(z^{n−3j+1} + z^{3j−n−1}) q^{E_B(n,j)} ],
+  E_A = (n² − 3j² + n − j)/2, E_B = (n² − 3j² + n + j)/2.
+* (2.20) (1 + z)(z²q)∞(z⁻²q)∞(q)∞ R(z; q) = H₂₀(z; q) = Σ_{n≥0} Σ_{|j|≤⌊n/2⌋} (−1)^{n+j}(z^{n+1} + z^{−n}) q^{E_A(n,j)}.
+* (Lemma 3.1, from the triple product) (ζq)∞(ζ⁻¹q)∞(q)∞ = J_{25,10} + q(ζ² + ζ³) J_{25,5}, and,
+  replacing ζ by ζ², (ζ²q)∞(ζ⁻²q)∞(q)∞ = J_{25,10} + q(ζ + ζ⁴) J_{25,5}.
+
+**Elimination.** At z = ζ, (1 + ζ)·(2.18) − (2.20) gives
+
+  (1 + ζ) H₁₈(ζ; q) − H₂₀(ζ; q) = (1 + ζ)(ζ² + ζ³ − ζ − ζ⁴) · q J_{25,5} · R(ζ; q).
+
+J_{25,5} is a power series in q⁵ with constant term 1, and (1 + ζ)(ζ² + ζ³ − ζ − ζ⁴) ≠ 0. Writing
+R(ζ; q) = Σ_{i<5} q^i R_i(q⁵), the exponents ≡ 0 (mod 5) on the right are q⁵ J_{25,5} R₄(q⁵). So
+
+  **R₄ = 0 (Dyson's mod 5 conjecture) ⇔ the exponent-≡ 0 (mod 5) part of (1 + ζ)H₁₈ − H₂₀ vanishes.**
+
+**The vanishing is term by term (`runs/terms.py`, `runs/orbit.py`).** Group the terms of
+(1 + ζ)H₁₈ − H₂₀ by lattice point:
+
+* A-points (n, j), 0 ≤ j ≤ ⌊n/2⌋: the first sum of H₁₈ and the j ≥ 0 part of H₂₀, both with
+  exponent E_A. The map ψ(n, j) = (2n − 3j, n − 2j) is an involution of this region that
+  preserves E_A (it swaps the edges j = 0 and j = n/2; its fixed points are (3j, j)).
+* B-points (n, j), 1 ≤ j ≤ ⌊n/2⌋: the second sum of H₁₈ and the terms j′ = −j of H₂₀, both with
+  exponent E_B. The map φ(n, j) = (2n − 3j + 1, n − 2j + 1) is an involution of this region that
+  preserves E_B (fixed points (3j − 1, j)).
+
+If E ≡ 0 (mod 5) then (n, j) mod 5 is one of (0,0), (4,0), (0,3), (4,3), (1,4), (3,4) for A-points
+and (0,0), (4,0), (0,2), (4,2), (1,1), (3,1) for B-points. In each case the orbit's contribution
+— the multiset of exponents of ζ in (1 + ζ)(ζ^a + ζ^{−a}) against ζ^{n+1} + ζ^{−n} + ζ^{n′+1} + ζ^{−n′}
+(a = n − 3j, resp. n − 3j + 1; n′ the first coordinate of the image) — cancels exactly, already
+in ℤ[z]/(z⁵ − 1); fixed points cancel on their own. Checked by hand for the twelve cases and by
+computer for all 19,200 orbits with n < 400; at exponents not divisible by 5 the orbits do not
+cancel. Both identities (2.18) and (2.20) were checked numerically to q¹¹⁹ (`runs/hr.py`).
+
+So Dyson's mod 5 conjecture follows from (2.18), (2.20), the triple product and two explicit
+lattice involutions. I have not found this route in the literature (Garvan uses (2.19) and
+theta-quotient identities as well). For OPAC-001 it isolates the combinatorial gap exactly:
+**bijective proofs of (2.18) and (2.20)** (Garvan's Problem 2). The triple product has
+Sylvester's bijective proof and the involutions are already explicit, so with those two
+identities the involution principle would assemble an explicit (though not yet natural) rank
+bijection for 5k + 4. Note also, from the Durfee form of R,
+(zq)∞(z⁻¹q)∞ R(z; q) = Σ_d q^{d²} (zq^{d+1})∞ (z⁻¹q^{d+1})∞, so (2.18) says
+Σ_d q^{d²}(zq^{d+1})∞(z⁻¹q^{d+1})∞(q)∞ = H₁₈ — an identity between signed families of distinct-part
+partitions that is a natural target for a sign-reversing involution.
+
+**Towards mod 7 (`runs/k3.py`, `runs/k3t.py`).** The same elimination for mod 7 needs three
+identities, for k = 1, 2, 3, with prefactors (1 + z + … + z^{k−1})(z^k q)∞(z^{−k} q)∞(q)∞: the 7-dissection of
+(ζ^k q)∞(ζ^{−k}q)∞(q)∞ (from the triple product) has only three residue classes, 0, 1 and 3, so three
+identities eliminate two of them. Numerically, F_k := (1 + … + z^{k−1})(z^k q)∞(z^{−k}q)∞(q)∞ R(z; q) has
+all coefficients in {0, ±1} and few terms for k = 1, 2, 3 (k = 1, 2 are (2.18), (2.20)) but not
+for k = 4 (coefficients up to 5, dense). So a third Hecke-type identity for k = 3 is expected; I
+have not found it in the literature. Its terms with z-exponent 1 ± 3s are
+(−1)^s q^{⌈3s²/4⌉} Σ_{j∈ℤ} q^{3j² + j} (s even) or q^{3j² − 2j} (s odd); the other terms have a cone
+structure (first exponents s(s + 1)/2 + i(s − i)). Finding its closed form, proving it, and
+checking whether the needed residue class then cancels term by term is the next step.
 
 ## Suggested next steps
 
