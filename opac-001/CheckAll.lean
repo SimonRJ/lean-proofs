@@ -163,6 +163,7 @@ import OPAC001
 #print axioms OPAC001.RankPermM.viaConj
 #print axioms OPAC001.RankPermM.viaConj_total
 #print axioms OPAC001.InertSeven.casc7_total
+#print axioms OPAC001.InertFive.casAll8_total
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank

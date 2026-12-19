@@ -1236,7 +1236,7 @@ estimate of 34,657 same-size cycles at Durfee 6 counted all residues; only **4,9
 needed). Extending the mod 7 rule to Durfee 6 is therefore about seven times cheaper than
 estimated.
 
-## 27. Lean: the mod 7 rule is complete for n ≤ 33
+## 27. Lean: the mod 7 rule is complete for n ≤ 33, the mod 5 rule for n ≤ 39
 
 `OPAC001/CoverSeven.lean` proves `casc7_total`: for n = 7k + 5 with k ≤ 4 (n = 5, 12, 19, 26,
 33), `casc7` moves every partition of n. Method:
@@ -1249,8 +1249,13 @@ estimated.
 * same-size keys are checked through `codes7`, a list of 364 keys in table order, which is
   checked once to be a sublist of the 40,327 keys (`codes7_isSub`).
 
-It uses only the standard axioms (audit.txt, 160 results). It turns the earlier Python check for
-n ≤ 33 into a Lean theorem. It is about finitely many n only.
+It uses only the standard axioms (audit.txt). It turns the earlier Python check for n ≤ 33 into
+a Lean theorem. It is about finitely many n only.
+
+**Mod 5, n ≤ 39.** `OPAC001/CoverFive.lean` proves `casAll8_total` the same way: for
+n = 5k + 4 with k ≤ 7 (n = 4, 9, …, 39), `casAll8` moves every partition of n (50,295 partitions
+in all; 675 chunks in 17 files, `research/coverage/gen_cover5.py`). For n ≤ 39 the Durfee size is
+at most 6, so only the first same-size table and the 61 families can occur.
 
 **Mod 5 by the same method is not feasible to n = 79.** The kernel check runs at roughly 35
 partitions per second; n = 79 has 4,697,205 partitions (more than a day of kernel time). A Lean

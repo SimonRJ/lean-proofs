@@ -158,6 +158,7 @@
 'OPAC001.RankPermM.viaConj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.RankPermM.viaConj_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.InertSeven.casc7_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.casAll8_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
