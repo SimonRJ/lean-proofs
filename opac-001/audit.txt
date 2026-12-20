@@ -1,0 +1,285 @@
+'OPAC001.card_fiber_eq_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.exists_perm_of_card_fiber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.nonempty_rankCycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_rankClass_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.dysonRank5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.dysonRank7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.valid_of_mem_gen' depends on axioms: [propext, Quot.sound]
+'OPAC001.mem_gen_of_valid' depends on axioms: [propext, Quot.sound]
+'OPAC001.nodup_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_rankClass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_partition_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_partition_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_partition_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rankClass5_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rankClass7_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.dysonRank5_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.dysonRank7_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rankCycle5_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rankCycle7_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lower_bound_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lower_bound_ones_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lower_bound_ones_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.isStringCert_of_checks' depends on axioms: [propext, Quot.sound]
+'OPAC001.dlist_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.durf_dlist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.armOf_dlist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.legOf_dlist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.blockPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_blockPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.blockPerm_of_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.blockDomain_blockPerm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.blockDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_few_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_fixedLarge_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.card_fixed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fixed_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.two_mul_sub_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.complement_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stringCert_5_14' depends on axioms: [propext, Quot.sound]
+'OPAC001.stringCert_7_12' depends on axioms: [propext, Quot.sound]
+'OPAC001.scan_cmove' depends on axioms: [propext, Quot.sound]
+'OPAC001.cmove_cmove' depends on axioms: [propext, Quot.sound]
+'OPAC001.cmove_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.sum_cmove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.crystalMove_iterate_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lrank_crystalMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.crystalPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_crystalPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.crystalDomain_crystalPerm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.crystalDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage2Perm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_stage2Perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage2Domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stage2Domain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gMove_iterate_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.lrank_gMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_gPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.tabOK5_2' depends on axioms: [propext, Quot.sound]
+'OPAC001.tabOK5_3' depends on axioms: [propext, Quot.sound]
+'OPAC001.tabOK7_2' depends on axioms: [propext, Quot.sound]
+'OPAC001.tabOK7_3' depends on axioms: [propext, Quot.sound]
+'OPAC001.glaisherPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_glaisherPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.glaisherDomain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.glaisherDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.glaisher_five_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.glaisher_seven_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.glaisherPerm_five_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.glaisherPerm_seven_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.cmove_block' depends on axioms: [propext, Quot.sound]
+'OPAC001.crystalPermO_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_crystalPermO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gPermS_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_gPermS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.gsAny_crystalPermO_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starOrder_adj2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starOrder_adj3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stabOK5_2' depends on axioms: [propext, Quot.sound]
+'OPAC001.stabOK5_3' depends on axioms: [propext, Quot.sound]
+'OPAC001.stabOK7_2' depends on axioms: [propext, Quot.sound]
+'OPAC001.stabOK7_3' depends on axioms: [propext, Quot.sound]
+'OPAC001.starPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_starPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starDomain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starDomain_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.star_five_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.star_seven_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starPerm_five_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.starPerm_seven_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_topPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.topPerm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.not_star_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_fullPerm5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullPerm5_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullDomain5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.full_five_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_topPerm7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.topPerm7_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.not_sd7_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_fullPerm7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullPerm7_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullDomain7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.full_seven_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.csrc_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.c4_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.c5_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_carryPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.cycL_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.not_full5_of_cd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_fullPermC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullPermC_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullDomainC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullC_five_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPerm5.equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPerm5.addCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.bP0_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.bR_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.cycB_disj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullB5_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.fullB5_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.not_sd5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.res5_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.cascade_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.cascade_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.Eight.cycFact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.Eight.not_sd5_of_sameDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPermM.equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPermM.addCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.m1_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.m2a_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.m2b_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.full7M_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.full7M_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.cycled72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.cycled73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.res7_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.not_sd7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.cycFact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.rank_samePerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.not_sd7_of_sameDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPermM.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.same_disj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.full7S_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.full7S_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.famRP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.famDom_disj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.famF1_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.famF4b_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.top7_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.casc7_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.casc7_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.conjP_conjP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.rank_conjP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPerm5.viaConj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPerm5.viaConj_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPermM.viaConj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.RankPermM.viaConj_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.casc7_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertFive.casAll8_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.Six.cycFact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.Six.not_sd7_of_sameDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.casc7S_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.casc7S_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.InertSeven.casc7S_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.stackRP_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.equidistributed_of_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.hw_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.equidistributed_iff_hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.nonempty_partner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeOrbit.hecke_orbit_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeFE.fe1_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeFE.fe2_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeFE.alt_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeFE.eq_H18_of_fe1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeFE.eq_H20_of_fe2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.garvan_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.pair_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.phi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.const_of_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.alt_Fk2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.dysonRank5_of_garvan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.dysonRank5_of_fe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.dyson_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.dyson_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.fe_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.fe1_Fk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.fe2_Fk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.dysonRank5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeObstruction.coeff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeObstruction.not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeObstruction.five_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC001.DysonMap.dysonRank5 : OPAC001.DysonRank5
+def OPAC001.DysonRank5 : Prop :=
+∀ (k : ℕ) (a b : ZMod 5), (OPAC001.rankClass 5 (5 * k + 4) a).card = (OPAC001.rankClass 5 (5 * k + 4) b).card
+@OPAC001.rank : {n : ℕ} → n.Partition → ℤ
+OPAC001.RankCycle : ℕ → ℕ → Type
+OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],
+  Nonempty (OPAC001.RankCycle m n) ↔ ∀ (a b : ZMod m), (OPAC001.rankClass m n a).card = (OPAC001.rankClass m n b).card
+OPAC001.dysonRank5_iff : OPAC001.DysonRank5 ↔ ∀ (k : ℕ), Nonempty (OPAC001.RankCycle 5 (5 * k + 4))
+OPAC001.rankCycle5_upTo : ∀ k ≤ 5, Nonempty (OPAC001.RankCycle 5 (5 * k + 4))
+OPAC001.rankCycle7_upTo : ∀ k ≤ 3, Nonempty (OPAC001.RankCycle 7 (7 * k + 5))
+@OPAC001.lower_bound_ones : ∀ {m n : ℕ},
+  2 ≤ m →
+    ∀ (σ : n.Partition → n.Partition),
+      ↑(OPAC001.rank (σ (OPAC001.ones n))) = ↑(OPAC001.rank (OPAC001.ones n)) + 1 →
+        m + 1 ≤ 2 * (n - (σ (OPAC001.ones n)).parts.card)
+@OPAC001.lower_bound_ones_five : ∀ {n : ℕ} (c : OPAC001.RankCycle 5 n), 3 ≤ n - (c.σ (OPAC001.ones n)).parts.card
+@OPAC001.lower_bound_ones_seven : ∀ {n : ℕ} (c : OPAC001.RankCycle 7 n), 4 ≤ n - (c.σ (OPAC001.ones n)).parts.card
+OPAC001.IsStringCert : ℕ → ℕ → List (List (List ℕ)) → Prop
+OPAC001.blockPerm : (m n : ℕ) → 0 < m → Equiv.Perm n.Partition
+OPAC001.BlockDomain : ℕ → {n : ℕ} → n.Partition → Prop
+OPAC001.blockPerm_pow : ∀ (m n : ℕ) (hm : 0 < m), OPAC001.blockPerm m n hm ^ m = 1
+@OPAC001.rank_blockPerm : ∀ {m n : ℕ} (hm : Odd m) {p : n.Partition},
+  OPAC001.BlockDomain m p → ↑(OPAC001.rank ((OPAC001.blockPerm m n ⋯) p)) = ↑(OPAC001.rank p) + 1
+@OPAC001.blockPerm_of_not : ∀ {m n : ℕ} (hm : 0 < m) {p : n.Partition},
+  ¬OPAC001.BlockDomain m p → (OPAC001.blockPerm m n hm) p = p
+@OPAC001.blockDomain_equidistributed : ∀ {m : ℕ},
+  Odd m → ∀ (n : ℕ) (a b : ZMod m), {p | ↑(OPAC001.rank ↑p) = a}.card = {p | ↑(OPAC001.rank ↑p) = b}.card
+@OPAC001.card_fixed_le : ∀ {m n K : ℕ},
+  0 < m →
+    1 ≤ n →
+      m * K ≤ n →
+        (K + 1) * (OPAC001.fixedSet m n).card ≤ OPAC001.pnum n + (K + 1) * (OPAC001.pnum n - OPAC001.pnum (n - m * K))
+OPAC001.PartitionRatioLimit : Prop
+@OPAC001.fixed_density_zero : ∀ {m : ℕ},
+  0 < m →
+    OPAC001.PartitionRatioLimit →
+      Filter.Tendsto (fun n => ↑(OPAC001.fixedSet m n).card / ↑(OPAC001.pnum n)) Filter.atTop (nhds 0)
+@OPAC001.complement_bijective : ∀ {m : ℕ},
+  Odd m → ∀ (s : ℕ), Function.Bijective fun u => if ↑u ≤ s then 2 * ↑↑↑u - ↑s else 2 * (↑↑↑u - ↑s - 1) - (↑↑m - 2 - ↑s)
+OPAC001.stringCert_5_14 : OPAC001.IsStringCert 5 14 OPAC001.cert_5_14
+OPAC001.crystalPerm : (m n : ℕ) → 0 < m → Equiv.Perm n.Partition
+OPAC001.CrystalDomain : ℕ → {n : ℕ} → n.Partition → Prop
+OPAC001.stage2Perm : (m n : ℕ) → 0 < m → Equiv.Perm n.Partition
+OPAC001.Stage2Domain : ℕ → {n : ℕ} → n.Partition → Prop
+@OPAC001.stage2Domain_equidistributed : ∀ {m : ℕ},
+  Odd m → ∀ (n : ℕ) (a b : ZMod m), {p | ↑(OPAC001.rank ↑p) = a}.card = {p | ↑(OPAC001.rank ↑p) = b}.card
+OPAC001.GTable : ℕ → ℕ → Type
+OPAC001.gTable52 : OPAC001.GTable 5 2
+OPAC001.GLayer : ℕ → Type
+@OPAC001.glaisherPerm : {m : ℕ} → OPAC001.GTable m 2 → OPAC001.GTable m 3 → 0 < m → (n : ℕ) → Equiv.Perm n.Partition
+@OPAC001.GlaisherDomain : {m : ℕ} → OPAC001.GTable m 2 → OPAC001.GTable m 3 → {n : ℕ} → n.Partition → Prop
+OPAC001.glaisher_five_equidistributed : ∀ (n : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.glaisher_seven_equidistributed : ∀ (n : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.STable : ℕ → ℕ → Type
+OPAC001.starOrder : OPAC001.DOrder
+@OPAC001.starPerm : {m : ℕ} →
+  OPAC001.STable m 2 →
+    OPAC001.STable m 3 →
+      (O : OPAC001.DOrder) →
+        (∀ (d q : ℕ), OPAC001.cand2 d q → O.τ d (OPAC001.pq 2 q) = O.τ d q + 1) →
+          (∀ (d q : ℕ), OPAC001.cand3 d q → O.τ d (OPAC001.pq 3 q) = O.τ d q + 1) →
+            0 < m → (n : ℕ) → Equiv.Perm n.Partition
+@OPAC001.StarDomain : {m : ℕ} → OPAC001.STable m 2 → OPAC001.STable m 3 → OPAC001.DOrder → {n : ℕ} → n.Partition → Prop
+OPAC001.star_five_equidistributed : ∀ (n : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.star_seven_equidistributed : ∀ (n : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.fullPerm5 : (k : ℕ) → Equiv.Perm (5 * k + 4).Partition
+OPAC001.full_five_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.fullPerm7 : (k : ℕ) → Equiv.Perm (7 * k + 5).Partition
+OPAC001.full_seven_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.carryPerm : (k : ℕ) → Equiv.Perm (5 * k + 4).Partition
+OPAC001.fullPermC : (k : ℕ) → Equiv.Perm (5 * k + 4).Partition
+OPAC001.fullC_five_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+@OPAC001.RankPerm5.addCycle : {n : ℕ} →
+  (R : OPAC001.RankPerm5 n) → (C : OPAC001.RankPerm5.Cyc5 n) → (∀ p ∈ C.L, ¬R.dom p) → OPAC001.RankPerm5 n
+OPAC001.fullB5 : (k : ℕ) → OPAC001.RankPerm5 (5 * k + 4)
+OPAC001.fullB5_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.InertFive.cascade_equidistributed : ∀ (k : ℕ) (x y : ZMod 5),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.full7M_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.InertSeven.full7S_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
+OPAC001.InertSeven.casc7_equidistributed : ∀ (k : ℕ) (x y : ZMod 7),
+  {p | ↑(OPAC001.rank ↑p) = x}.card = {p | ↑(OPAC001.rank ↑p) = y}.card
