@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Cite this project for the Lean formalisation. Cite the two referenced articles for the mathematical counterexamples."
+type: software
+title: "Stanley 22 in Lean 4: Two negative Schur coefficients for claw-free graphs"
+authors:
+  - family-names: "Watts"
+    given-names: "Simon"
+repository-code: "https://github.com/SimonRJ/stanley-22"
+url: "https://simonrj.github.io/problems/stanley-22.html"
+license: MIT
+version: "1.0.0"
+abstract: >-
+  A Lean 4.19.0 formalisation of two previously published counterexamples to
+  Schur positivity for claw-free graphs. Uses a stable bialternant definition
+  and exact finite enumeration. Prepared using ChatGPT for Simon Watts's research
+  programme. Original explanatory material is licensed under CC BY 4.0.
+references:
+  - type: unpublished
+    title: "A counterexample to the claw-free Schur-positivity conjecture"
+    authors:
+      - family-names: Prajapati
+        given-names: Jitendra
+    year: 2026
+    url: "https://arxiv.org/abs/2607.26364"
+  - type: unpublished
+    title: "Chromatic symmetric functions of claw-free graphs are not Schur positive"
+    authors:
+      - family-names: Matherne
+        given-names: Jacob P.
+      - family-names: Morales
+        given-names: Alejandro H.
+    year: 2026
+    url: "https://arxiv.org/abs/2607.21508"

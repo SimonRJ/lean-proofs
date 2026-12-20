@@ -1,0 +1,301 @@
+% Stanley 22. Compile twice with pdfLaTeX. All diagrams are drawn here.
+% Original explanatory material (c) 2026 Simon Watts, CC BY 4.0.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=22mm,top=16mm,bottom=16mm,includeheadfoot,
+  headheight=15pt,headsep=20pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{charter}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,tikz}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\definecolor{ink}{HTML}{16243C}
+\definecolor{blue}{HTML}{2148A7}
+\definecolor{rust}{HTML}{B33924}
+\definecolor{teal}{HTML}{007462}
+\definecolor{purple}{HTML}{79469B}
+\definecolor{mute}{HTML}{4D5C73}
+\definecolor{rulegrey}{HTML}{B8C4D5}
+\definecolor{pale}{HTML}{ECF1FD}
+\hypersetup{pdftitle={Two negative Schur coefficients for claw-free graphs},
+ pdfsubject={Stanley problem 22. An illustrated calculation and its verification in Lean 4},
+ pdfauthor={Simon Watts},
+ pdfkeywords={Stanley 22, claw-free graph, chromatic symmetric function, Schur positivity, Lean 4}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{blue}STANLEY 22 \hspace{8pt}\textcolor{rulegrey}{/}\hspace{8pt}
+\textcolor{mute}{ALGEBRAIC COMBINATORICS}}
+\fancyhead[R]{\sffamily\small\color{mute}Simon Watts \enspace$\cdot$\enspace 15 December 2026}
+\fancyfoot[L]{\sffamily\small\href{https://simonrj.github.io/problems/stanley-22.html}{Film, sources and Lean files}}
+\fancyfoot[R]{\sffamily\small\color{mute}\footlabel\enspace \textcolor{rulegrey}{/}\enspace
+  \textbf{\thepage}\enspace of\enspace 4}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{.35pt}
+\newcommand{\footlabel}{The two graphs}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.075}
+\raggedbottom
+\newcommand{\bighead}[1]{\par{\fontsize{27}{30}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\vspace{7pt}{\sffamily\bfseries\fontsize{14}{16}\selectfont\color{blue}#1\par}\nobreak}
+\newcommand{\tagtext}[1]{{\sffamily\small\bfseries\textcolor{blue}{#1}}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+  \colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\newcommand{\snum}{(3,3,3,3)}
+\newcommand{\firstG}{G_1}
+\newcommand{\secondG}{G_2}
+\newcommand{\gear}[1]{{\sffamily\small\bfseries\textcolor{mute}{#1}}}
+\newcommand{\ttn}[1]{\texttt{\small #1}}
+\newcommand{\pos}[1]{\textcolor{teal}{$+#1$}}
+\newcommand{\negcount}[1]{\textcolor{rust}{$-#1$}}
+% Label order is that of Matherne and Morales, Examples 2.1 and 2.2.
+\newcommand{\placement}{%
+  \foreach \n/\a/\b in {9/-1.34/0,7/0/1.34,10/1.34/0,8/.32/-1.44,
+  1/-.92/-2.30,2/0/2.52,4/-2.97/1.08,5/-2.97/-1.08,3/2.97/1.08,6/2.97/-1.08}
+   {\coordinate (v\n) at (\a,\b);}}
+\newcommand{\dotsH}{\foreach \n in {1,...,10}
+  {\node[circle,fill=ink,inner sep=0pt,minimum size=16.5pt,
+  text=white,font=\sffamily\small\bfseries] at (v\n) {\n};}}
+\newcommand{\rootgraph}[1]{%
+\begin{tikzpicture}[x=1.055cm,y=1.01cm,line cap=round,line join=round]
+\placement
+\foreach \a/\b in {1/8,2/7,3/6,3/10,4/5,4/9,5/9,6/10,7/9,7/10,8/10}
+  {\draw[blue,line width=1.65pt] (v\a)--(v\b);}
+\draw[rust,line width=3.0pt] (v9)--(v#1);
+\dotsH
+\end{tikzpicture}}
+\begin{document}
+\color{ink}
+\bighead{Two negative Schur coefficients\\for claw-free graphs}
+{\large How can counting proper colourings lead to a negative coefficient?
+The sign enters when we change basis.\par}
+
+\subhead{The question}
+Stanley's Problem 22 asks whether the chromatic symmetric function of every
+claw-free graph is \emph{Schur-positive}, meaning that all its coefficients in
+the Schur basis are nonnegative. Two known examples give a negative answer.
+Jitendra Prajapati and, independently, Jacob P. Matherne and Alejandro H.
+Morales found the counterexamples. This note reconstructs their calculations
+for the shape $\snum$.
+
+\subhead{One edge changes between the examples}
+Start with the two graphs below. The left graph has a four-cycle with a
+triangle at each of two opposite vertices and a pendant edge at each of the
+other two. Replacing edge $\{8,9\}$ by $\{1,9\}$ gives the right graph.
+
+\smallskip
+\noindent\begin{minipage}[t]{.485\linewidth}\centering
+\rootgraph{8}\\[3pt]
+\tagtext{Graph $H_1$}\quad\textcolor{rust}{$\{8,9\}$}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}\centering
+\rootgraph{1}\\[3pt]
+\tagtext{Graph $H_2$}\quad\textcolor{rust}{$\{1,9\}$}
+\end{minipage}
+\par\smallskip
+{\small\sffamily\color{mute}The diagrams use the vertex labels of Matherne and Morales, Examples 2.1 and 2.2.
+Each graph has ten vertices and twelve edges.\par}
+
+\subhead{Why the line graphs are claw-free}
+Form $G_j=L(H_j)$ by replacing each edge of $H_j$ by a vertex. Two distinct
+vertices of $G_j$ are adjacent when the original edges share an endpoint.
+A claw would consist of a central vertex and three neighbours with no links
+between them. But three edges meeting the central edge must use one of its
+two endpoints at least twice. That gives a link between two neighbours.
+
+\callout{\centering Both line graphs have twelve vertices. Their Schur coefficients are\\[5pt]
+{\large $\displaystyle [s_{\snum}]X_{G_1}=\textcolor{rust}{-64}\qquad
+ [s_{\snum}]X_{G_2}=\textcolor{rust}{-40}.$}}
+\newpage
+\renewcommand{\footlabel}{Counting colourings}
+\bighead{Count the colours in order}
+A proper colouring gives different colours to adjacent vertices. For
+$G=L(H)$, this amounts to colouring the \emph{edges} of $H$ so that edges
+meeting at a vertex have different colours. In both examples, four edges
+meet at vertex 9, so any proper colouring uses at least four colours.
+
+\subhead{One colouring contributes one monomial}
+Let $m_i$ count edges of colour $i$ and write $x^m=x_1^{m_1}x_2^{m_2}x_3^{m_3}x_4^{m_4}$.
+Restrict the chromatic symmetric function to four labelled colours by summing
+over all proper four-colourings $\kappa$ of $G_j$.
+\[
+  F_j=X_{G_j}(x_1,x_2,x_3,x_4,0,\ldots)
+      =\sum_{\kappa}x^{m(\kappa)},\qquad N_j(m)=[x^m]F_j .
+\]
+\begin{minipage}[c]{.477\linewidth}\centering
+\begin{tikzpicture}[x=1.07cm,y=1.11cm,line cap=round]
+\placement
+\foreach \a/\b/\k/\col in {9/7/1/blue,7/10/2/rust,10/8/1/blue,8/9/2/rust,
+9/4/3/teal,4/5/1/blue,5/9/4/purple,10/3/3/teal,3/6/2/rust,6/10/4/purple,
+7/2/3/teal,8/1/3/teal}{
+ \draw[\col,line width=2.7pt] (v\a)--(v\b) node[midway,circle,fill=white,
+  draw=\col,line width=.65pt,text=\col,inner sep=0pt,minimum size=14.5pt,
+  font=\sffamily\bfseries\small]{\k};}
+\foreach \n in {1,...,10}{\fill[ink] (v\n) circle[radius=3pt];}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.474\linewidth}
+\tagtext{A proper edge colouring of $H_1$}
+
+The numbers label the colours. Colours 1 and 2 each appear three times.
+Colour 3 appears four times and colour 4 twice. This gives the term
+\[
+\textcolor{blue}{x_1^3}\,
+\textcolor{rust}{x_2^3}\,
+\textcolor{teal}{x_3^4}\,
+\textcolor{purple}{x_4^2}.
+\]
+\raggedright Exactly $320$ colourings give this term. In symbols, $N_1(3,3,4,2)=320$.
+\end{minipage}
+\subhead{An exhaustive count}
+Choose a fixed edge order. At each edge try all four colours, discarding
+a choice exactly when it conflicts with an incident edge already coloured.
+Every proper colouring follows one path, and distinct paths give different
+assignments. Tally the completed paths by their vectors $m$.
+
+Permuting the four colour names preserves the count. Each entry below
+gives the count for \emph{one} ordering of the indicated vector.
+The orders column counts its distinct permutations.
+\par\smallskip
+{\centering
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\gear{Sorted vector}&\gear{Orders}&\gear{$N_1$ per order}&\gear{$N_2$ per order}\\
+\midrule
+$(3,3,3,3)$ & 1 &768&1,056\\
+$(4,3,3,2)$ &12 &320&440\\
+$(4,4,2,2)$ &6 &128&176\\
+$(5,3,2,2)$ &12 &0&24\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{All proper colourings}}&\textbf{5,376}&\textbf{7,680}\\
+\bottomrule
+\end{tabular*}\par}
+\smallskip
+For example, the second row contributes $12\cdot320=3{,}840$ colourings
+to the first total. The totals weight each row by its number of orders.
+\newpage
+\renewcommand{\footlabel}{Extracting the coefficient}
+\bighead{Where the negative signs enter}
+\subhead{Why four variables suffice}
+A Schur function indexed by a partition with more than four rows vanishes
+on setting variables after $x_4$ to zero. Its tableaux would need more than
+four distinct entries in the first column. The surviving Schur functions give
+the corresponding four-variable Schur polynomials. Our target $\snum$ survives.
+
+Write $\delta=(3,2,1,0)$ and $t=\snum+\delta=(6,5,4,3)$. For a surviving
+shape $\lambda$, padded with zeros to length four, the bialternant formula gives
+\[
+ \Delta=\det(x_i^{4-k})_{i,k=1}^4=\prod_{i<k}(x_i-x_k),\qquad
+ \Delta s_\lambda=\det(x_i^{\lambda_k+4-k})_{i,k=1}^4.
+\]
+The exponent vector $\lambda+\delta$ is strictly decreasing. Only the
+identity permutation keeps it in this order. Hence $[x^t](\Delta s_\lambda)$
+equals $1$ for $\lambda=\snum$ and $0$ for every other surviving shape.
+By linearity,
+\[
+ \boxed{\displaystyle [s_{\snum}]X_{G_j}=[x^t](\Delta F_j).}
+\]
+
+\subhead{Multiply and collect}
+For a permutation $\sigma$ of $1,2,3,4$, the matching term of $\Delta$ has
+sign $\operatorname{sgn}(\sigma)$ and exponent $4-\sigma(i)$ on $x_i$.
+The required colour counts are therefore $m_i=t_i-(4-\sigma(i))=3+\sigma(i)-i$.
+For instance, $1243$ swaps the last two positions. It needs the vector from
+the diagram on page 2 and contributes $-320$ for $G_1$.
+
+Only seven of the 24 permutations contribute to either graph. The final two
+columns give the signed counts $\operatorname{sgn}(\sigma)N_j(m)$.
+\par\smallskip
+{\centering
+\begin{tabular*}{.975\linewidth}{@{\extracolsep{\fill}}lccrr@{}}
+\toprule
+\gear{Permutation}&\gear{Powers in $\Delta$}&\gear{Colour counts $m$}&\gear{$G_1$}&\gear{$G_2$}\\
+\midrule
+$1234$ & $(3,2,1,0)$ & $(3,3,3,3)$ & \pos{768} & \pos{1{,}056}\\
+$1243$ & $(3,2,0,1)$ & $(3,3,4,2)$ & \negcount{320} & \negcount{440}\\
+$1324$ & $(3,1,2,0)$ & $(3,4,2,3)$ & \negcount{320} & \negcount{440}\\
+$1423$ & $(3,0,2,1)$ & $(3,5,2,2)$ & $0$ & \pos{24}\\
+$2134$ & $(2,3,1,0)$ & $(4,2,3,3)$ & \negcount{320} & \negcount{440}\\
+$2143$ & $(2,3,0,1)$ & $(4,2,4,2)$ & \pos{128} & \pos{176}\\
+$3124$ & $(1,3,2,0)$ & $(5,2,2,3)$ & $0$ & \pos{24}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Schur coefficient for $\snum$}}& \negcount{64} & \negcount{40}\\
+\bottomrule
+\end{tabular*}\par}
+\medskip
+\callout{\centering
+$\displaystyle G_1\quad 768-3\cdot320+128=-64$\\[4pt]
+$\displaystyle G_2\quad 1{,}056-3\cdot440+176+2\cdot24=-40$}
+All colouring counts are nonnegative. Odd permutations in the determinant
+supply the minus signs.
+\newpage
+\renewcommand{\footlabel}{Verification and sources}
+\bighead{What Lean checks}
+The Lean 4.19.0 development uses the bialternant definition of Schur
+polynomials. It compares coefficients at every exponent vector after
+multiplication by the Vandermonde determinant. This avoids polynomial division.
+
+\subhead{The graph and colouring checks}
+The line graph has an edge of the original graph at each vertex. The proof
+establishes that the adjacency rule is symmetric and loop-free, and that
+any three distinct neighbours of a vertex include an adjacent pair.
+It also checks that each of the two vertex lists contains twelve distinct
+entries.
+
+The first graph uses a different numbering in the code. In order from 0
+through 9, the Lean labels correspond to the following labels on page 1.
+\[
+  (9,7,10,8,4,5,3,6,2,1).
+\]
+The second graph keeps the labels on page 1. Lean uses colours $0,1,2,3$
+where the diagrams use $1,2,3,4$.
+
+The theorems \ttn{mem\_colourings} and \ttn{colourings\_nodup} show that
+the enumeration contains every proper assignment exactly once. For each
+assignment, \ttn{alternated} adds its signed contribution to the requested
+coefficient.
+
+\subhead{From all alphabets to four colours}
+The definition \ttn{SchurPositive} requires a single finite list of partitions
+with nonnegative integer multiplicities to work for every finite alphabet.
+The theorem \ttn{full\_implies\_four} derives the four-colour condition
+\ttn{Positive} from this definition. It matches the determinant with the
+24 signed permutations and drops shapes with more than four rows.
+
+The theorem \ttn{extract} proves the selector on page 3. The theorem
+\ttn{obstruction} then shows that a nonnegative expansion forces a
+nonnegative coefficient at $t=(6,5,4,3)$.
+
+\callout{\textbf{Kernel computations.}\quad
+\ttn{negative\_coefficient} gives $-64$ for $G_1$ and
+\ttn{second\_coefficient} gives $-40$ for $G_2$. Both proofs use
+\ttn{decide +kernel}. Each negative value rules out \ttn{Positive}.}
+
+Theorems \ttn{first\_failure} and \ttn{second\_failure} rule out the expansion
+for each graph. Then \ttn{Stanley22.stanley\_22} exhibits a counterexample
+and \ttn{Stanley22.disproof} refutes the universal claim. This calculation
+makes no claim about minimality.
+
+\subhead{Sources and credits}
+{\small
+Jitendra Prajapati. \emph{A counterexample to the claw-free Schur-positivity
+conjecture} (2026). \href{https://arxiv.org/abs/2607.26364}{arXiv:2607.26364}.
+
+Jacob P. Matherne and Alejandro H. Morales. \emph{Chromatic symmetric functions
+of claw-free graphs are not Schur positive} (2026), Examples 2.1 and 2.2.
+\href{https://arxiv.org/abs/2607.21508}{arXiv:2607.21508}.
+
+This note belongs to Simon Watts's algebraic combinatorics programme.
+OpenAI's ChatGPT generated the formalisation, this note and the accompanying
+film. \href{https://simonrj.github.io/problems/stanley-22.html}{Stanley 22 project page}.
+
+\textcopyright\ 2026 Simon Watts. Original explanatory material is licensed
+under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Lean code is MIT-licensed.\par}
+\end{document}

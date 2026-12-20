@@ -1,0 +1,9 @@
+Colourings
+Schur
+Permutations
+Count
+Stanley22
+Second
+Stable
+Totals
+Build

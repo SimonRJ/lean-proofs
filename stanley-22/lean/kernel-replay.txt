@@ -1,0 +1,3 @@
+Project modules 9, safe constants 164, theorem entries 103, skipped partial or unsafe declarations 212
+Replaying all safe declarations through the Lean kernel.
+PASS. All listed safe declarations replayed. No project axiom or sorryAx.

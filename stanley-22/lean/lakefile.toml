@@ -1,0 +1,8 @@
+name = "stanley22"
+version = "1.0.0"
+defaultTargets = ["Stanley22Verification"]
+moreLeanArgs = ["-s131072"]
+
+[[lean_lib]]
+name = "Stanley22Verification"
+roots = ["Build", "Colourings", "Count", "Permutations", "Schur", "Second", "Stable", "Stanley22", "Totals"]
