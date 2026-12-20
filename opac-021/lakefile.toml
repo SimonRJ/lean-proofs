@@ -1,0 +1,24 @@
+name = "opac-021"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["OPAC021"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+# The shared Greene-Kleitman development lives in SimonRJ/opac-022 (it proves
+# both OPAC-022 and OPAC-021). This repository re-exports the OPAC-021 theorem.
+# Pinned to the opac-022 lean-verification branch commit (PR #1);
+# re-pin to the merged commit after that PR merges.
+[[require]]
+name = "opac-022"
+git = "https://github.com/SimonRJ/opac-022"
+rev = "1e3379ac259246e0e075786c3b837fd63552f733"
+
+[[lean_lib]]
+name = "OPAC021"
