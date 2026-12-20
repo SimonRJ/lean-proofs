@@ -1,0 +1,15 @@
+name = "opac-009-schur-cone-lean"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["SchurCone"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "SchurCone"
