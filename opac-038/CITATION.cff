@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Cite the preprint and the version of the accompanying proof you used."
+type: software
+title: "OPAC-038: A disproof by blocks of equal parts in Lean 4"
+authors:
+  - given-names: "Simon"
+    family-names: "Watts"
+repository-code: "https://github.com/SimonRJ/opac-038"
+license: MIT
+abstract: >-
+  A Lean 4.19.0 formalisation of Theorem A for OPAC-038. In every sufficiently
+  large symmetric group, an irreducible character has at least 55.9 percent
+  negative entries, counted once per conjugacy class. The formal results
+  include the corresponding limit, comparison among nonzero entries and
+  parity imbalance. The lower bound of 1 minus 1/e for the lower limits of
+  the maxima is conditional on a further comparison. Simon Watts conducted,
+  directed and verified the research. He used OpenAI's ChatGPT to generate
+  and refine constructions, proof arguments, Lean source, manuscript text
+  and explanations. The Lean software is released under MIT. Paper and
+  explainers are licensed separately under CC BY 4.0.
+keywords:
+  - OPAC-038
+  - algebraic combinatorics
+  - symmetric groups
+  - character tables
+  - Lean 4
+  - formal verification
+
+preferred-citation:
+  type: unpublished
+  title: "A disproof of OPAC-038 by blocks of equal parts"
+  authors:
+    - given-names: "Simon"
+      family-names: "Watts"
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25224583"
+  url: "https://zenodo.org/records/25224583"

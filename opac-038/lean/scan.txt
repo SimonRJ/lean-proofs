@@ -1,0 +1,5 @@
+Direct match OPAC038.Torus.Iterated.Fitted.Outside.UniformContour in QuantRateConclusion at OPAC038.Torus.Iterated.Fitted.Outside.uniform_contour
+Direct match OPAC038.Torus.Iterated.Fitted.Outside.PaddedEstimates in QuantRateConclusion at OPAC038.Torus.Iterated.Fitted.Outside.padded_estimates
+Direct match AuditTarget.cofinal in QuantRateConclusion at OPAC038.disproof
+Direct match AuditTarget.refutation in QuantRateConclusion at OPAC038.not_eventual_maximum
+Modules 726, safe declarations 17574, direct matches 4.

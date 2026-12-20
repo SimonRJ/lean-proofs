@@ -1,0 +1,24 @@
+{
+  "title": "A disproof of OPAC-038 by blocks of equal parts",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Watts, Simon"
+    }
+  ],
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-15",
+  "description": "<p>For every sufficiently large n, an irreducible character of the symmetric group S<sub>n</sub> is negative on at least 55.9% of the conjugacy classes, each counted once. The sign character is negative on at most half. This disproves the eventual maximality proposed by Sam Hopkins in OPAC-038. The constructed rows have length asymptotic to (4/5)n<sup>1/4</sup>. Their zero fraction tends to zero and both negative fractions tend to 1 − exp(−16π/(25√6)). The same rows beat sign in Alex Miller’s nonzero-entry comparison and violate the corresponding parity inequality.</p><p>Theorem A has an accompanying Lean 4.19.0 proof. The stronger lower bounds of 1 − 1/e for the lower limits of the two maxima depend on a separate full-parameter comparison. The formal development proves the implication under an explicit hypothesis.</p><p>This research preprint and its supplements are distributed together as a ZIP. Start with <strong>paper/main.pdf</strong> (35 pages). The source is paper/main.tex. The lean/ directory contains the 726-module proof project, pinned dependencies, verification instructions and transcripts. See AUDIT.txt for the recorded verification and explainer/ for slides, a silent film, its transcript and sources. A browser edition is available at <a href=\"https://simonrj.github.io/opac-038/paper.html\">Simon Watts’s OPAC Research site</a>.</p><p>Simon Watts selected the problem, conducted and directed the research, and verified the work. He used OpenAI’s ChatGPT to generate and refine constructions, mathematical arguments, formal source, manuscript text and explanatory materials. Independent review is welcome.</p><p>The manuscript and explainers are licensed under CC BY 4.0. The Lean code is licensed under MIT. Fonts retain their own licences. See RIGHTS.md and LICENSE.</p>",
+  "keywords": [
+    "OPAC-038",
+    "algebraic combinatorics",
+    "symmetric groups",
+    "irreducible characters",
+    "integer partitions",
+    "Lean 4",
+    "formal verification"
+  ]
+}
