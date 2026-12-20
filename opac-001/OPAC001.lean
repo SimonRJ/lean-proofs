@@ -50,3 +50,4 @@ import OPAC001.HeckeOrbit
 import OPAC001.HeckeFE
 import OPAC001.DysonFive
 import OPAC001.DysonMap
+import OPAC001.HeckeObstruction

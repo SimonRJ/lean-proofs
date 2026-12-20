@@ -193,6 +193,9 @@ import OPAC001
 #print axioms OPAC001.DysonMap.fe1_Fk
 #print axioms OPAC001.DysonMap.fe2_Fk
 #print axioms OPAC001.DysonMap.dysonRank5
+#print axioms OPAC001.HeckeObstruction.coeff_mem
+#print axioms OPAC001.HeckeObstruction.not_dvd
+#print axioms OPAC001.HeckeObstruction.five_mul
 #check @OPAC001.DysonMap.dysonRank5
 #print OPAC001.DysonRank5
 

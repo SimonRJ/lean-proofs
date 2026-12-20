@@ -1714,6 +1714,24 @@ uniqueness), the orbit cancellation (§33), the pairing and induction of §36, a
 system. It is not a natural bijection between rank classes, so OPAC-001 remains OPEN, and the mod 7
 statement is not proved.
 
+## 38. The one non-bijective step, and why it is forced
+
+Every step of the §33–37 proof is a signed-set identity (Dyson's map, lattice translations, the
+involutions ψ, φ, the pairing m ↔ 1 − m, recursion on k), except the last: from
+P·X = 0 (P = z² + 2z³ − 2z⁴ − 1, X the rank counts of 5k + 4 in ℤ[z]/(z⁵ − 1)) to (1 − z)X = 0.
+That step cancels a factor 5: `HeckeObstruction.five_mul` gives (−z + 2z² − z³)P = 5(1 − z), and
+`not_dvd` shows 1 − z ∉ (P).
+
+Recombining the families does not help. In exponents ≡ 0 (mod 5), j(z^k; q) contributes
+u_k = 1 − z^k on the n ≡ 0 counts and v_k = z^{2k} − z^{4k} on the n ≡ 4 counts. For every
+choice of α_k with Σ α_k u_k = 0, Lean proves Σ α_k v_k = (z³α₃ − α₂)P (`coeff_mem`). The reason is
+that (ζ^k q)∞(ζ^{−k} q)∞ depends only on k up to sign, so the two dissections differ by √5.
+
+So an involution-principle bijection from this proof needs one bijective division by 5. Such
+divisions exist (Feldman–Propp; Schwartz's Pan Galactic Division), so an **explicit but unnatural**
+mod 5 bijection can be built this way. A **natural** bijection needs an identity in which the
+n ≡ 4 counts appear with coefficient 1 − z, which no Hecke–Rogers family at ζ₅ provides.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.

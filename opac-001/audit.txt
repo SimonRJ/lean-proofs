@@ -188,6 +188,9 @@
 'OPAC001.DysonMap.fe1_Fk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.DysonMap.fe2_Fk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.DysonMap.dysonRank5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeObstruction.coeff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeObstruction.not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.HeckeObstruction.five_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 OPAC001.DysonMap.dysonRank5 : OPAC001.DysonRank5
 def OPAC001.DysonRank5 : Prop :=
 ∀ (k : ℕ) (a b : ZMod 5), (OPAC001.rankClass 5 (5 * k + 4) a).card = (OPAC001.rankClass 5 (5 * k + 4) b).card
