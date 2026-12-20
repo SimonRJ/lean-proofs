@@ -180,6 +180,13 @@ import OPAC001
 #print axioms OPAC001.HeckeFE.alt_L
 #print axioms OPAC001.HeckeFE.eq_H18_of_fe1
 #print axioms OPAC001.HeckeFE.eq_H20_of_fe2
+#print axioms OPAC001.DysonFive.garvan_red
+#print axioms OPAC001.DysonFive.pair_pt
+#print axioms OPAC001.DysonFive.phi_zero
+#print axioms OPAC001.DysonFive.const_of_phi
+#print axioms OPAC001.DysonFive.alt_Fk2
+#print axioms OPAC001.DysonFive.dysonRank5_of_garvan
+#print axioms OPAC001.DysonFive.dysonRank5_of_fe
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank

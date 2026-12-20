@@ -175,6 +175,13 @@
 'OPAC001.HeckeFE.alt_L' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.HeckeFE.eq_H18_of_fe1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.HeckeFE.eq_H20_of_fe2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.garvan_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.pair_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.phi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.const_of_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.alt_Fk2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.dysonRank5_of_garvan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonFive.dysonRank5_of_fe' depends on axioms: [propext, Classical.choice, Quot.sound]
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],

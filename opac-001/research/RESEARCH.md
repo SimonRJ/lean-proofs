@@ -1630,8 +1630,9 @@ exactly as in his paper (coefficients `K` of 2H₁₈ and `L` of H₂₀):
 * `eq_H20_of_fe2`: every family of power series satisfying (FE₂) and vanishing at z = −1 equals H₂₀.
 
 So (2.18) and (2.20) are proved in Lean *from* (FE₁), (FE₂) and F₂(−1) = 0. Not formalised: the
-Lambert form of R (Step 1), the derivation of (FE_k) for F_k (Steps 2–3), Lemma 3.1, and the
-algebra of Step 6 linking `hecke_orbit_cancel` to the rank counts.
+Lambert form of R (Step 1) and the derivation of (FE_k) for F_k (Steps 2–3). The algebra of
+Step 6 linking `hecke_orbit_cancel` to the rank counts is now formalised (§36), and Lemma 3.1 is
+not needed there.
 
 So the whole mod 5 proof is: the Lambert form of R, the triple product, Euler's pentagonal theorem,
 partial fractions, and explicit lattice matchings (translations, two involutions, boundary sums).
@@ -1649,10 +1650,53 @@ inhomogeneous term, q^{s(s+1)/2} resp. q^{s(s+3)/2}). The homogeneous space for 
 (`runs/feq.py`) but are **not** term by term: at each point the cone part is minus the definite
 part (`runs/zeros2.py`). Proving them, and the mod 7 residue vanishing of §34, remain open.
 
+## 36. Dyson mod 5 in Lean from the two functional equations
+
+**Formalised (`OPAC001/DysonFive.lean`, standard axioms only).** With G(c, e) = #{partitions of e
+with rank ≤ c}, T(m) = m(m − 1)/2 and
+
+  F_k(i, e) = Σ_m (−1)^m G(i − km, e − T(m))
+
+(the coefficient of z^i q^e in j(z^k; q) R(z; q)/(1 − z), which by the triple product is
+F₁ = (zq)∞(z⁻¹q)∞(q)∞R and F₂ = (1 + z)(z²q)∞(z⁻²q)∞(q)∞R), Lean now proves:
+
+* `dysonRank5_of_garvan`: if 2F₁ = K and F₂ = L (Garvan's (2.18), (2.20), with K, L his double
+  sums as in §35), then `DysonRank5`, the project's statement N(a, 5, 5k + 4) = N(b, 5, 5k + 4);
+* `dysonRank5_of_fe`: if F₁ satisfies (FE₁) and F₂ satisfies (FE₂) coefficientwise (the exact
+  forms in `HeckeFE`), then `DysonRank5`. F₂(−1) = 0 and the vanishing in negative q-degree are
+  proved from the definition of F_k (`alt_Fk2`, `Fk_neg`), so these two equations are the only
+  hypotheses.
+
+The proof steps, all elementary:
+
+1. (1 − z)F_k = j(z^k)R term by term (`Fk_sub`).
+2. Residue sums mod 5 over a window: Σ_{i ≡ r} N(i − a, n) = N(r − a, 5, n) (`red_Nr'`). Garvan's
+   double sums reduce to `HeckeOrbit.c18`, `c20` (`red_K`, `red_L`), so `hecke_orbit_cancel` gives,
+   for 5 | e, Σ_m (−1)^m [N(r − m) + N(r − 1 − m) − N(r − 2m)](e − T(m)) = 0 (`garvan_red`, `star`).
+3. Pairing m ↔ 1 − m (sign flips, T fixed) collapses this to
+   Σ_{m ≡ 2 (5)} (−1)^m Φ(e − T(m), r) = 0 with Φ(n, ·) = (z² + 2z³ − 2z⁴ − 1)·N(·, 5, n)
+   (`pair_pt`, `sum_pair`, `H_of_star`).
+4. For m ≡ 2 (mod 5), m ≠ 2: T(m) ≥ 6 and T(m) ≡ 1 (mod 5) (`T_mod`). Strong induction on k from
+   e = 5k + 5 gives Φ(5k + 4, ·) = 0 (`phi_zero`).
+5. (z² + 2z³ − 2z⁴ − 1)X = 0 in ℤ[z]/(z⁵ − 1) forces X constant: five linear equations, `omega`
+   (`const_of_phi`). (Independently, P = −(z − 1)²(2z² + 2z + 1) and
+   (1 + 6z − 14z² + 16z³ − 4z⁴)(2z² + 2z + 1) = 25 + (24 − 8z)(z⁵ − 1).)
+
+**Check that the hypotheses are not vacuous.** (FE₁) and (FE₂) for F_k exactly as defined in Lean
+(same window, same integer division) hold in all 2,590 tested cases (E ≤ 29, |i| ≤ 45, q-degrees
+≤ 40). They are true in general: they follow from the Lambert form of R and the triple product
+(§35, Steps 1–3).
+
+**Status.** This is a machine-checked derivation of Dyson's mod 5 equidistribution from two
+classical functional equations that are not themselves formalised. It is analytic in spirit (it
+works in ℤ[z]/(z⁵ − 1) and uses induction on k), not a natural bijection, so it does **not** solve
+OPAC-001. Mod 7 is not covered (§34–35). OPAC-001 remains OPEN.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
 2. Combine the Durfee block rule (section 5) with a natural matching of its leftovers. The leftovers are a vanishing fraction, and section 5 describes their structure exactly.
 3. Find a canonical rule for single-cell strings (section 4). Promising handles: A-moves from the highest removable row, the near-canonical choice of B-moves, conjugation symmetry, and agreement with the hook-block rule of section 2. Then look for a pattern that is stable across n.
 4. Study the leftover set from section 2 recursively. Check whether it is in bijection with a known family, such as one defined by a smaller instance.
-5. If a candidate rule appears, test it far beyond n = 40 before attempting any Lean proof. A Lean proof for all n would then need its own combinatorial argument, since nothing in this project proves Dyson's theorem.
+5. If a candidate rule appears, test it far beyond n = 40 before attempting any Lean proof. A Lean proof for all n would then need its own combinatorial argument. The project proves Dyson mod 5 only conditionally, from the functional equations (FE₁), (FE₂) (§36), and does not prove mod 7.
+6. Formalise (FE₁), (FE₂) from the partition definition of the rank (e.g. via Dyson's map or the Lambert form of R). That would make the mod 5 theorem unconditional in Lean, still without a bijection.
