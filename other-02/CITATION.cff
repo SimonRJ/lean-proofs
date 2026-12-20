@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this Lean verification, please cite the paper it checks."
+title: "Other-02 in Lean 4: the degree-eight case of Gupta's degree bound"
+type: software
+authors:
+  - family-names: Watts
+    given-names: Simon
+license: MIT
+repository-code: "https://github.com/SimonRJ/other-02"
+date-released: 2026-12-20
+preferred-citation:
+  type: article
+  title: "The degree-eight case of the Miura-ori flip-graph degree bound"
+  authors:
+    - family-names: Watts
+      given-names: Simon
+  year: 2026
+  doi: 10.5281/zenodo.22073084
