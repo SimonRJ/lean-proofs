@@ -187,6 +187,14 @@ import OPAC001
 #print axioms OPAC001.DysonFive.alt_Fk2
 #print axioms OPAC001.DysonFive.dysonRank5_of_garvan
 #print axioms OPAC001.DysonFive.dysonRank5_of_fe
+#print axioms OPAC001.DysonMap.dyson_card
+#print axioms OPAC001.DysonMap.dyson_G
+#print axioms OPAC001.DysonMap.fe_gen
+#print axioms OPAC001.DysonMap.fe1_Fk
+#print axioms OPAC001.DysonMap.fe2_Fk
+#print axioms OPAC001.DysonMap.dysonRank5
+#check @OPAC001.DysonMap.dysonRank5
+#print OPAC001.DysonRank5
 
 /-! The formal statements, for review. -/
 #check @OPAC001.rank

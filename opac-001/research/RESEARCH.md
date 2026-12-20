@@ -1692,11 +1692,33 @@ classical functional equations that are not themselves formalised. It is analyti
 works in ℤ[z]/(z⁵ − 1) and uses induction on k), not a natural bijection, so it does **not** solve
 OPAC-001. Mod 7 is not covered (§34–35). OPAC-001 remains OPEN.
 
+## 37. Dyson mod 5 is proved in Lean (unconditional)
+
+`OPAC001/DysonMap.lean` (standard axioms only) removes the two hypotheses of §36.
+
+* `dyson_card`: for N + m + 1 = n, #{σ ⊢ N : rank σ ≤ m + 2} = #{π ⊢ n : rank π ≥ m}. The bijection
+  is Dyson's map: delete the first column of σ (ℓ parts) and insert a new largest part ℓ + m + 1
+  (nothing if it is 0). The inverse removes the largest part L, adds 1 to the other parts and pads
+  with ones to N.
+* `dyson_G`: the same identity as G(c, E − c) + G(c − 3, E − 1) = p(E − 1) + [c = 0, E = 0] − [c = 2, E = 1]
+  for all integers c, E, which is the coefficient form of the functional equation of R(z; q)/(1 − z).
+* `fe_gen`: convolving with j(z^k; q) (shift m ↦ m + k, T(m + k) = T(m) + T(k) + mk) gives, for every k,
+  F_k(i, E − i) = −(−1)^k F_k(i − 3 + k², E − 1 + T(k)) + boundary terms; the p-terms cancel by
+  m ↔ 1 − m.
+* `fe1_Fk`, `fe2_Fk`: the cases k = 1, 2, with the boundary terms evaluated to `inh1`, `inh2`.
+* `dysonRank5 : DysonRank5`, from `dysonRank5_of_fe`.
+
+So Dyson's mod 5 conjecture (Atkin–Swinnerton-Dyer) is now machine-checked from the definition of
+rank. The proof is: Dyson's map, a convolution, Garvan's double sums (§35 lattice translations and
+uniqueness), the orbit cancellation (§33), the pairing and induction of §36, and a 5 × 5 linear
+system. It is not a natural bijection between rank classes, so OPAC-001 remains OPEN, and the mod 7
+statement is not proved.
+
 ## Suggested next steps
 
 1. Prove the core identity of section 6 bijectively. This is the whole remaining gap.
 2. Combine the Durfee block rule (section 5) with a natural matching of its leftovers. The leftovers are a vanishing fraction, and section 5 describes their structure exactly.
 3. Find a canonical rule for single-cell strings (section 4). Promising handles: A-moves from the highest removable row, the near-canonical choice of B-moves, conjugation symmetry, and agreement with the hook-block rule of section 2. Then look for a pattern that is stable across n.
 4. Study the leftover set from section 2 recursively. Check whether it is in bijection with a known family, such as one defined by a smaller instance.
-5. If a candidate rule appears, test it far beyond n = 40 before attempting any Lean proof. A Lean proof for all n would then need its own combinatorial argument. The project proves Dyson mod 5 only conditionally, from the functional equations (FE₁), (FE₂) (§36), and does not prove mod 7.
-6. Formalise (FE₁), (FE₂) from the partition definition of the rank (e.g. via Dyson's map or the Lambert form of R). That would make the mod 5 theorem unconditional in Lean, still without a bijection.
+5. If a candidate rule appears, test it far beyond n = 40 before attempting any Lean proof. A Lean proof for all n would then need its own combinatorial argument. The project proves Dyson mod 5 (§37) but not mod 7.
+6. Done (§37): mod 5 is proved in Lean. Each step (Dyson's map, lattice translations, the involutions ψ, φ, the pairing m ↔ 1 − m) is a signed-set identity; composing them with the involution principle would give an explicit, though not natural, mod 5 bijection.

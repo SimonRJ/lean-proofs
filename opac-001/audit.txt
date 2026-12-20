@@ -182,6 +182,15 @@
 'OPAC001.DysonFive.alt_Fk2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.DysonFive.dysonRank5_of_garvan' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OPAC001.DysonFive.dysonRank5_of_fe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.dyson_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.dyson_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.fe_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.fe1_Fk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.fe2_Fk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPAC001.DysonMap.dysonRank5' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC001.DysonMap.dysonRank5 : OPAC001.DysonRank5
+def OPAC001.DysonRank5 : Prop :=
+∀ (k : ℕ) (a b : ZMod 5), (OPAC001.rankClass 5 (5 * k + 4) a).card = (OPAC001.rankClass 5 (5 * k + 4) b).card
 @OPAC001.rank : {n : ℕ} → n.Partition → ℤ
 OPAC001.RankCycle : ℕ → ℕ → Type
 OPAC001.nonempty_rankCycle_iff : ∀ (m n : ℕ) [inst : NeZero m],

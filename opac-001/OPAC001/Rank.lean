@@ -185,11 +185,12 @@ theorem card_rankClass_mul (m n : ℕ) [NeZero m]
 /-! ### The statements behind OPAC-001
 
 Dyson conjectured in 1944, and Atkin and Swinnerton-Dyer proved in 1954, that the rank
-classes are equal for `5k + 4` modulo `5` and for `7k + 5` modulo `7`. The proof uses
-q-series and is **not** formalised here. We only record the statements. -/
+classes are equal for `5k + 4` modulo `5` and for `7k + 5` modulo `7`. The mod 5 statement is
+proved in this project (`OPAC001.DysonMap.dysonRank5`, via Dyson's map and Garvan's Hecke–Rogers
+identities); the mod 7 statement is only recorded. Neither proof is a natural bijection. -/
 
 /-- Dyson's rank conjecture modulo 5 (a theorem of Atkin and Swinnerton-Dyer, 1954;
-not formalised in this project). -/
+proved in this project as `OPAC001.DysonMap.dysonRank5`). -/
 def DysonRank5 : Prop :=
   ∀ k : ℕ, ∀ a b : ZMod 5, (rankClass 5 (5 * k + 4) a).card = (rankClass 5 (5 * k + 4) b).card
 
