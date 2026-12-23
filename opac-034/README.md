@@ -1,6 +1,6 @@
 # OPAC-034 · Do sources and sinks suffice for Banff?
 
-Lean 4 formalisation of Ervin and Jackson’s theorem that source and sink cuts suffice for Banff quivers. This repository holds the shared Banff development; the companion repository [SimonRJ/opac-035](https://github.com/SimonRJ/opac-035) depends on it and re-exports the OPAC-035 corollary, so the proof code lives in exactly one place.
+Lean 4 formalisation of Ervin and Jackson’s theorem that source and sink cuts suffice for Banff quivers. This repository holds the shared Banff development; the companion folder [opac-035](../opac-035) depends on it and re-exports the OPAC-035 corollary, so the proof code lives in exactly one place.
 
 Formalisation of Ervin–Jackson, *Answering two OPAC problems involving Banff
 quivers*, Algebraic Combinatorics 7 (2024), 853–860

@@ -6,7 +6,7 @@ authors:
   - family-names: Watts
     given-names: Simon
 license: MIT
-repository-code: "https://github.com/SimonRJ/other-01"
+repository-code: "https://github.com/SimonRJ/lean-proofs/tree/main/other-01"
 date-released: 2026-12-20
 preferred-citation:
   type: article

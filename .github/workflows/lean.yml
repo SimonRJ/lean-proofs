@@ -1,0 +1,84 @@
+name: Lean proofs
+
+# Builds every Lean project in this repository from a clean checkout, each
+# with its own pinned Lean and Mathlib, and checks its axiom report.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean:
+    name: ${{ matrix.folder }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { folder: opac-001,   root: opac-001,           check: CheckAll.lean,       ref: audit.txt }
+          - { folder: opac-005,   root: opac-005,           check: AxiomCheck.lean }
+          - { folder: opac-006,   root: opac-006,           check: AxiomCheck.lean }
+          - { folder: opac-007,   root: opac-007,           check: AxiomCheck.lean }
+          - { folder: opac-009,   root: opac-009,           check: AxiomCheck.lean }
+          - { folder: opac-021,   root: opac-021,           check: AxiomCheck.lean }
+          - { folder: opac-022,   root: opac-022,           check: AxiomCheck.lean }
+          - { folder: opac-034,   root: opac-034,           check: AxiomCheck.lean }
+          - { folder: opac-035,   root: opac-035,           check: AxiomCheck.lean }
+          - { folder: opac-038,   root: opac-038/lean,      check: CheckAll.lean,       ref: types.txt }
+          - { folder: other-01,   root: other-01/lean,      check: CheckAll.lean,       ref: axioms.txt }
+          - { folder: other-02,   root: other-02/lean,      check: CheckAll.lean,       ref: axioms.txt }
+          - { folder: stanley-05, root: stanley-05/project, check: Stanley05/Main.lean }
+          - { folder: stanley-06, root: stanley-06,         check: AxiomCheck.lean }
+          - { folder: stanley-20, root: stanley-20/project, check: Stanley20.lean }
+          - { folder: stanley-22, root: stanley-22/lean,    check: Build.lean,          ref: axioms.txt, flags: -s131072 }
+          - { folder: stanley-24, root: stanley-24,         check: AxiomCheck.lean }
+    defaults:
+      run:
+        working-directory: ${{ matrix.root }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Lean toolchain manager
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download prebuilt Mathlib
+        run: |
+          if ! grep -q '"name": "mathlib"' lake-manifest.json; then
+            echo "This project does not use Mathlib"; exit 0
+          fi
+          for attempt in 1 2 3; do
+            if lake exe cache get; then exit 0; fi
+            echo "Download attempt $attempt failed; retrying in 30s" >&2
+            rm -rf .lake/packages; sleep 30
+          done
+          exit 1
+
+      - name: Build and check the axiom report
+        if: matrix.script
+        run: ${{ matrix.script }}
+
+      - name: Build
+        if: ${{ !matrix.script }}
+        run: lake build
+
+      - name: Check the axiom report
+        if: ${{ !matrix.script }}
+        run: |
+          set -o pipefail
+          lake env lean ${{ matrix.flags }} ${{ matrix.check }} 2>&1 | tee axiom-report.txt
+          python3 "$GITHUB_WORKSPACE/.ci/check_axioms.py" axiom-report.txt ${{ matrix.check }} ${{ matrix.ref }}
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.folder }}-reports
+          path: |
+            ${{ matrix.root }}/axiom-report.txt
+            ${{ matrix.root }}/build-output.log
+          if-no-files-found: ignore

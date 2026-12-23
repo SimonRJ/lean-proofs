@@ -5,7 +5,7 @@ title: "Stanley 22 in Lean 4: Two negative Schur coefficients for claw-free grap
 authors:
   - family-names: "Watts"
     given-names: "Simon"
-repository-code: "https://github.com/SimonRJ/stanley-22"
+repository-code: "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-22"
 url: "https://simonrj.github.io/problems/stanley-22.html"
 license: MIT
 version: "1.0.0"

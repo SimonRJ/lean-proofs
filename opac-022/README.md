@@ -7,11 +7,11 @@ and Corollary 7.1 (the localized Greene theorem for permutations,
 OPAC-021; originally Lewis–Lyu–Pylyavskyy–Sen).
 
 
-> **Repository structure.** This repository (`SimonRJ/opac-022`) holds the
+> **Repository structure.** This folder (`opac-022` in SimonRJ/lean-proofs) holds the
 > canonical shared development proving both OPAC-022 and OPAC-021.
-> The companion repository
-> [SimonRJ/opac-021](https://github.com/SimonRJ/opac-021) is a thin
-> re-export of `GreeneKleitman.opac021` depending on this repository,
+> The companion folder
+> [opac-021](../opac-021) is a thin
+> re-export of `GreeneKleitman.opac021` depending on this folder,
 > so the proof code lives in exactly one place.
 
 **Status: fully Lean-verified (2026-12-19).** About 8,000 lines on

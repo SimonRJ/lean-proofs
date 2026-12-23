@@ -20,9 +20,9 @@ literature implicitly takes quivers to have `n ≥ 1` vertices.
 
 The shared Banff development (about 1,300 lines) proves both OPAC-034 and
 OPAC-035, and lives in exactly one place:
-[SimonRJ/opac-034](https://github.com/SimonRJ/opac-034). This repository
+the sibling folder [opac-034](../opac-034). This folder
 depends on it via Lake and re-exports the OPAC-035 theorem, so the two
-repositories cannot drift apart. See the opac-034 README for statement
+projects cannot drift apart. See the opac-034 README for statement
 fidelity, definitions and the proof outline.
 
 `#print axioms` (see `AxiomCheck.lean`) shows the theorem depends only on
@@ -45,8 +45,8 @@ lake build
 lake env lean AxiomCheck.lean   # axiom check
 ```
 
-Note: this project fetches `SimonRJ/opac-034` as a Lake git dependency, so
-that repository must be pushed first.
+Note: this project uses the sibling folder `../opac-034` as a Lake path
+dependency, so build it from a full checkout of SimonRJ/lean-proofs.
 
 ## Attribution
 
