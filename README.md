@@ -1,7 +1,8 @@
 # lean-proofs
 
 Every Lean 4 proof from Simon Watts's problem programme
-([simonrj.github.io](https://simonrj.github.io/)), one folder per problem.
+([simonrj.github.io](https://simonrj.github.io/)), with one folder for every
+problem on the site, including those with no Lean work yet.
 
 Each folder is a complete Lean project with its own `lean-toolchain`,
 `lakefile` and `lake-manifest.json`, so it builds with exactly the Lean and
@@ -35,7 +36,12 @@ from here.
 | [stanley-22](stanley-22) | Are claw-free graphs Schur-positive? | **Full disproof** (`Stanley22.disproof`), no Mathlib needed | `stanley-22/lean` | 4.19.0 |
 | [stanley-24](stanley-24) | The monotone column permanent conjecture | **Full proof** (`Stanley24.stanley24`) | `stanley-24` | 4.37.1 |
 
-Every main theorem depends only on Lean's three standard axioms:
+Every other problem on the site also has a folder, so future work has a
+place to go: opac-002 to opac-037 (the ones not listed above), stanley-01 to
+stanley-25 (likewise) and other-03. Each has a README with the problem, its
+status on the site and what to add when Lean work starts.
+
+Every main theorem above depends only on Lean's three standard axioms:
 `propext`, `Classical.choice` and `Quot.sound`.
 
 ## How to build one folder
