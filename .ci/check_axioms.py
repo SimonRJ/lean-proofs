@@ -17,7 +17,9 @@ import re
 import sys
 
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
-PATTERN = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
+# Names can contain apostrophes (banff_eq_banff'), so match up to the quote
+# that is followed by " depends" or " does not".
+PATTERN = re.compile(r"^'(.+?)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", re.M)
 
 
 def reports(text):

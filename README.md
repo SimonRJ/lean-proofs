@@ -72,6 +72,6 @@ Until 20 December 2026 most folders were separate repositories named
 `SimonRJ/<folder>`, and their git history came here with them.
 stanley-05 and stanley-20 were copied from the website repository. The
 OPAC-038 paper and Lean project are also archived on Zenodo, which stays the
-citable record for that release (git tag `opac-038-v1.0.0` here).
+citable record for that release (its v1.0.0 tag is commit 82a88e6 in this history).
 
 Each folder keeps its own licence and attribution; see its README.
