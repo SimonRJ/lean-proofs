@@ -12,6 +12,19 @@ history, README, licence and axiom reports. The
 [Lean viewer](https://simonrj.github.io/lean/) on the website reads its files
 from here.
 
+## Reusing the Lean proofs
+
+Simon Watts releases his original Lean code and build scripts in this
+repository under the [MIT licence](LICENSE). This covers new formalisations
+added here, including work in progress. Anyone may copy, modify, distribute
+and use this code commercially. Keep the copyright and licence notice in
+copies or substantial portions. Include LICENSE when sharing a project separately.
+
+The grant covers only Simon Watts's contributions. Papers, figures, third-party
+code and dependencies retain their own terms. Keep the original notices and
+credit the source paper separately. A licence does not certify that a proof
+has passed verification.
+
 ## The problems
 
 | Folder | Problem | What the Lean proves | Lean root | Lean |
