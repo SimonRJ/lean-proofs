@@ -67,7 +67,8 @@ and `../opac-034`), so build them from a full clone of this repository.
 ## Automatic checks
 
 The workflow [Lean proofs](.github/workflows/lean.yml) builds every Lean
-folder from a clean checkout on each push, each with its own Lean and
+folder from a clean checkout on each push (opac-001, which is much heavier,
+has its own workflow, [opac-001.yml](.github/workflows/opac-001.yml)), each with its own Lean and
 Mathlib, and checks that every main theorem uses only the standard axioms.
 Where a folder saved an axiom report earlier (`audit.txt`, `types.txt` or
 `axioms.txt`), it also checks that nothing has changed.

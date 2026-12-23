@@ -2,6 +2,7 @@ name: Lean proofs
 
 # Builds every Lean project in this repository from a clean checkout, each
 # with its own pinned Lean and Mathlib, and checks its axiom report.
+# opac-001 is too heavy for one job and has its own workflow, opac-001.yml.
 
 on:
   push:
@@ -17,7 +18,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { folder: opac-001,   root: opac-001,           check: CheckAll.lean,       ref: audit.txt }
           - { folder: opac-005,   root: opac-005,           check: AxiomCheck.lean }
           - { folder: opac-006,   root: opac-006,           check: AxiomCheck.lean }
           - { folder: opac-007,   root: opac-007,           check: AxiomCheck.lean }
