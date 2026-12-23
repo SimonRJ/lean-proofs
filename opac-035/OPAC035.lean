@@ -12,9 +12,9 @@ Algebraic Combinatorics 7 (2024), 853–860 (Corollary 3.4): every nonempty
 Banff quiver belongs to class `P`.
 
 The shared formalisation lives in
-[SimonRJ/opac-034](https://github.com/SimonRJ/opac-034), which this project
-depends on; see that repository's README for statement fidelity and the
-proof outline. This file re-exports the OPAC-035 theorem under its own name.
+[lean-proofs/opac-034](https://github.com/SimonRJ/lean-proofs/tree/main/opac-034),
+which this project depends on; see that folder's README for statement fidelity
+and the proof outline. This file re-exports the OPAC-035 theorem under its own name.
 Nonemptiness is explicit: the empty quiver is Banff but is not in `P`
 (the literature implicitly takes quivers to have `n ≥ 1` vertices).
 -/

@@ -14,8 +14,8 @@ descending subsequences in consecutive blocks) are conjugate
 partitions of `n`.
 
 The shared formalisation lives in
-[SimonRJ/opac-022](https://github.com/SimonRJ/opac-022), which this
-project depends on; see that repository's README for statement
+[lean-proofs/opac-022](https://github.com/SimonRJ/lean-proofs/tree/main/opac-022),
+which this project depends on; see that folder's README for statement
 fidelity and the proof outline. This file re-exports the OPAC-021
 theorem under its own name.
 -/
